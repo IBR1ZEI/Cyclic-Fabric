@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a",
+    "c",
+    "s"
+  ],
+  "key": {
+    "a": "minecraft:amethyst_shard",
+    "c": "#minecraft:candles",
+    "s": "#minecraft:signs"
+  },
+  "result": {
+    "id": "cyclic:flute_summoning",
+    "count": 1
+  }
+}

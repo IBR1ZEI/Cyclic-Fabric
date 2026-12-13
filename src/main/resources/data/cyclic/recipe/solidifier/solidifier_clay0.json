@@ -1,0 +1,18 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:terracotta"
+  ],
+  "mix": {
+    "ingredient": "minecraft:water",
+    "amount": 25
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 60
+  },
+  "result": {
+    "id": "minecraft:clay",
+    "count": 1
+  }
+}

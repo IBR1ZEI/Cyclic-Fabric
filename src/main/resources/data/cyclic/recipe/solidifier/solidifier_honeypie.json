@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:egg",
+    "minecraft:pumpkin",
+    "minecraft:egg"
+  ],
+  "mix": {
+    "ingredient": "#c:honey",
+    "amount": 100
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 100
+  },
+  "result": {
+    "id": "minecraft:pumpkin_pie",
+    "count": 3
+  }
+}

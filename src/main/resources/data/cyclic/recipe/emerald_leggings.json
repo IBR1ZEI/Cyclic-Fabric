@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    "c c",
+    "c c"
+  ],
+  "key": {
+    "c": "minecraft:emerald"
+  },
+  "result": {
+    "id": "cyclic:emerald_leggings",
+    "count": 1
+  }
+}

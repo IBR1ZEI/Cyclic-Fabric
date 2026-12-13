@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "eoe",
+    "pbp",
+    "eoe"
+  ],
+  "key": {
+    "e": "minecraft:ender_pearl",
+    "o": "#c:obsidians",
+    "p": "minecraft:purpur_block",
+    "b": "cyclic:ender_shelf"
+  },
+  "result": {
+    "id": "cyclic:ender_controller",
+    "count": 1
+  }
+}

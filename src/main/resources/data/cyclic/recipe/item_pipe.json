@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sis",
+    "i i",
+    "sis"
+  ],
+  "key": {
+    "s": "minecraft:brick_stairs",
+    "i": "#c:nuggets/copper"
+  },
+  "result": {
+    "id": "cyclic:item_pipe",
+    "count": 8
+  }
+}

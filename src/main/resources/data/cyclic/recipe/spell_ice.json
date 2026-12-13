@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ofo",
+    " e ",
+    "ofo"
+  ],
+  "key": {
+    "e": "cyclic:gem_amber",
+    "o": "minecraft:nether_brick",
+    "f": "#c:nuggets/gold"
+  },
+  "result": {
+    "id": "cyclic:spell_ice",
+    "count": 1
+  }
+}

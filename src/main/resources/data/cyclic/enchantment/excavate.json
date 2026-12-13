@@ -1,0 +1,23 @@
+{
+  "description": {
+    "translate": "enchantment.cyclic.excavate"
+  },
+  "supported_items": "#minecraft:enchantable/mining",
+  "primary_items": "#minecraft:enchantable/mining_loot",
+  "exclusive_set": "cyclic:experience_boost",
+  "weight": 2,
+  "max_level": 5,
+  "min_cost": {
+    "base": 11,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 16,
+    "per_level_above_first": 10
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {}
+}

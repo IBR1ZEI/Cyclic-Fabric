@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s ",
+    " t ",
+    " l "
+  ],
+  "key": {
+    "l": "minecraft:smooth_stone_slab",
+    "s": "minecraft:stone_button",
+    "t": "minecraft:lever"
+  },
+  "result": {
+    "id": "cyclic:lever_remote",
+    "count": 1
+  }
+}

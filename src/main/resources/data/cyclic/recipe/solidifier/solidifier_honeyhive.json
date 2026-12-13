@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:chest",
+    "minecraft:honeycomb",
+    "minecraft:stick"
+  ],
+  "mix": {
+    "ingredient": "#c:honey",
+    "amount": 100
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 100
+  },
+  "result": {
+    "id": "minecraft:beehive",
+    "count": 3
+  }
+}

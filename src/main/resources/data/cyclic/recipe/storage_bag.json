@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ldl",
+    "lcl",
+    "ldl"
+  ],
+  "key": {
+    "l": "#c:leathers",
+    "d": "minecraft:diamond",
+    "c": "cyclic:crate"
+  },
+  "result": {
+    "id": "cyclic:storage_bag",
+    "count": 1
+  }
+}

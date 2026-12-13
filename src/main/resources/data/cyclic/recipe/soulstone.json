@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "igi",
+    "gog",
+    "igi"
+  ],
+  "key": {
+    "o": "#c:nether_stars",
+    "i": "#c:nuggets/netherite",
+    "g": "minecraft:totem_of_undying"
+  },
+  "result": {
+    "id": "cyclic:soulstone",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:pink_concrete_powder",
+    "minecraft:pink_concrete_powder",
+    "minecraft:pink_concrete_powder"
+  ],
+  "mix": {
+    "ingredient": "minecraft:water",
+    "amount": 10
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 40
+  },
+  "result": {
+    "id": "minecraft:pink_concrete",
+    "count": 3
+  }
+}

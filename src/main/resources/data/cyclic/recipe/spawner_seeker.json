@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "wsw",
+    "dpd",
+    "wsw"
+  ],
+  "key": {
+    "w": "minecraft:nether_wart",
+    "s": "minecraft:mossy_cobblestone",
+    "p": "minecraft:ender_pearl",
+    "d": "#c:dyes/purple"
+  },
+  "result": {
+    "id": "cyclic:spawner_seeker",
+    "count": 8
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:leathers",
+    "minecraft:red_wool"
+  ],
+  "result": {
+    "id": "cyclic:sleeping_mat",
+    "count": 1
+  }
+}

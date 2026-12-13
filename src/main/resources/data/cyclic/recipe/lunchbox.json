@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "scs",
+    "s s",
+    "ccc"
+  ],
+  "key": {
+    "c": "minecraft:copper_ingot",
+    "s": "minecraft:stick"
+  },
+  "result": {
+    "id": "cyclic:lunchbox",
+    "count": 1
+  }
+}

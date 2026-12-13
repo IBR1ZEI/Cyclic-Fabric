@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " th",
+    " st",
+    "s  "
+  ],
+  "key": {
+    "s": "minecraft:stick",
+    "t": "minecraft:charcoal",
+    "h": "minecraft:stone_axe"
+  },
+  "result": {
+    "id": "cyclic:scythe_leaves",
+    "count": 1
+  }
+}

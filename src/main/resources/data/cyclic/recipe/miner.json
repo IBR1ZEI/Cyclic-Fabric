@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rsr",
+    "gbg",
+    "ooo"
+  ],
+  "key": {
+    "b": "minecraft:diamond",
+    "o": "#c:storage_blocks/flint",
+    "g": "#c:nuggets/copper",
+    "r": "#c:storage_blocks/lapis",
+    "s": "minecraft:iron_pickaxe"
+  },
+  "result": {
+    "id": "cyclic:miner",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "cpc",
+    " a "
+  ],
+  "key": {
+    "a": "#c:dyes/purple",
+    "c": "minecraft:iron_nugget",
+    "p": "cyclic:carbon_paper"
+  },
+  "result": {
+    "id": "cyclic:filter_data",
+    "count": 1
+  }
+}

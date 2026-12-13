@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "isi",
+    "sqs",
+    "isi"
+  ],
+  "key": {
+    "i": "#c:nuggets/copper",
+    "q": "minecraft:bone_block",
+    "s": "#c:dusts/redstone"
+  },
+  "result": {
+    "id": "cyclic:wireless_receiver",
+    "count": 4
+  }
+}

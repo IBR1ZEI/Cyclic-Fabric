@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:white_concrete_powder",
+    "minecraft:white_concrete_powder",
+    "minecraft:white_concrete_powder"
+  ],
+  "mix": {
+    "ingredient": "minecraft:water",
+    "amount": 10
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 40
+  },
+  "result": {
+    "id": "minecraft:white_concrete",
+    "count": 3
+  }
+}

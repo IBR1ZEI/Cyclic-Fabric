@@ -1,0 +1,19 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "#c:strings",
+    "#c:dyes/yellow"
+  ],
+  "mix": {
+    "ingredient": "#c:wax",
+    "amount": 100
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 120
+  },
+  "result": {
+    "id": "minecraft:yellow_candle",
+    "count": 1
+  }
+}

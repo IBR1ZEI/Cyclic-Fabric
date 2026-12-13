@@ -1,0 +1,227 @@
+package com.lothrazar.cyclic.block.detectorentity;
+
+import com.lothrazar.cyclic.ModCyclic;
+import com.lothrazar.cyclic.block.TileBlockEntityCyclic;
+import com.lothrazar.cyclic.data.PreviewOutlineType;
+import com.lothrazar.cyclic.item.datacard.EntityDataCard;
+import com.lothrazar.cyclic.registry.BlockRegistry;
+import com.lothrazar.cyclic.registry.ItemRegistry;
+import com.lothrazar.cyclic.registry.TileRegistry;
+import com.lothrazar.library.data.EntityFilterType;
+import com.lothrazar.library.util.ShapeUtil;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
+import com.lothrazar.cyclic.lib.items.ItemStackHandler;
+
+import java.util.List;
+
+public class TileDetector extends TileBlockEntityCyclic implements MenuProvider {
+
+  static enum Fields {
+    GREATERTHAN, LIMIT, RANGEX, RANGEY, RANGEZ, ENTITYTYPE, RENDER;
+  }
+
+  private static final int PER_TICK = 10;
+  public static final int MAX_RANGE = 32;
+  private int rangeX = 5;
+  private int rangeY = 1;
+  private int rangeZ = 5;
+  //default is > 0 living entities 
+  private int limitUntilRedstone = 0;
+  private CompareType compType = CompareType.GREATER;
+  EntityFilterType entityFilter = EntityFilterType.LIVING;
+  private boolean isPoweredNow = false;
+
+  public TileDetector(BlockPos pos, BlockState state) {
+    super(TileRegistry.DETECTOR_ENTITY.get(), pos, state);
+  }
+
+  public static void serverTick(Level level, BlockPos blockPos, BlockState blockState, TileDetector e) {
+    e.tick();
+  }
+
+  public void tick() {
+    timer--;
+    if (level.isClientSide() || timer > 0) {
+      return;
+    }
+    timer = PER_TICK;
+    //and then
+    int entitiesFound = getCountInRange();
+    boolean trigger = false;
+    switch (this.compType) {
+      case LESS:
+        trigger = (entitiesFound < limitUntilRedstone);
+        break;
+      case GREATER:
+        trigger = (entitiesFound > limitUntilRedstone);
+        break;
+      case EQUAL:
+        trigger = (entitiesFound == limitUntilRedstone);
+        break;
+      default:
+        break;
+    }
+    if (isPoweredNow != trigger) {
+      isPoweredNow = trigger;
+      BlockState state = level.getBlockState(this.getBlockPos());
+      level.sendBlockUpdated(this.getBlockPos(), state, state, 3);
+      try {
+        level.updateNeighborsAt(this.getBlockPos(), this.getBlockState().getBlock());
+      } catch (Throwable e) {
+        //somehow this lead to a  
+        //        java.lang.NullPointerException
+        //        at net.minecraft.block.BlockDoor.neighborChanged(BlockDoor.java:228)
+        // from the notifyNeighborsOfStateChange(...)
+        // door was doing a get state on pos.up() , so its top half..
+        //this catch means no game crash 
+        ModCyclic.LOGGER.error("State change error in adjacent block ", e);
+      }
+    }
+  }
+
+
+  @Override
+  public Component getDisplayName() {
+    return BlockRegistry.DETECTOR_ENTITY.get().getName();
+  }
+
+  @Override
+  public AbstractContainerMenu createMenu(int i, Inventory playerInventory, Player playerEntity) {
+    return new ContainerDetector(i, level, worldPosition, playerInventory, playerEntity);
+  }
+
+  @Override
+  public boolean isPowered() {
+    return isPoweredNow;
+  }
+
+  public List<BlockPos> getShapeHollow() {
+    return getShape();
+  }
+
+  public List<BlockPos> getShape() {
+    return ShapeUtil.getShape(getRange(), worldPosition.getY());
+  }
+
+  private int getCountInRange() {
+    List<? extends LivingEntity> list = this.entityFilter.getEntities(level, getRange());
+    return list.size();
+  }
+
+  private AABB getRange() {
+    double x = worldPosition.getX();
+    double y = worldPosition.getY();
+    double z = worldPosition.getZ();
+    AABB entityRange = new AABB(
+        x - this.rangeX, y - this.rangeY, z - this.rangeZ,
+        x + this.rangeX + 1, y + this.rangeY, z + this.rangeZ + 1);
+    return entityRange;
+  }
+
+  @Override
+  public int getField(int f) {
+    switch (Fields.values()[f]) {
+      case ENTITYTYPE:
+        return this.entityFilter.ordinal();
+      case GREATERTHAN:
+        return this.compType.ordinal();
+      case LIMIT:
+        return this.limitUntilRedstone;
+      case RANGEX:
+        return this.rangeX;
+      case RANGEY:
+        return this.rangeY;
+      case RANGEZ:
+        return this.rangeZ;
+      case RENDER:
+        return render;
+    }
+    return 0;
+  }
+
+  @Override
+  public void setField(int field, int value) {
+    switch (Fields.values()[field]) {
+      case RENDER:
+        this.render = value % PreviewOutlineType.values().length;
+        break;
+      case GREATERTHAN:
+        if (value >= CompareType.values().length) {
+          value = 0;
+        }
+        if (value < 0) {
+          value = CompareType.values().length - 1;
+        }
+        this.compType = CompareType.values()[value];
+        break;
+      case LIMIT:
+        if (value > 999) {
+          value = 999;
+        }
+        if (value < 0) {
+          value = 0;
+        }
+        this.limitUntilRedstone = value;
+        break;
+      case RANGEX:
+        this.rangeX = value;
+        break;
+      case RANGEY:
+        this.rangeY = value;
+        break;
+      case RANGEZ:
+        this.rangeZ = value;
+        break;
+      case ENTITYTYPE:
+        if (value >= EntityFilterType.values().length) {
+          value = 0;
+        }
+        if (value < 0) {
+          value = EntityFilterType.values().length - 1;
+        }
+        this.entityFilter = EntityFilterType.values()[value];
+        break;
+    }
+  }
+
+  @Override
+  public void loadAdditional(ValueInput input) {
+    this.rangeX = input.getIntOr("ox", 0);
+    this.rangeY = input.getIntOr("oy", 0);
+    this.rangeZ = input.getIntOr("oz", 0);
+    this.limitUntilRedstone = input.getIntOr("limit", 0);
+    int cType = input.getIntOr("compare", 0);
+    if (cType >= 0 && cType < CompareType.values().length) {
+      this.compType = CompareType.values()[cType];
+    }
+    int eType = input.getIntOr("entityType", 0);
+    if (eType >= 0 && eType < EntityFilterType.values().length) {
+      this.entityFilter = EntityFilterType.values()[eType];
+    }
+    super.loadAdditional(input);
+  }
+
+  @Override
+  public void saveAdditional(ValueOutput output) {
+    output.putInt("ox", rangeX);
+    output.putInt("oy", rangeY);
+    output.putInt("oz", rangeZ);
+    output.putInt("limit", limitUntilRedstone);
+    output.putInt("compare", compType.ordinal());
+    output.putInt("entityType", entityFilter.ordinal());
+    super.saveAdditional(output);
+  }
+}

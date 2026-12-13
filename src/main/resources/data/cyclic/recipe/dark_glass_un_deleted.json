@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ggg",
+    "ggg",
+    "gog"
+  ],
+  "key": {
+    "g": "minecraft:black_stained_glass",
+    "o": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "cyclic:dark_glass",
+    "count": 8
+  }
+}

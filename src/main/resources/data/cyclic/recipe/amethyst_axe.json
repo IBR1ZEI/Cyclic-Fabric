@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " cc",
+    " dc",
+    " d "
+  ],
+  "key": {
+    "d": "minecraft:stick",
+    "c": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "cyclic:amethyst_axe",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ww ",
+    "iew",
+    "iiw"
+  ],
+  "key": {
+    "e": "cyclic:gem_amber",
+    "i": "minecraft:iron_block",
+    "w": "minecraft:wither_rose"
+  },
+  "result": {
+    "id": "cyclic:charm_wither",
+    "count": 1
+  }
+}

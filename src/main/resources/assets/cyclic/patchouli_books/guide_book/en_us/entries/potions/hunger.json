@@ -1,0 +1,19 @@
+{
+  "name": "item.minecraft.potion.effect.cyclic_hunger",
+  "icon": "minecraft:potion",
+  "category": "cyclic:potions",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:potion[potion_contents={potion:\"cyclic:hunger\"}]",
+      "text": "effect.cyclic.hunger"
+    },
+    {
+      "type": "cyclic:brewing",
+      "text": "item.minecraft.potion.effect.cyclic_hunger",
+      "ingredient": "minecraft:rotten_flesh",
+      "base_potion": "minecraft:potion[potion_contents={potion:\"minecraft:awkward\"}]",
+      "output": "minecraft:potion[potion_contents={potion:\"cyclic:hunger\"}]"
+    }
+  ]
+}

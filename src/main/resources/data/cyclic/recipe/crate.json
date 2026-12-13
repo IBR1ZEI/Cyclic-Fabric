@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rsr",
+    "scs",
+    "rsr"
+  ],
+  "key": {
+    "s": "minecraft:iron_bars",
+    "r": "#c:chests/wooden",
+    "c": "minecraft:sandstone"
+  },
+  "result": {
+    "id": "cyclic:crate",
+    "count": 2
+  }
+}

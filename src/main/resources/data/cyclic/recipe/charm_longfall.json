@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "g g",
+    "fsf",
+    "gag"
+  ],
+  "key": {
+    "s": "minecraft:cobweb",
+    "g": "minecraft:nether_bricks",
+    "f": "#c:feathers",
+    "a": "cyclic:gem_amber"
+  },
+  "result": {
+    "id": "cyclic:charm_longfall",
+    "count": 1
+  }
+}

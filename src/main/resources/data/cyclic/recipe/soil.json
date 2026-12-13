@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "lml",
+    "lbl",
+    "lml"
+  ],
+  "key": {
+    "l": "minecraft:dirt",
+    "m": "minecraft:lily_pad",
+    "b": "cyclic:biomass"
+  },
+  "result": {
+    "id": "cyclic:soil",
+    "count": 6
+  }
+}

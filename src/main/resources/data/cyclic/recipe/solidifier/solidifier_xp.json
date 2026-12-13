@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:glass_bottle",
+    "minecraft:glass_bottle"
+  ],
+  "mix": {
+    "ingredient": "#c:experience",
+    "amount": 750
+  },
+  "energy": {
+    "rfpertick": 2000,
+    "ticks": 80
+  },
+  "result": {
+    "id": "minecraft:experience_bottle",
+    "count": 3
+  }
+}

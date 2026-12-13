@@ -1,0 +1,193 @@
+package com.lothrazar.cyclic.block.anvilvoid;
+
+import com.lothrazar.cyclic.block.TileBlockEntityCyclic;
+import com.lothrazar.cyclic.capabilities.block.FluidTankBase;
+import com.lothrazar.cyclic.data.DataTags;
+import com.lothrazar.cyclic.fluid.FluidXpJuiceHolder;
+import com.lothrazar.cyclic.registry.BlockRegistry;
+import com.lothrazar.cyclic.registry.TileRegistry;
+import com.lothrazar.cyclic.util.FluidHelpers.FluidAttributes;
+import com.lothrazar.library.cap.ItemStackHandlerWrapper;
+import com.lothrazar.library.util.FluidHelpersUtil;
+import com.lothrazar.library.util.SoundUtil;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import com.lothrazar.cyclic.lib.config.ModConfigSpec;
+import com.lothrazar.cyclic.lib.fluids.FluidStack;
+import com.lothrazar.cyclic.lib.fluids.capability.IFluidHandler;
+import com.lothrazar.cyclic.lib.items.IItemHandler;
+import com.lothrazar.cyclic.lib.items.ItemStackHandler;
+
+
+public class TileAnvilVoid extends TileBlockEntityCyclic implements MenuProvider, WorldlyContainer {
+
+  static enum Fields {
+    TIMER, REDSTONE;
+  }
+
+  public static final int CAPACITY = 16 * FluidAttributes.BUCKET_VOLUME;
+  public static ModConfigSpec.IntValue FLUIDPAY;
+  ItemStackHandler inputSlots = new ItemStackHandler(1) {
+
+    @Override
+    public boolean isItemValid(int slot, ItemStack stack) {
+      return stack.isEnchanted() || stack.getItem() == Items.ENCHANTED_BOOK;
+    }
+  };
+  ItemStackHandler outputSlots = new ItemStackHandler(1);
+  private ItemStackHandlerWrapper inventory = new ItemStackHandlerWrapper(inputSlots, outputSlots);
+  // //  private LazyOptional<IItemHandler> inventoryCap = LazyOptional.of(() -> inventory);
+  public FluidTankBase tank = new FluidTankBase(this, CAPACITY, p -> {
+    return FluidHelpersUtil.matches(p.getFluid(), DataTags.EXPERIENCE);
+  });
+// //  LazyOptional<FluidTankBase> fluidCap = LazyOptional.of(() -> tank);
+
+  @Override
+  public IFluidHandler getFluidHandler(Direction side) {
+    return tank;
+  }
+
+  public TileAnvilVoid(BlockPos pos, BlockState state) {
+    super(TileRegistry.ANVILVOID.get(), pos, state);
+    this.needsRedstone = 1;
+  }
+
+  public static void serverTick(Level level, BlockPos blockPos, BlockState blockState, TileAnvilVoid e) {
+    e.tick();
+  }
+
+
+  @Override
+  public Component getDisplayName() {
+    return BlockRegistry.ANVILVOID.get().getName();
+  }
+
+  @Override
+  public AbstractContainerMenu createMenu(int i, Inventory playerInventory, Player playerEntity) {
+    return new ContainerAnvilVoid(i, level, worldPosition, playerInventory, playerEntity);
+  }
+
+
+  @Override
+  public void loadAdditional(ValueInput input) {
+    inventory.deserialize(input.childOrEmpty(NBTINV));
+    tank.deserialize(input.childOrEmpty(NBTFLUID));
+    super.loadAdditional(input);
+  }
+
+  @Override
+  public void saveAdditional(ValueOutput output) {
+    inventory.serialize(output.child(NBTINV));
+    tank.serialize(output.child(NBTFLUID));
+    super.saveAdditional(output);
+  }
+
+  //  @Override
+  public void tick() {
+    this.syncEnergy();
+    if (this.requiresRedstone() && !this.isPowered()) {
+      setLitProperty(false);
+      return;
+    }
+    setLitProperty(true);
+    //is output empty
+    if (outputSlots.getStackInSlot(0).isEmpty() == false) {
+      return;
+    }
+    ItemStack stack = inventory.getStackInSlot(0);
+    boolean doCost = false;
+    if (stack.getItem() == Items.ENCHANTED_BOOK) {
+      inputSlots.extractItem(0, 1, false);
+      outputSlots.insertItem(0, new ItemStack(Items.BOOK), false);
+      doCost = true;
+    }
+    else if (!stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY).isEmpty() && !stack.is(DataTags.ANVIL_IMMUNE)) {
+      //is enchanted (1.20.1: "Enchantments" nbt tag, now the ENCHANTMENTS component)
+      stack.set(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
+      outputSlots.insertItem(0, stack.copy(), false);
+      inputSlots.extractItem(0, stack.getCount(), false);
+      doCost = true;
+    }
+    if (doCost && FLUIDPAY.get() > 0) {
+      SoundUtil.playSound(level, worldPosition, SoundEvents.ENCHANTMENT_TABLE_USE);
+      Fluid newFluid = FluidXpJuiceHolder.STILL.get();
+      if (!this.getFluid().isEmpty()) {
+        //if its holding a tag compatible but different fluid, just fill 
+        newFluid = this.getFluid().getFluid();
+      }
+      tank.fill(new FluidStack(newFluid, FLUIDPAY.get()), IFluidHandler.FluidAction.EXECUTE);
+    }
+  }
+
+  @Override
+  public void setFluid(FluidStack fluid) {
+    tank.setFluid(fluid);
+  }
+
+  @Override
+  public FluidStack getFluid() {
+    return tank == null ? FluidStack.EMPTY : tank.getFluid();
+  }
+
+  @Override
+  public int getField(int id) {
+    switch (Fields.values()[id]) {
+      case REDSTONE:
+        return this.needsRedstone;
+      case TIMER:
+        return this.timer;
+      default:
+        break;
+    }
+    return 0;
+  }
+
+  @Override
+  public void setField(int field, int value) {
+    switch (Fields.values()[field]) {
+      case REDSTONE:
+        this.needsRedstone = value % 2;
+        break;
+      case TIMER:
+        this.timer = value;
+        break;
+    }
+  }
+
+  @Override
+  public IItemHandler getItemHandler(Direction side) {
+    return inventory;
+  }
+
+  @Override
+  public int[] getSlotsForFace(Direction direction) {
+    return inventory.getSlotsForFace(direction);
+  }
+
+  @Override
+  public boolean canPlaceItemThroughFace(int i, ItemStack itemStack, Direction direction) {
+    return inventory.canPlaceItemThroughFace(i, itemStack, direction);
+  }
+
+  @Override
+  public boolean canTakeItemThroughFace(int i, ItemStack itemStack, Direction direction) {
+    return inventory.canTakeItemThroughFace(i, itemStack, direction);
+  }
+}

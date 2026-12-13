@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "srs",
+    "sss"
+  ],
+  "key": {
+    "s": "minecraft:note_block",
+    "r": "minecraft:redstone"
+  },
+  "result": {
+    "id": "cyclic:sound_player",
+    "count": 1
+  }
+}

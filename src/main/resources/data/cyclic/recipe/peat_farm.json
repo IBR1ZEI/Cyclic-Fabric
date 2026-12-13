@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ipi",
+    "fof",
+    "ipi"
+  ],
+  "key": {
+    "i": "minecraft:copper_ingot",
+    "p": "minecraft:dispenser",
+    "f": "cyclic:generator_item",
+    "o": "minecraft:observer"
+  },
+  "result": {
+    "id": "cyclic:peat_farm",
+    "count": 1
+  }
+}

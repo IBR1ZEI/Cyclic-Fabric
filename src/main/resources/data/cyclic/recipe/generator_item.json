@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pip",
+    "cbc",
+    "pip"
+  ],
+  "key": {
+    "b": "#c:storage_blocks/ender_eye",
+    "p": "minecraft:hopper",
+    "i": "#c:nuggets/copper",
+    "c": "minecraft:repeater"
+  },
+  "result": {
+    "id": "cyclic:generator_item",
+    "count": 1
+  }
+}

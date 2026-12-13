@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ggg",
+    "fpf",
+    "gag"
+  ],
+  "key": {
+    "g": "minecraft:gold_nugget",
+    "p": "minecraft:poisonous_potato",
+    "f": "minecraft:fermented_spider_eye",
+    "a": "cyclic:apple_bone"
+  },
+  "result": {
+    "id": "cyclic:charm_venom",
+    "count": 1
+  }
+}

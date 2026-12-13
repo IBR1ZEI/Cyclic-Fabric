@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sfs",
+    "rgb",
+    "iii"
+  ],
+  "key": {
+    "s": "#c:nuggets/copper",
+    "f": "minecraft:anvil",
+    "i": "minecraft:iron_bars",
+    "r": "#c:dyes/red",
+    "g": "#c:dyes/green",
+    "b": "#c:dyes/blue"
+  },
+  "result": {
+    "id": "cyclic:screen",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "r r",
+    "id ",
+    "iir"
+  ],
+  "key": {
+    "i": "minecraft:bone_block",
+    "d": "cyclic:gem_obsidian",
+    "r": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "cyclic:antigravity",
+    "count": 1
+  }
+}

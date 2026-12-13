@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ooo",
+    "oeo",
+    " e "
+  ],
+  "key": {
+    "e": "#c:nuggets/netherite",
+    "o": "cyclic:gem_obsidian"
+  },
+  "result": {
+    "id": "cyclic:mattock_nether",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+classTweaker	v1	official
+inject-interface	net/minecraft/world/entity/Entity	com/lothrazar/cyclic/lib/util/IEntityPersistentData
+accessible	field	net/minecraft/world/entity/player/Player	sleepCounter	I
+mutable	field	net/minecraft/world/entity/player/Player	sleepCounter	I
+accessible	method	net/minecraft/world/entity/LivingEntity	updatingUsingItem	()V
+accessible	field	net/minecraft/world/entity/projectile/arrow/AbstractArrow	baseDamage	D
+accessible	field	net/minecraft/server/network/ServerGamePacketListenerImpl	aboveGroundTickCount	I
+accessible	method	net/minecraft/world/entity/animal/equine/AbstractHorse	eating	()V
+accessible	field	net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase	destroySpeed	F
+mutable	field	net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase	destroySpeed	F
+accessible	field	net/minecraft/world/level/block/state/BlockBehaviour	soundType	Lnet/minecraft/world/level/block/SoundType;
+accessible	field	net/minecraft/client/gui/screens/inventory/AbstractContainerScreen	hoveredSlot	Lnet/minecraft/world/inventory/Slot;
+accessible	method	net/minecraft/core/cauldron/CauldronInteraction$Dispatcher	put	(Lnet/minecraft/world/item/Item;Lnet/minecraft/core/cauldron/CauldronInteraction;)V
+accessible	method	net/minecraft/world/level/block/Block	popExperience	(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;I)V
+accessible	field	net/minecraft/world/item/crafting/RecipeManager	recipes	Lnet/minecraft/world/item/crafting/RecipeMap;
+accessible	method	net/minecraft/world/entity/animal/equine/Horse	setTypeVariant	(I)V

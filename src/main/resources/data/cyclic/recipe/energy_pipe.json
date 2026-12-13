@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sis",
+    "i i",
+    "sis"
+  ],
+  "key": {
+    "s": "minecraft:stone_brick_stairs",
+    "i": "minecraft:redstone"
+  },
+  "result": {
+    "id": "cyclic:energy_pipe",
+    "count": 8
+  }
+}

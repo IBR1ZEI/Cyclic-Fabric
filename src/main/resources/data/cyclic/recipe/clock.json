@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iri",
+    "rqr",
+    "iri"
+  ],
+  "key": {
+    "i": "#c:nuggets/iron",
+    "r": "#c:dusts/redstone",
+    "q": "minecraft:repeater"
+  },
+  "result": {
+    "id": "cyclic:clock",
+    "count": 1
+  }
+}

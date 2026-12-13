@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cdc",
+    "ccc",
+    "ccc"
+  ],
+  "key": {
+    "d": "minecraft:diamond_chestplate",
+    "c": "cyclic:gem_obsidian"
+  },
+  "result": {
+    "id": "cyclic:crystal_chestplate",
+    "count": 1
+  }
+}

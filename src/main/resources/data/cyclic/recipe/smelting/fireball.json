@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "minecraft:fire_charge",
+  "result": {
+    "id": "cyclic:fireball",
+    "count": 1
+  },
+  "experience": 0.38,
+  "cookingtime": 400
+}

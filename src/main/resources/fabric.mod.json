@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "cyclic",
+  "version": "${version}",
+  "name": "Cyclic Fabric",
+  "description": "A Fabric port of Cyclic by Lothrazar. Brings the Cyclic 1.13.7 (Minecraft 1.20.1) content to Fabric: machines, cables, tools, charms, enchantments, potions, fluids and more. This port is not affiliated with or supported by Lothrazar. Please report issues to this port, not on the original repo.",
+  "authors": [
+    "BR1ZE"
+  ],
+  "contributors": [
+    "Lothrazar (original author of Cyclic and FLib)"
+  ],
+  "contact": {
+    "homepage": "https://github.com/IBR1ZEI/Cyclic-Fabric",
+    "sources": "https://github.com/IBR1ZEI/Cyclic-Fabric",
+    "issues": "https://github.com/IBR1ZEI/Cyclic-Fabric/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.lothrazar.cyclic.ModCyclic"
+    ],
+    "client": [
+      "com.lothrazar.cyclic.client.ModCyclicClient"
+    ],
+    "jei_mod_plugin": [
+      "com.lothrazar.cyclic.compat.jei.CyclicPluginJEI"
+    ],
+    "rei_common": [
+      "com.lothrazar.cyclic.compat.rei.CyclicReiCommonPlugin"
+    ],
+    "rei_client": [
+      "com.lothrazar.cyclic.compat.rei.CyclicReiClientPlugin"
+    ]
+  },
+  "mixins": [
+    "cyclic.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "accessWidener": "cyclic.classtweaker"
+}

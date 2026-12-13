@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:mud",
+    "#c:sands",
+    "#c:gravels"
+  ],
+  "mix": {
+    "ingredient": "#c:biomass",
+    "amount": 1000
+  },
+  "energy": {
+    "rfpertick": 500,
+    "ticks": 100
+  },
+  "result": {
+    "id": "minecraft:clay",
+    "count": 3
+  }
+}

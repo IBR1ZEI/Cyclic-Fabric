@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " de",
+    " gd",
+    "g  "
+  ],
+  "key": {
+    "e": "minecraft:ender_eye",
+    "d": "#c:storage_blocks/quartz",
+    "g": "minecraft:redstone_lamp"
+  },
+  "result": {
+    "id": "cyclic:elevation_wand",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "vhv",
+    "grg",
+    "sis"
+  ],
+  "key": {
+    "v": "minecraft:vine",
+    "h": "minecraft:hopper",
+    "i": "cyclic:gem_amber",
+    "g": "#c:dyes/lime",
+    "r": "cyclic:fireball",
+    "s": "minecraft:nether_brick"
+  },
+  "result": {
+    "id": "cyclic:experience_pylon",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "lgl",
+    "gag",
+    "lgl"
+  ],
+  "key": {
+    "g": "minecraft:glowstone_dust",
+    "l": "minecraft:chorus_fruit",
+    "a": "cyclic:apple_ender"
+  },
+  "result": {
+    "id": "cyclic:chorus_flight",
+    "count": 4
+  }
+}

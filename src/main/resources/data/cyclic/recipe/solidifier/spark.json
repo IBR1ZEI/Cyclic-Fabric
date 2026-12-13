@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "#minecraft:candles",
+    "#c:dusts/glowstone",
+    "#c:torches"
+  ],
+  "mix": {
+    "ingredient": "#c:wax",
+    "amount": 10
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 120
+  },
+  "result": {
+    "id": "cyclic:spark",
+    "count": 4
+  }
+}

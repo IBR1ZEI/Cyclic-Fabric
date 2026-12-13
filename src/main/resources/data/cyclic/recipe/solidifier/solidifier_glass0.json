@@ -1,0 +1,18 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:glass"
+  ],
+  "mix": {
+    "ingredient": "#c:magma",
+    "amount": 10
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 40
+  },
+  "result": {
+    "id": "minecraft:sand",
+    "count": 1
+  }
+}

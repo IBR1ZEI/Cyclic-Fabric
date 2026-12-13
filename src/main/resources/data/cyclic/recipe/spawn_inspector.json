@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " fp",
+    " sf",
+    "s  "
+  ],
+  "key": {
+    "s": "cyclic:gem_amber",
+    "f": "#c:storage_blocks/flint",
+    "p": "minecraft:purple_stained_glass"
+  },
+  "result": {
+    "id": "cyclic:spawn_inspector",
+    "count": 1
+  }
+}

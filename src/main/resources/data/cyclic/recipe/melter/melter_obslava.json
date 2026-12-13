@@ -1,0 +1,15 @@
+{
+  "type": "cyclic:melter",
+  "ingredients": [
+    "#c:stones",
+    "#c:obsidians"
+  ],
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 160
+  },
+  "result": {
+    "id": "minecraft:lava",
+    "amount": 1000
+  }
+}

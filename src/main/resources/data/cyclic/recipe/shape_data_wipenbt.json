@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cyclic:shape_data"
+  ],
+  "result": {
+    "id": "cyclic:shape_data",
+    "count": 1
+  }
+}

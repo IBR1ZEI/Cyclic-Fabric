@@ -1,0 +1,18 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "#c:strings"
+  ],
+  "mix": {
+    "ingredient": "#c:wax",
+    "amount": 200
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 120
+  },
+  "result": {
+    "id": "minecraft:candle",
+    "count": 2
+  }
+}

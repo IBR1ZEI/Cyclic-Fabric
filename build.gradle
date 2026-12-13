@@ -1,0 +1,77 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = "${project.upstream_version}+fabric.${project.fabric_revision}"
+
+base {
+	archivesName = "cyclic-fabric-${project.minecraft_version}"
+}
+
+repositories {
+	maven { url = "https://maven.blamejared.com/" } // JEI
+	exclusiveContent {
+		forRepository { maven { url = "https://api.modrinth.com/maven" } }
+		filter { includeGroup "maven.modrinth" } // Patchouli release builds
+	}
+	maven { url = "https://maven.nucleoid.xyz/" } // Trinkets (eu.pb4)
+	maven { url = "https://maven.shedaniel.me/" } // REI, Cloth Config
+	maven { url = "https://maven.architectury.dev/" } // Architectury (REI dependency)
+}
+
+loom {
+	accessWidenerPath = file("src/main/resources/cyclic.classtweaker")
+	mods {
+		"cyclic" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	include(implementation("teamreborn:energy:${project.energy_version}"))
+	compileOnly "mezz.jei:jei-${project.jei_mc_version}-common-api:${project.jei_version}"
+	compileOnly "mezz.jei:jei-${project.jei_mc_version}-fabric-api:${project.jei_version}"
+	// optional compat: compile against the APIs, run with the mods in dev
+	compileOnly "eu.pb4:trinkets:${project.trinkets_version}"
+	localRuntime "eu.pb4:trinkets:${project.trinkets_version}"
+	// Patchouli is data-only (book.json + entries); the blamejared 26.1 snapshot crashes on 26.1.2, the Modrinth release works
+	localRuntime "maven.modrinth:patchouli:${project.patchouli_version}"
+	compileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}"
+	compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:${project.rei_version}"
+	compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
+	compileOnly("dev.architectury:architectury-fabric:20.0.6") { transitive = false }
+	if (project.findProperty("rei_runtime") == "true") {
+		// REI and JEI both show recipes; run REI only when asked: gradlew runClient -Prei_runtime=true
+		localRuntime "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
+	}
+	else {
+		localRuntime "mezz.jei:jei-${project.jei_mc_version}-fabric:${project.jei_version}"
+	}
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+	it.options.compilerArgs += ['-Xmaxerrs', '100000', '-Xlint:-deprecation', '-Xlint:-removal']
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	from("LICENSE")
+}

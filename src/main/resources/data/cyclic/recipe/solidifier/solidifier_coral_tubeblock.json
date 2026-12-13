@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:dead_tube_coral_block",
+    "minecraft:tube_coral_block",
+    "minecraft:dead_tube_coral_block"
+  ],
+  "mix": {
+    "ingredient": "minecraft:water",
+    "amount": 100
+  },
+  "energy": {
+    "rfpertick": 500,
+    "ticks": 160
+  },
+  "result": {
+    "id": "minecraft:tube_coral_block",
+    "count": 3
+  }
+}

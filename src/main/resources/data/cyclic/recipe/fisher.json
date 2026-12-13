@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pwp",
+    "wfw",
+    "pwp"
+  ],
+  "key": {
+    "w": "minecraft:cobweb",
+    "p": "#c:chests/trapped",
+    "f": "#c:storage_blocks/copper"
+  },
+  "result": {
+    "id": "cyclic:fisher",
+    "count": 1
+  }
+}

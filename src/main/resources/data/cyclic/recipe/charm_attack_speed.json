@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "glg",
+    "faf",
+    "gbg"
+  ],
+  "key": {
+    "g": "minecraft:emerald",
+    "f": "minecraft:blaze_powder",
+    "a": "cyclic:gem_amber",
+    "b": "minecraft:blue_concrete_powder",
+    "l": "#c:leathers"
+  },
+  "result": {
+    "id": "cyclic:charm_attack_speed",
+    "count": 1
+  }
+}

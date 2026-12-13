@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    "cac",
+    "ccc"
+  ],
+  "key": {
+    "a": "cyclic:apple_honey",
+    "c": "minecraft:prismarine_shard"
+  },
+  "result": {
+    "id": "cyclic:apple_prismarine",
+    "count": 1
+  }
+}

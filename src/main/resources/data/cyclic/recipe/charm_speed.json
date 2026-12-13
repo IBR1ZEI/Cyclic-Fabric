@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ww ",
+    "iew",
+    "iiw"
+  ],
+  "key": {
+    "e": "cyclic:gem_amber",
+    "i": "#c:storage_blocks/iron",
+    "w": "minecraft:sugar"
+  },
+  "result": {
+    "id": "cyclic:charm_speed",
+    "count": 1
+  }
+}

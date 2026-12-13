@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "r r",
+    "xax",
+    "ooo"
+  ],
+  "key": {
+    "a": "cyclic:gem_amber",
+    "o": "#c:ingots/copper",
+    "x": "#minecraft:logs",
+    "r": "minecraft:observer"
+  },
+  "result": {
+    "id": "cyclic:forester",
+    "count": 1
+  }
+}

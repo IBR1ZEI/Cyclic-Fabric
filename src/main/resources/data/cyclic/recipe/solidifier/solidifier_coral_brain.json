@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:dead_brain_coral",
+    "minecraft:brain_coral",
+    "minecraft:dead_brain_coral"
+  ],
+  "mix": {
+    "ingredient": "minecraft:water",
+    "amount": 100
+  },
+  "energy": {
+    "rfpertick": 500,
+    "ticks": 160
+  },
+  "result": {
+    "id": "minecraft:brain_coral",
+    "count": 3
+  }
+}

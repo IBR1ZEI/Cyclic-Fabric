@@ -1,0 +1,18 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "#c:strings"
+  ],
+  "mix": {
+    "ingredient": "#c:slime",
+    "amount": 100
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 120
+  },
+  "result": {
+    "id": "minecraft:lead",
+    "count": 1
+  }
+}

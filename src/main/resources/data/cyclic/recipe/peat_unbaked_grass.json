@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bcb",
+    "dcd",
+    "bcb"
+  ],
+  "key": {
+    "b": "cyclic:biomass",
+    "c": "minecraft:grass_block",
+    "d": "minecraft:charcoal"
+  },
+  "result": {
+    "id": "cyclic:peat_unbaked",
+    "count": 16
+  }
+}

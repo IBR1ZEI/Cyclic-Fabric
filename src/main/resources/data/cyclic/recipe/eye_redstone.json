@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "eee",
+    "eee",
+    "eee"
+  ],
+  "key": {
+    "e": "minecraft:ender_eye"
+  },
+  "result": {
+    "id": "cyclic:eye_redstone",
+    "count": 1
+  }
+}

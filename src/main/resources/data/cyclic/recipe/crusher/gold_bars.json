@@ -1,0 +1,28 @@
+{
+  "type": "cyclic:crusher",
+  "ingredient": "cyclic:gold_bars",
+  "energy": {
+    "rfpertick": 20,
+    "ticks": 100
+  },
+  "result": {
+    "id": "minecraft:gold_nugget",
+    "count": 2
+  },
+  "bonus": {
+    "percent": 40,
+    "bonus": {
+      "id": "minecraft:gold_nugget",
+      "count": 1
+    }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "cyclic:crusher"
+      ]
+    }
+  ]
+}

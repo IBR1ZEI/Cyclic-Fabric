@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    "cdc",
+    "ccc"
+  ],
+  "key": {
+    "c": "minecraft:golden_carrot",
+    "d": "minecraft:redstone"
+  },
+  "result": {
+    "id": "cyclic:redstone_carrot_speed",
+    "count": 8
+  }
+}

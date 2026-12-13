@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cc"
+  ],
+  "key": {
+    "c": "#c:nuggets/netherite"
+  },
+  "result": {
+    "id": "cyclic:netherite_pressure_plate",
+    "count": 1
+  }
+}

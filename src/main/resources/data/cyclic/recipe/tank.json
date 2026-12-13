@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "igi",
+    "gog",
+    "igi"
+  ],
+  "key": {
+    "o": "cyclic:cask",
+    "i": "#c:ingots/iron",
+    "g": "#c:glass_blocks/colorless"
+  },
+  "result": {
+    "id": "cyclic:tank",
+    "count": 1
+  }
+}

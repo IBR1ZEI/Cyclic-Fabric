@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gg",
+    "gg"
+  ],
+  "key": {
+    "g": "minecraft:glass"
+  },
+  "result": {
+    "id": "cyclic:glass_connected",
+    "count": 4
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    "cdc",
+    "ccc"
+  ],
+  "key": {
+    "c": "minecraft:golden_carrot",
+    "d": "minecraft:diamond"
+  },
+  "result": {
+    "id": "cyclic:diamond_carrot_health",
+    "count": 8
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cic",
+    "tat",
+    "cic"
+  ],
+  "key": {
+    "c": "minecraft:coal_block",
+    "t": "minecraft:torch",
+    "i": "cyclic:gem_obsidian",
+    "a": "cyclic:charm_torch"
+  },
+  "result": {
+    "id": "cyclic:charm_torch_cave",
+    "count": 1
+  }
+}

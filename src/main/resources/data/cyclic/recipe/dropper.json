@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cgc",
+    " d ",
+    "cpc"
+  ],
+  "key": {
+    "d": "minecraft:dropper",
+    "g": "#c:storage_blocks/cobblestone",
+    "c": "#c:nuggets/copper",
+    "p": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "cyclic:dropper",
+    "count": 1
+  }
+}

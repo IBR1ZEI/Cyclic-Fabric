@@ -1,0 +1,15 @@
+{
+  "type": "cyclic:melter",
+  "ingredients": [
+    "cyclic:biomass",
+    "cyclic:biomass"
+  ],
+  "energy": {
+    "rfpertick": 40,
+    "ticks": 60
+  },
+  "result": {
+    "id": "cyclic:biomass",
+    "amount": 1000
+  }
+}

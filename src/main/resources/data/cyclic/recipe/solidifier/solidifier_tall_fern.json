@@ -1,0 +1,18 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:fern"
+  ],
+  "mix": {
+    "ingredient": "#c:biomass",
+    "amount": 100
+  },
+  "energy": {
+    "rfpertick": 400,
+    "ticks": 160
+  },
+  "result": {
+    "id": "minecraft:large_fern",
+    "count": 1
+  }
+}

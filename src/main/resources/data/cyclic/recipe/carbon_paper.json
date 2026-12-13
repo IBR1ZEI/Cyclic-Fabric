@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bbb",
+    "ppp",
+    "bbb"
+  ],
+  "key": {
+    "p": "minecraft:paper",
+    "b": "minecraft:charcoal"
+  },
+  "result": {
+    "id": "cyclic:carbon_paper",
+    "count": 1
+  }
+}

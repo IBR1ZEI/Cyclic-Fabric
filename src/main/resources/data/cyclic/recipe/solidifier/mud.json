@@ -1,0 +1,18 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "#minecraft:dirt"
+  ],
+  "mix": {
+    "ingredient": "minecraft:water",
+    "amount": 1000
+  },
+  "energy": {
+    "rfpertick": 200,
+    "ticks": 40
+  },
+  "result": {
+    "id": "minecraft:mud",
+    "count": 1
+  }
+}

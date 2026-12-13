@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "r r",
+    "srs",
+    "bbb"
+  ],
+  "key": {
+    "b": "minecraft:stone",
+    "s": "minecraft:stick",
+    "r": "minecraft:redstone"
+  },
+  "result": {
+    "id": "minecraft:repeater",
+    "count": 1
+  }
+}

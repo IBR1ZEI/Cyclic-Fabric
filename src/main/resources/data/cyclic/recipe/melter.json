@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rlr",
+    "gqg",
+    "hhh"
+  ],
+  "key": {
+    "l": "minecraft:quartz",
+    "g": "#c:glass_blocks/colorless",
+    "r": "minecraft:redstone_block",
+    "h": "#c:obsidians",
+    "q": "minecraft:furnace"
+  },
+  "result": {
+    "id": "cyclic:melter",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sbs",
+    "ooo"
+  ],
+  "key": {
+    "b": "#c:storage_blocks/redstone",
+    "o": "#c:obsidians",
+    "s": "#c:glass_blocks/colorless"
+  },
+  "result": {
+    "id": "cyclic:laser",
+    "count": 1
+  }
+}

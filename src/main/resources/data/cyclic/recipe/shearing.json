@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " r ",
+    "rer",
+    " r "
+  ],
+  "key": {
+    "r": "minecraft:shears",
+    "e": "#minecraft:stone_tool_materials"
+  },
+  "result": {
+    "id": "cyclic:shearing",
+    "count": 4
+  }
+}

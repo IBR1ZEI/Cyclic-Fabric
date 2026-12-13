@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:redstone_block",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "cyclic:waxed_redstone",
+    "count": 1
+  }
+}

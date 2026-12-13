@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sts",
+    "tit",
+    "sts"
+  ],
+  "key": {
+    "t": "minecraft:sponge",
+    "s": "minecraft:tuff",
+    "i": "minecraft:magma_block"
+  },
+  "result": {
+    "id": "cyclic:sponge_lava",
+    "count": 4
+  }
+}

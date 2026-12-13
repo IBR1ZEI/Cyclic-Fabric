@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_chain",
+  "textures": {
+    "particle": "cyclic:block/gold_chain",
+    "texture": "cyclic:block/gold_chain"
+  }
+}

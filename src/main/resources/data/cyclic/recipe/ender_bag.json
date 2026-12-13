@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pqp",
+    "lsl",
+    "lll"
+  ],
+  "key": {
+    "p": "minecraft:ender_pearl",
+    "l": "#c:leathers",
+    "s": "minecraft:ender_chest",
+    "q": "cyclic:gem_amber"
+  },
+  "result": {
+    "id": "cyclic:ender_bag",
+    "count": 1
+  }
+}

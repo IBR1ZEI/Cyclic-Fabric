@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ggg",
+    "gog",
+    "ggg"
+  ],
+  "key": {
+    "g": "minecraft:lime_stained_glass",
+    "o": "cyclic:terra_preta"
+  },
+  "result": {
+    "id": "cyclic:terra_glass",
+    "count": 8
+  }
+}

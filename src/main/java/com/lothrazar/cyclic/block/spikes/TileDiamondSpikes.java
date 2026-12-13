@@ -1,0 +1,62 @@
+package com.lothrazar.cyclic.block.spikes;
+
+import com.lothrazar.cyclic.block.TileBlockEntityCyclic;
+import com.lothrazar.cyclic.registry.TileRegistry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.fabricmc.fabric.api.entity.FakePlayer;
+
+import java.lang.ref.WeakReference;
+
+public class TileDiamondSpikes extends TileBlockEntityCyclic {
+
+  WeakReference<FakePlayer> fakePlayer;
+  final static boolean dropItemsOnGround = true;
+
+  public TileDiamondSpikes(BlockPos pos, BlockState state) {
+    super(TileRegistry.SPIKES_DIAMOND.get(), pos, state);
+  }
+
+  public static void serverTick(Level level, BlockPos blockPos, BlockState blockState, TileDiamondSpikes e) {
+    e.tick();
+  }
+
+  public void tick() {
+    if (timer > 0) {
+      timer--;
+      return;
+    }
+    timer = level.getRandom().nextInt(24) + 12;
+    if (fakePlayer == null && level instanceof ServerLevel) {
+      fakePlayer = setupBeforeTrigger((ServerLevel) level, "spikes_diamond");
+      if (fakePlayer.get().getItemInHand(InteractionHand.MAIN_HAND).isEmpty()) {
+        ItemStack sword = new ItemStack(Items.DIAMOND_SWORD);
+        // 1.20.1: bane of arthropods 2, sweeping edge 3, sharpness 1 (26.1 enchantments live in the level registry)
+        var enchants = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        sword.enchant(enchants.getOrThrow(Enchantments.BANE_OF_ARTHROPODS), 2);
+        sword.enchant(enchants.getOrThrow(Enchantments.SWEEPING_EDGE), 3);
+        sword.enchant(enchants.getOrThrow(Enchantments.SHARPNESS), 1);
+        fakePlayer.get().setItemInHand(InteractionHand.MAIN_HAND, sword);
+      }
+      if (level.getRandom().nextDouble() < 0.001F) {
+        tryDumpFakePlayerInvo(fakePlayer, null, dropItemsOnGround);
+      }
+    }
+  }
+
+  @Override
+  public void setField(int field, int value) {
+  }
+
+  @Override
+  public int getField(int field) {
+    return 0;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rsr",
+    "g g",
+    "ooo"
+  ],
+  "key": {
+    "o": "minecraft:cobblestone_slab",
+    "g": "#c:nuggets/copper",
+    "s": "minecraft:dropper",
+    "r": "minecraft:andesite"
+  },
+  "result": {
+    "id": "cyclic:placer",
+    "count": 1
+  }
+}

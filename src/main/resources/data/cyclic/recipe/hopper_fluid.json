@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "b b",
+    "bcb",
+    " b "
+  ],
+  "key": {
+    "b": "minecraft:brick",
+    "c": "cyclic:hopper"
+  },
+  "result": {
+    "id": "cyclic:hopper_fluid",
+    "count": 1
+  }
+}

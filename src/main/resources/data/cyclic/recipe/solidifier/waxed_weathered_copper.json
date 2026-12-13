@@ -1,0 +1,18 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:weathered_copper"
+  ],
+  "mix": {
+    "ingredient": "#c:wax",
+    "amount": 50
+  },
+  "energy": {
+    "rfpertick": 600,
+    "ticks": 20
+  },
+  "result": {
+    "id": "minecraft:waxed_weathered_copper",
+    "count": 1
+  }
+}

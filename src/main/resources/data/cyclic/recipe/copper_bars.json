@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "   ",
+    "rrr",
+    "rrr"
+  ],
+  "key": {
+    "r": "#c:ingots/copper"
+  },
+  "result": {
+    "id": "cyclic:copper_bars",
+    "count": 16
+  }
+}

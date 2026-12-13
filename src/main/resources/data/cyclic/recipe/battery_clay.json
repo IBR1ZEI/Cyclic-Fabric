@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cbc",
+    "bab",
+    "cbc"
+  ],
+  "key": {
+    "c": "minecraft:copper_ingot",
+    "b": "#c:storage_blocks/cobblestone",
+    "a": "minecraft:clay_ball"
+  },
+  "result": {
+    "id": "cyclic:battery_clay",
+    "count": 1
+  }
+}

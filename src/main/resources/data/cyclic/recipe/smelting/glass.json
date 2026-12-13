@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "minecraft:glass",
+  "result": {
+    "id": "cyclic:glass_connected",
+    "count": 1
+  },
+  "experience": 0.38,
+  "cookingtime": 400
+}

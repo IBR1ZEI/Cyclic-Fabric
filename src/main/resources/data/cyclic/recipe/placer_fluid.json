@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "r r",
+    "gbg",
+    "ooo"
+  ],
+  "key": {
+    "o": "minecraft:cobblestone_slab",
+    "g": "minecraft:bucket",
+    "r": "#c:nuggets/copper",
+    "b": "cyclic:placer"
+  },
+  "result": {
+    "id": "cyclic:placer_fluid",
+    "count": 1
+  }
+}

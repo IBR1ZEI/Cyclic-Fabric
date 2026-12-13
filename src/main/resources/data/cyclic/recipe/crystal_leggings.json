@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    "cdc",
+    "c c"
+  ],
+  "key": {
+    "d": "minecraft:diamond_leggings",
+    "c": "cyclic:gem_obsidian"
+  },
+  "result": {
+    "id": "cyclic:crystal_leggings",
+    "count": 1
+  }
+}

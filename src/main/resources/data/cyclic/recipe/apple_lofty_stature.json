@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ab",
+    "cd"
+  ],
+  "key": {
+    "a": "#c:dyes/cyan",
+    "b": "#c:dyes/orange",
+    "c": "#c:eggs",
+    "d": "minecraft:apple"
+  },
+  "result": {
+    "id": "cyclic:apple_lofty_stature",
+    "count": 1
+  }
+}

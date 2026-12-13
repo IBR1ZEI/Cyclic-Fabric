@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "oio",
+    "o o"
+  ],
+  "key": {
+    "i": "cyclic:gem_amber",
+    "o": "minecraft:glowstone"
+  },
+  "result": {
+    "id": "cyclic:glowing_helmet",
+    "count": 1
+  }
+}

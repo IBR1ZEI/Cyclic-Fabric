@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " gi",
+    " ig",
+    "o  "
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "g": "#c:nuggets/gold",
+    "o": "#c:ingots/copper"
+  },
+  "result": {
+    "id": "cyclic:replace_scepter",
+    "count": 1
+  }
+}

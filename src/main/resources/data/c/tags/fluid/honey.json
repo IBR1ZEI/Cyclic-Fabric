@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "required": false,
+      "id": "inspirations:honey"
+    },
+    "cyclic:honey"
+  ]
+}

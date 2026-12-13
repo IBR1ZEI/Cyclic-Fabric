@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s ",
+    " b ",
+    "ooo"
+  ],
+  "key": {
+    "o": "cyclic:copper_pressure_plate",
+    "b": "minecraft:basalt",
+    "s": "#c:glass_blocks/colorless"
+  },
+  "result": {
+    "id": "cyclic:no_soliciting",
+    "count": 1
+  }
+}

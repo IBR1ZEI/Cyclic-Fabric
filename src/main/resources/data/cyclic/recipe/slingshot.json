@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ots",
+    "olt",
+    "too"
+  ],
+  "key": {
+    "o": "#c:cobblestones",
+    "t": "minecraft:stick",
+    "l": "#c:leathers",
+    "s": "#c:strings"
+  },
+  "result": {
+    "id": "cyclic:slingshot",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "dgd",
+    "gxg",
+    "dad"
+  ],
+  "key": {
+    "x": "#c:storage_blocks/flint",
+    "g": "#c:nuggets/copper",
+    "d": "minecraft:gray_concrete_powder",
+    "a": "cyclic:experience_food"
+  },
+  "result": {
+    "id": "cyclic:charm_xp_blocker",
+    "count": 1
+  }
+}

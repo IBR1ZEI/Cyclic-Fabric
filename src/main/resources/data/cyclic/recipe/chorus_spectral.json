@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "lgl",
+    "gag",
+    "lgl"
+  ],
+  "key": {
+    "g": "minecraft:fermented_spider_eye",
+    "l": "minecraft:chorus_fruit",
+    "a": "cyclic:apple_iron"
+  },
+  "result": {
+    "id": "cyclic:chorus_spectral",
+    "count": 4
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "cyclic:crusher",
+  "ingredient": "#c:ores/coal",
+  "energy": {
+    "rfpertick": 20,
+    "ticks": 120
+  },
+  "result": {
+    "id": "minecraft:coal",
+    "count": 2
+  },
+  "bonus": {
+    "percent": 80,
+    "bonus": {
+      "id": "minecraft:coal",
+      "count": 3
+    }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "cyclic:crusher"
+      ]
+    }
+  ]
+}

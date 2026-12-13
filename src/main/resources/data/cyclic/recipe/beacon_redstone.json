@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "s s",
+    "bcb"
+  ],
+  "key": {
+    "b": "#c:storage_blocks/redstone",
+    "c": "minecraft:amethyst_block",
+    "s": "#c:glass/dark"
+  },
+  "result": {
+    "id": "cyclic:beacon_redstone",
+    "count": 1
+  }
+}

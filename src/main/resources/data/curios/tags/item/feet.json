@@ -1,0 +1,13 @@
+{
+  "values": [
+    {
+      "id": "cyclic:flippers",
+      "required": false
+    },
+    {
+      "id": "cyclic:charm_longfall",
+      "required": false
+    }
+  ],
+  "replace": true
+}

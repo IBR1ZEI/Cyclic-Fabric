@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " c ",
+    " c ",
+    " d "
+  ],
+  "key": {
+    "d": "minecraft:stick",
+    "c": "minecraft:emerald"
+  },
+  "result": {
+    "id": "cyclic:emerald_sword",
+    "count": 1
+  }
+}

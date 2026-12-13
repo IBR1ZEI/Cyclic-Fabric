@@ -1,0 +1,114 @@
+package com.lothrazar.cyclic.item;
+
+import com.lothrazar.library.data.BlockPosDim;
+import com.lothrazar.library.util.ChatUtil;
+import com.lothrazar.library.util.ItemStackUtil;
+import com.lothrazar.library.util.LevelWorldUtil;
+import com.lothrazar.library.util.ShapeUtil;
+import com.lothrazar.library.util.TagDataUtil;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import com.lothrazar.cyclic.lib.config.ModConfigSpec;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class OreProspector extends ItemBaseCyclic {
+
+  private static final int CD = 10;
+  private static final String ORESIZE = "oresize";
+  private static final String NBT_DIM = "dim";
+  public static ModConfigSpec.IntValue RANGE;
+  public static ModConfigSpec.IntValue HEIGHT;
+
+  public OreProspector(Properties properties) {
+    super(properties);
+  }
+
+  @Override
+  public InteractionResult use(Level worldIn, Player player, InteractionHand handIn) {
+    ItemStack itemstack = player.getItemInHand(handIn);
+    if (player.isCrouching()) {
+      ItemStackUtil.deleteTag(itemstack);
+      player.swing(handIn);
+    }
+    return InteractionResult.FAIL;
+  }
+
+  @Override
+  public InteractionResult useOn(UseOnContext context) {
+    Player player = context.getPlayer();
+    InteractionHand hand = context.getHand();
+    ItemStack held = player.getItemInHand(hand);
+    if (player.getCooldowns().isOnCooldown(held)) {
+      return InteractionResult.PASS;
+    }
+    player.getCooldowns().addCooldown(held, CD);
+    //first delete old pos
+    ItemStackUtil.deleteTag(held);
+    BlockPos pos = context.getClickedPos();
+    List<BlockPos> shape = ShapeUtil.cubeSquareBase(pos.below(), RANGE.get(), HEIGHT.get());
+    List<BlockPos> ores = new ArrayList<>();
+    Level world = context.getLevel();
+    for (BlockPos p : shape) {
+      if (world.getBlockState(p).is(ConventionalBlockTags.ORES)) { //donzo
+        ores.add(p);
+      }
+    }
+    CustomData customData = held.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
+    CompoundTag heldTag = customData.copyTag();
+    heldTag.putString(NBT_DIM, LevelWorldUtil.dimensionToString(player.level()));
+    int i = 0;
+    for (BlockPos p : ores) {
+      CompoundTag tag = new CompoundTag();
+      TagDataUtil.putBlockPos(tag, p);
+      heldTag.put("tag" + i, tag);
+      i++;
+    }
+    heldTag.putInt(ORESIZE, i);
+    held.set(DataComponents.CUSTOM_DATA, CustomData.of(heldTag));
+    player.swing(hand);
+    ItemStackUtil.damageItem(player, held);
+    ChatUtil.sendStatusMessage(player, "" + i);
+    return InteractionResult.SUCCESS;
+  }
+
+  public static ItemStack getIfHeld(Player player) {
+    ItemStack heldItem = player.getMainHandItem();
+    if (heldItem.getItem() instanceof OreProspector) {
+      return heldItem;
+    }
+    heldItem = player.getOffhandItem();
+    if (heldItem.getItem() instanceof OreProspector) {
+      return heldItem;
+    }
+    return ItemStack.EMPTY;
+  }
+
+  public static ArrayList<BlockPosDim> getPosition(ItemStack item) {
+    ArrayList<BlockPosDim> list = new ArrayList<BlockPosDim>();
+    CustomData customData = item.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
+    CompoundTag tag = customData.copyTag();
+    if (!tag.contains(ORESIZE)) {
+      return list;
+    }
+    int size = tag.getIntOr(ORESIZE, 0);
+    String dim = tag.getStringOr(NBT_DIM, "");
+    for (int i = 0; i < size; i++) {
+      BlockPos pos = TagDataUtil.getBlockPos(tag.getCompoundOrEmpty("tag" + i));
+      list.add(new BlockPosDim(pos, dim, tag));
+    }
+    //    this.read  
+    return list;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:cocoa_beans",
+    "minecraft:wheat"
+  ],
+  "mix": {
+    "ingredient": "#c:honey",
+    "amount": 50
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 100
+  },
+  "result": {
+    "id": "minecraft:cookie",
+    "count": 16
+  }
+}

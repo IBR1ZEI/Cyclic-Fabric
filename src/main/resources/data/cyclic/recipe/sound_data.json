@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cac",
+    "cpc",
+    "cac"
+  ],
+  "key": {
+    "a": "#c:dyes/orange",
+    "c": "minecraft:iron_nugget",
+    "p": "cyclic:carbon_paper"
+  },
+  "result": {
+    "id": "cyclic:sound_data",
+    "count": 4
+  }
+}

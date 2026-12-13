@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ffq",
+    "ggf",
+    "egf"
+  ],
+  "key": {
+    "f": "#c:feathers",
+    "g": "minecraft:gold_ingot",
+    "e": "cyclic:gem_amber",
+    "q": "#c:storage_blocks/quartz"
+  },
+  "result": {
+    "id": "cyclic:charm_world",
+    "count": 1
+  }
+}

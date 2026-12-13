@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s ",
+    " b ",
+    "ooo"
+  ],
+  "key": {
+    "b": "#c:storage_blocks/flint",
+    "o": "minecraft:blackstone",
+    "s": "minecraft:creeper_head"
+  },
+  "result": {
+    "id": "cyclic:altar_destruction",
+    "count": 1
+  }
+}

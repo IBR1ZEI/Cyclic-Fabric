@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rlr",
+    "gqg",
+    "hhh"
+  ],
+  "key": {
+    "l": "minecraft:lapis_lazuli",
+    "g": "minecraft:dropper",
+    "r": "minecraft:iron_ingot",
+    "h": "minecraft:hopper",
+    "q": "cyclic:flint_block"
+  },
+  "result": {
+    "id": "cyclic:collector",
+    "count": 1
+  }
+}

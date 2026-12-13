@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sis",
+    "ipi",
+    "sis"
+  ],
+  "key": {
+    "s": "#minecraft:leaves",
+    "i": "#minecraft:small_flowers",
+    "p": "#minecraft:saplings"
+  },
+  "result": {
+    "id": "cyclic:biomass",
+    "count": 8
+  }
+}

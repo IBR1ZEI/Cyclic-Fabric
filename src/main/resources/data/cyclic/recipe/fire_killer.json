@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " w ",
+    "r r",
+    "rir"
+  ],
+  "key": {
+    "w": "minecraft:tripwire_hook",
+    "r": "#c:dyes/red",
+    "i": "minecraft:heavy_weighted_pressure_plate"
+  },
+  "result": {
+    "id": "cyclic:fire_killer",
+    "count": 1
+  }
+}

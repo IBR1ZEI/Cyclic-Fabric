@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iri"
+  ],
+  "key": {
+    "i": "#minecraft:wooden_buttons",
+    "r": "minecraft:note_block"
+  },
+  "result": {
+    "id": "cyclic:doorbell",
+    "count": 1
+  }
+}

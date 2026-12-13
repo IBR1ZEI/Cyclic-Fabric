@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#minecraft:leaves",
+    "minecraft:torch"
+  ],
+  "result": {
+    "id": "cyclic:ender_torch",
+    "count": 1
+  }
+}

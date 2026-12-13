@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:grass_block",
+    "minecraft:grass_block",
+    "minecraft:grass_block"
+  ],
+  "mix": {
+    "ingredient": "minecraft:water",
+    "amount": 10
+  },
+  "energy": {
+    "rfpertick": 50,
+    "ticks": 60
+  },
+  "result": {
+    "id": "minecraft:dirt_path",
+    "count": 3
+  }
+}

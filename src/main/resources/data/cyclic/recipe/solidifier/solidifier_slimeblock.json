@@ -1,0 +1,18 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:slime_ball"
+  ],
+  "mix": {
+    "ingredient": "cyclic:slime",
+    "amount": 2000
+  },
+  "energy": {
+    "rfpertick": 200,
+    "ticks": 60
+  },
+  "result": {
+    "id": "minecraft:slime_block",
+    "count": 1
+  }
+}

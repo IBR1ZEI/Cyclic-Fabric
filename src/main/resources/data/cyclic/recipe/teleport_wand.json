@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cdc",
+    "cic",
+    " i "
+  ],
+  "key": {
+    "c": "#c:storage_blocks/ender_pearl",
+    "d": "cyclic:gem_obsidian",
+    "i": "#c:nuggets/netherite"
+  },
+  "result": {
+    "id": "cyclic:teleport_wand",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s ",
+    "sos",
+    " s "
+  ],
+  "key": {
+    "o": "cyclic:soundproofing",
+    "s": "cyclic:dark_glass"
+  },
+  "result": {
+    "id": "cyclic:soundproofing_ghost",
+    "count": 1
+  }
+}

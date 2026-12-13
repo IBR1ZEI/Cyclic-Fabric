@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "c c",
+    " q ",
+    "r r"
+  ],
+  "key": {
+    "r": "minecraft:daylight_detector",
+    "q": "minecraft:observer",
+    "c": "minecraft:tripwire_hook"
+  },
+  "result": {
+    "id": "cyclic:detector_weather",
+    "count": 1
+  }
+}

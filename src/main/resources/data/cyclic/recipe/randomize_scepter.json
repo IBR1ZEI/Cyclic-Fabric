@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pgi",
+    " ig",
+    "o p"
+  ],
+  "key": {
+    "p": "#c:dyes/purple",
+    "i": "#c:ingots/iron",
+    "g": "minecraft:redstone",
+    "o": "cyclic:gem_amber"
+  },
+  "result": {
+    "id": "cyclic:randomize_scepter",
+    "count": 1
+  }
+}

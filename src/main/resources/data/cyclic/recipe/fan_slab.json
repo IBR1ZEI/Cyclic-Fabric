@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "fff",
+    "sss"
+  ],
+  "key": {
+    "f": "cyclic:fan",
+    "s": "#c:storage_blocks/cobblestone"
+  },
+  "result": {
+    "id": "cyclic:fan_slab",
+    "count": 3
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ipi",
+    "fof",
+    "ipi"
+  ],
+  "key": {
+    "i": "minecraft:repeater",
+    "p": "#c:storage_blocks/cobblestone",
+    "f": "minecraft:iron_block",
+    "o": "minecraft:green_concrete"
+  },
+  "result": {
+    "id": "cyclic:computer_shape",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "bbb",
+    "ppp"
+  ],
+  "key": {
+    "p": "minecraft:purpur_block",
+    "b": "#c:bookshelves"
+  },
+  "result": {
+    "id": "cyclic:ender_shelf",
+    "count": 4
+  }
+}

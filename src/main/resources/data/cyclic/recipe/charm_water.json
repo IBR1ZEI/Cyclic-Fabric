@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "eee",
+    "faf",
+    "iai"
+  ],
+  "key": {
+    "e": "minecraft:blue_orchid",
+    "f": "minecraft:lily_pad",
+    "i": "minecraft:gold_ingot",
+    "a": "cyclic:apple_prismarine"
+  },
+  "result": {
+    "id": "cyclic:charm_water",
+    "count": 1
+  }
+}

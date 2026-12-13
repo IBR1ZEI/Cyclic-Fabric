@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "fff",
+    "fgf",
+    "gag"
+  ],
+  "key": {
+    "g": "minecraft:glowstone",
+    "f": "minecraft:purple_wool",
+    "a": "cyclic:sleeping_mat"
+  },
+  "result": {
+    "id": "cyclic:charm_invisible",
+    "count": 1
+  }
+}

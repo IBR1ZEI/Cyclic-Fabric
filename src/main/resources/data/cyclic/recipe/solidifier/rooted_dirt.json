@@ -1,0 +1,19 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:dirt",
+    "#minecraft:leaves"
+  ],
+  "mix": {
+    "ingredient": "#c:biomass",
+    "amount": 50
+  },
+  "energy": {
+    "rfpertick": 500,
+    "ticks": 20
+  },
+  "result": {
+    "id": "minecraft:rooted_dirt",
+    "count": 1
+  }
+}

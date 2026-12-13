@@ -1,0 +1,27 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:bucket"
+  ],
+  "mix": {
+    "ingredient": "minecraft:milk",
+    "amount": 1000
+  },
+  "energy": {
+    "rfpertick": 50,
+    "ticks": 60
+  },
+  "result": {
+    "id": "minecraft:milk_bucket",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:fluid",
+      "values": [
+        "minecraft:milk"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "b b",
+    "bcb",
+    " b "
+  ],
+  "key": {
+    "b": "minecraft:gold_ingot",
+    "c": "cyclic:hopper"
+  },
+  "result": {
+    "id": "cyclic:hopper_gold",
+    "count": 1
+  }
+}

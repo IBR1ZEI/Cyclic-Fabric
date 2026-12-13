@@ -1,0 +1,16 @@
+{
+  "name": "enchantment.cyclic.curse",
+  "icon": "minecraft:enchanted_book[stored_enchantments={\"cyclic:curse\":1}]",
+  "category": "cyclic:enchantments",
+  "pages": [
+    {
+      "type": "text",
+      "text": "enchantment.cyclic.curse.guide"
+    },
+    {
+      "type": "spotlight",
+      "item": "minecraft:enchanted_book[stored_enchantments={\"cyclic:curse\":1}]",
+      "link_recipe": true
+    }
+  ]
+}

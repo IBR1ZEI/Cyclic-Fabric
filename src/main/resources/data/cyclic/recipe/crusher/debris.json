@@ -1,0 +1,28 @@
+{
+  "type": "cyclic:crusher",
+  "ingredient": "minecraft:ancient_debris",
+  "energy": {
+    "rfpertick": 60,
+    "ticks": 1200
+  },
+  "result": {
+    "id": "minecraft:netherite_scrap",
+    "count": 1
+  },
+  "bonus": {
+    "percent": 10,
+    "bonus": {
+      "id": "minecraft:netherite_scrap",
+      "count": 1
+    }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "cyclic:crusher"
+      ]
+    }
+  ]
+}

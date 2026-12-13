@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "   ",
+    "rrr",
+    "rrr"
+  ],
+  "key": {
+    "r": "#c:nuggets/netherite"
+  },
+  "result": {
+    "id": "cyclic:netherite_bars",
+    "count": 16
+  }
+}

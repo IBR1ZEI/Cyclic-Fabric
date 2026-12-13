@@ -1,0 +1,18 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:coarse_dirt"
+  ],
+  "mix": {
+    "ingredient": "#c:biomass",
+    "amount": 1000
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 300
+  },
+  "result": {
+    "id": "minecraft:moss_block",
+    "count": 1
+  }
+}

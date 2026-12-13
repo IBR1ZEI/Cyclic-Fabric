@@ -1,0 +1,8 @@
+{
+  "icon": "trinkets:container/slots/charm",
+  "order": 0,
+  "amount": 4,
+  "validator_predicates": [
+    "trinkets:default"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " th",
+    " st",
+    "s  "
+  ],
+  "key": {
+    "s": "minecraft:stick",
+    "t": "minecraft:stone",
+    "h": "minecraft:wooden_hoe"
+  },
+  "result": {
+    "id": "cyclic:rotation_wand",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ooo",
+    "oeo",
+    " e "
+  ],
+  "key": {
+    "e": "#c:storage_blocks/quartz",
+    "o": "#c:obsidians"
+  },
+  "result": {
+    "id": "cyclic:mattock",
+    "count": 1
+  }
+}

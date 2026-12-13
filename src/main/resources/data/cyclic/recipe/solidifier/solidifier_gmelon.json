@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "cyclic:biomass",
+    "minecraft:charcoal",
+    "minecraft:dirt"
+  ],
+  "mix": {
+    "ingredient": "#c:biomass",
+    "amount": 500
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 40
+  },
+  "result": {
+    "id": "cyclic:peat_unbaked",
+    "count": 1
+  }
+}

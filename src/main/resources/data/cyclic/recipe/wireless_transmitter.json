@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "isi",
+    "sqs",
+    "isi"
+  ],
+  "key": {
+    "i": "#c:nuggets/copper",
+    "q": "cyclic:lever_remote",
+    "s": "minecraft:repeater"
+  },
+  "result": {
+    "id": "cyclic:wireless_transmitter",
+    "count": 1
+  }
+}

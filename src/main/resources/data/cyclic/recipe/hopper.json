@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "b b",
+    "bcb",
+    " b "
+  ],
+  "key": {
+    "b": "#minecraft:wooden_slabs",
+    "c": "#c:chests/wooden"
+  },
+  "result": {
+    "id": "cyclic:hopper",
+    "count": 1
+  }
+}

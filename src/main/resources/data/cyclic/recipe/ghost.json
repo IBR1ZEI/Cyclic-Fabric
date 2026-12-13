@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sis",
+    "iri",
+    "sis"
+  ],
+  "key": {
+    "s": "#c:strings",
+    "i": "minecraft:iron_nugget",
+    "r": "#c:dyes/gray"
+  },
+  "result": {
+    "id": "cyclic:ghost",
+    "count": 8
+  }
+}

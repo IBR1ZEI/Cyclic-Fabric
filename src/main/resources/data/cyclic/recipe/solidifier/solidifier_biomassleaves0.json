@@ -1,0 +1,18 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "#minecraft:leaves"
+  ],
+  "mix": {
+    "ingredient": "minecraft:water",
+    "amount": 50
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 120
+  },
+  "result": {
+    "id": "cyclic:biomass",
+    "count": 1
+  }
+}

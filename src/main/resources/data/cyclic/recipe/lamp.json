@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:redstone_lamp",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "cyclic:lamp",
+    "count": 1
+  }
+}

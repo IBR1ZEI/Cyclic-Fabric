@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "#c:slime_balls",
+    "#c:slime_balls",
+    "#c:slime_balls"
+  ],
+  "mix": {
+    "ingredient": "#c:magma",
+    "amount": 150
+  },
+  "energy": {
+    "rfpertick": 500,
+    "ticks": 220
+  },
+  "result": {
+    "id": "minecraft:magma_cream",
+    "count": 3
+  }
+}

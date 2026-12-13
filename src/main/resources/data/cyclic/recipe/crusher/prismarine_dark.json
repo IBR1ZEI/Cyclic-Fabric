@@ -1,0 +1,28 @@
+{
+  "type": "cyclic:crusher",
+  "ingredient": "minecraft:dark_prismarine",
+  "energy": {
+    "rfpertick": 20,
+    "ticks": 160
+  },
+  "result": {
+    "id": "minecraft:prismarine_shard",
+    "count": 8
+  },
+  "bonus": {
+    "percent": 90,
+    "bonus": {
+      "id": "minecraft:black_dye",
+      "count": 1
+    }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "cyclic:crusher"
+      ]
+    }
+  ]
+}

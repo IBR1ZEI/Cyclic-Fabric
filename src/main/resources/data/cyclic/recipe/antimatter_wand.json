@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bbb",
+    " s ",
+    "gsg"
+  ],
+  "key": {
+    "b": "#c:dyes/blue",
+    "s": "minecraft:sponge",
+    "g": "minecraft:sugar"
+  },
+  "result": {
+    "id": "cyclic:antimatter_wand",
+    "count": 1
+  }
+}

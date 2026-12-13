@@ -1,0 +1,8 @@
+{
+  "icon": "trinkets:container/slots/empty",
+  "order": 0,
+  "amount": 1,
+  "validator_predicates": [
+    "trinkets:default"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ssl",
+    "skl",
+    "lli"
+  ],
+  "key": {
+    "s": "#c:slime_balls",
+    "i": "cyclic:gem_amber",
+    "k": "minecraft:turtle_scute",
+    "l": "#c:leathers"
+  },
+  "result": {
+    "id": "cyclic:glove_climb",
+    "count": 1
+  }
+}

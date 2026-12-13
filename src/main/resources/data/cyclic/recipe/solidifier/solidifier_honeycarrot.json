@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:carrot",
+    "minecraft:gold_nugget",
+    "minecraft:carrot"
+  ],
+  "mix": {
+    "ingredient": "#c:honey",
+    "amount": 100
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 100
+  },
+  "result": {
+    "id": "minecraft:golden_carrot",
+    "count": 2
+  }
+}

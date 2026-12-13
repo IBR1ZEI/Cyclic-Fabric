@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "wac",
+    " da",
+    "d w"
+  ],
+  "key": {
+    "w": "minecraft:cobweb",
+    "a": "cyclic:gem_amber",
+    "d": "minecraft:blaze_rod",
+    "c": "minecraft:purple_stained_glass"
+  },
+  "result": {
+    "id": "cyclic:evoker_fang",
+    "count": 1
+  }
+}

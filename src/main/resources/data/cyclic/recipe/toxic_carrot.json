@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cpc",
+    "cdc",
+    "cbc"
+  ],
+  "key": {
+    "c": "minecraft:golden_carrot",
+    "b": "minecraft:beetroot",
+    "p": "minecraft:poisonous_potato",
+    "d": "minecraft:fermented_spider_eye"
+  },
+  "result": {
+    "id": "cyclic:toxic_carrot",
+    "count": 1
+  }
+}

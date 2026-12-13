@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cdc",
+    "ckc",
+    "cdc"
+  ],
+  "key": {
+    "c": "minecraft:golden_carrot",
+    "d": "minecraft:ender_pearl",
+    "k": "minecraft:cake"
+  },
+  "result": {
+    "id": "cyclic:carrot_ender",
+    "count": 6
+  }
+}

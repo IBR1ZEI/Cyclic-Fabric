@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "ggg",
+    "iii"
+  ],
+  "key": {
+    "s": "#c:slime_balls",
+    "g": "#c:ingots/copper",
+    "i": "#c:leathers"
+  },
+  "result": {
+    "id": "cyclic:plate_launch",
+    "count": 8
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cc",
+    "pp"
+  ],
+  "key": {
+    "c": "#c:obsidians",
+    "p": "minecraft:stone_pressure_plate"
+  },
+  "result": {
+    "id": "cyclic:obsidian_pressure_plate",
+    "count": 2
+  }
+}

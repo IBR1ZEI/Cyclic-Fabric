@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "btb",
+    "fcf",
+    "btb"
+  ],
+  "key": {
+    "b": "#c:dyes/light_blue",
+    "c": "cyclic:crafter",
+    "t": "minecraft:dropper",
+    "f": "minecraft:piston"
+  },
+  "result": {
+    "id": "cyclic:packager",
+    "count": 1
+  }
+}

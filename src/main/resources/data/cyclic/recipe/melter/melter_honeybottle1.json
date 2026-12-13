@@ -1,0 +1,14 @@
+{
+  "type": "cyclic:melter",
+  "ingredients": [
+    "minecraft:honey_bottle"
+  ],
+  "energy": {
+    "rfpertick": 80,
+    "ticks": 60
+  },
+  "result": {
+    "id": "cyclic:honey",
+    "amount": 250
+  }
+}

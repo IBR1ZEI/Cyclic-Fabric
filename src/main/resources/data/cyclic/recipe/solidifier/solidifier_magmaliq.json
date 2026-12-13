@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:stone",
+    "minecraft:stone",
+    "minecraft:stone"
+  ],
+  "mix": {
+    "ingredient": "#c:magma",
+    "amount": 2700
+  },
+  "energy": {
+    "rfpertick": 500,
+    "ticks": 220
+  },
+  "result": {
+    "id": "minecraft:magma_block",
+    "count": 3
+  }
+}

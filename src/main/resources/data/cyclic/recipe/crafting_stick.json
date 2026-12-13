@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " t",
+    "s "
+  ],
+  "key": {
+    "t": "minecraft:crafting_table",
+    "s": "#c:rods/wooden"
+  },
+  "result": {
+    "id": "cyclic:crafting_stick",
+    "count": 1
+  }
+}

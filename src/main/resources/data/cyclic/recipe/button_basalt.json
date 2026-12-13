@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:basalt",
+    "minecraft:stone_button"
+  ],
+  "result": {
+    "id": "cyclic:button_basalt",
+    "count": 2
+  }
+}

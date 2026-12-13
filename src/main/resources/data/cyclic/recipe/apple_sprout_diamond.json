@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    "cac",
+    "ccc"
+  ],
+  "key": {
+    "a": "cyclic:apple_chocolate",
+    "c": "minecraft:diamond"
+  },
+  "result": {
+    "id": "cyclic:apple_sprout_diamond",
+    "count": 2
+  }
+}

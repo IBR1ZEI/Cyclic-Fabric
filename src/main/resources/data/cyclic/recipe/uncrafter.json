@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "r r",
+    "gsg",
+    "ccc"
+  ],
+  "key": {
+    "c": "minecraft:calcite",
+    "s": "cyclic:gem_obsidian",
+    "g": "#c:nuggets/netherite",
+    "r": "minecraft:diamond"
+  },
+  "result": {
+    "id": "cyclic:uncrafter",
+    "count": 1
+  }
+}

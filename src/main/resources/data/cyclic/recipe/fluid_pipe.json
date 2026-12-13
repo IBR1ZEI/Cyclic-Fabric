@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sis",
+    "i i",
+    "sis"
+  ],
+  "key": {
+    "s": "minecraft:brick_stairs",
+    "i": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "cyclic:fluid_pipe",
+    "count": 8
+  }
+}

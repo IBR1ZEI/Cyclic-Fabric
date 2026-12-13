@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cyclic:cask"
+  ],
+  "result": {
+    "id": "cyclic:cask",
+    "count": 1
+  }
+}

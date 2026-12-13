@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "#c:gems/emerald",
+    "cyclic:gem_amber",
+    "minecraft:chorus_fruit"
+  ],
+  "mix": {
+    "ingredient": "#c:slime",
+    "amount": 500
+  },
+  "energy": {
+    "rfpertick": 1500,
+    "ticks": 300
+  },
+  "result": {
+    "id": "cyclic:gem_obsidian",
+    "count": 1
+  }
+}

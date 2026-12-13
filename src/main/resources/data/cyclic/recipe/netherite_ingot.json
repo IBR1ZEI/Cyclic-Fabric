@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:nuggets/netherite",
+    "#c:nuggets/netherite",
+    "#c:nuggets/netherite",
+    "#c:nuggets/netherite",
+    "#c:nuggets/netherite",
+    "#c:nuggets/netherite",
+    "#c:nuggets/netherite",
+    "#c:nuggets/netherite",
+    "#c:nuggets/netherite"
+  ],
+  "result": {
+    "id": "minecraft:netherite_ingot",
+    "count": 1
+  }
+}

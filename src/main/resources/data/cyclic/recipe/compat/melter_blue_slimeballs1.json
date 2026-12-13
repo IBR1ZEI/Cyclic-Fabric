@@ -1,0 +1,22 @@
+{
+  "type": "cyclic:melter",
+  "ingredients": [
+    "tconstruct:sky_slime_ball"
+  ],
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 160
+  },
+  "result": {
+    "id": "tconstruct:sky_slime",
+    "amount": 250
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "tconstruct"
+      ]
+    }
+  ]
+}

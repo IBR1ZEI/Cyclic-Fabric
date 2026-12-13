@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s ",
+    "sos",
+    " s "
+  ],
+  "key": {
+    "o": "minecraft:glowstone_dust",
+    "s": "cyclic:dark_glass"
+  },
+  "result": {
+    "id": "cyclic:light_camo",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rlr",
+    "gqg",
+    "hhh"
+  ],
+  "key": {
+    "l": "minecraft:quartz",
+    "g": "minecraft:dropper",
+    "r": "minecraft:redstone_block",
+    "h": "minecraft:observer",
+    "q": "cyclic:gem_amber"
+  },
+  "result": {
+    "id": "cyclic:structure",
+    "count": 1
+  }
+}

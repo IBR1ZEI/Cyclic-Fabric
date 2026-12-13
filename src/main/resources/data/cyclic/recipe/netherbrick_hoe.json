@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " cc",
+    " d ",
+    " d "
+  ],
+  "key": {
+    "d": "minecraft:stick",
+    "c": "minecraft:nether_brick"
+  },
+  "result": {
+    "id": "cyclic:netherbrick_hoe",
+    "count": 1
+  }
+}

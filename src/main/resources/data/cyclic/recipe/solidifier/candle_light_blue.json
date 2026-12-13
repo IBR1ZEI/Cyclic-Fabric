@@ -1,0 +1,19 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "#c:strings",
+    "#c:dyes/light_blue"
+  ],
+  "mix": {
+    "ingredient": "#c:wax",
+    "amount": 100
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 120
+  },
+  "result": {
+    "id": "minecraft:light_blue_candle",
+    "count": 1
+  }
+}

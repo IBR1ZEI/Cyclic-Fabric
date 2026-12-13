@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sbs",
+    "ooo"
+  ],
+  "key": {
+    "b": "cyclic:sponge_milk",
+    "o": "#c:obsidians",
+    "s": "#c:glass/dark"
+  },
+  "result": {
+    "id": "cyclic:anti_beacon",
+    "count": 1
+  }
+}

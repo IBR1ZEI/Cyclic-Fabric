@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ooo",
+    "oro",
+    "ooo"
+  ],
+  "key": {
+    "o": "#c:obsidians",
+    "r": "minecraft:repeater"
+  },
+  "result": {
+    "id": "cyclic:unbreakable_reactive",
+    "count": 4
+  }
+}

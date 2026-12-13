@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:melon_slice",
+    "minecraft:gold_nugget",
+    "minecraft:melon_slice"
+  ],
+  "mix": {
+    "ingredient": "#c:honey",
+    "amount": 100
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 100
+  },
+  "result": {
+    "id": "minecraft:glistering_melon_slice",
+    "count": 2
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WoW",
+    "WWW",
+    " W "
+  ],
+  "key": {
+    "W": "minecraft:stick",
+    "o": "#minecraft:logs"
+  },
+  "result": {
+    "id": "cyclic:shield_wood",
+    "count": 1
+  }
+}

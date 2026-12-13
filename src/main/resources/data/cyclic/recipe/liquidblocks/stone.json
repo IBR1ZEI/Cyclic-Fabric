@@ -1,0 +1,22 @@
+{
+  "type": "cyclic:melter",
+  "ingredients": [
+    "minecraft:stone"
+  ],
+  "energy": {
+    "rfpertick": 80,
+    "ticks": 60
+  },
+  "result": {
+    "id": "liquidblocks:liquid_stone",
+    "amount": 1000
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "liquidblocks"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cmc",
+    "mcm",
+    "cmc"
+  ],
+  "key": {
+    "m": "cyclic:membrane",
+    "c": "cyclic:cloud"
+  },
+  "result": {
+    "id": "cyclic:cloud_membrane",
+    "count": 4
+  }
+}

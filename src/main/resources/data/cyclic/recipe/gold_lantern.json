@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "nnn",
+    "ntn",
+    "nnn"
+  ],
+  "key": {
+    "n": "#c:nuggets/gold",
+    "t": "minecraft:torch"
+  },
+  "result": {
+    "id": "cyclic:gold_lantern",
+    "count": 1
+  }
+}

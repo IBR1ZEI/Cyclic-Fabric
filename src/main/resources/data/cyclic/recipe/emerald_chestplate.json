@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "c c",
+    "ccc",
+    "ccc"
+  ],
+  "key": {
+    "c": "minecraft:emerald"
+  },
+  "result": {
+    "id": "cyclic:emerald_chestplate",
+    "count": 1
+  }
+}

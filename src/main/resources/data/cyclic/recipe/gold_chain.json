@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "n",
+    "i",
+    "n"
+  ],
+  "key": {
+    "n": "#c:nuggets/gold",
+    "i": "#c:ingots/gold"
+  },
+  "result": {
+    "id": "cyclic:gold_chain",
+    "count": 2
+  }
+}

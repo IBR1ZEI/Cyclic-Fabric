@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pip",
+    "cbc",
+    "pip"
+  ],
+  "key": {
+    "p": "minecraft:target",
+    "i": "minecraft:cake",
+    "b": "#c:nuggets/copper",
+    "c": "minecraft:redstone_torch"
+  },
+  "result": {
+    "id": "cyclic:generator_food",
+    "count": 1
+  }
+}

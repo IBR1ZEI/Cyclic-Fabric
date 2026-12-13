@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " gi",
+    " ig",
+    "o  "
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "g": "minecraft:lapis_block",
+    "o": "#c:ingots/copper"
+  },
+  "result": {
+    "id": "cyclic:build_scepter",
+    "count": 1
+  }
+}

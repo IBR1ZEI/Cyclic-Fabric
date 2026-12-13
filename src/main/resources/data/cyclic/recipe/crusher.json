@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pip",
+    "cbc",
+    "pip"
+  ],
+  "key": {
+    "c": "minecraft:stonecutter",
+    "b": "#c:storage_blocks/flint",
+    "i": "#c:nuggets/copper",
+    "p": "#c:storage_blocks/cobblestone"
+  },
+  "result": {
+    "id": "cyclic:crusher",
+    "count": 1
+  }
+}

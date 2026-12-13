@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    "cic",
+    "ccc"
+  ],
+  "key": {
+    "c": "cyclic:biomass",
+    "i": "cyclic:peat_unbaked"
+  },
+  "result": {
+    "id": "cyclic:terra_preta",
+    "count": 4
+  }
+}

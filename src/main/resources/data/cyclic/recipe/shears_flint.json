@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "f ",
+    " f"
+  ],
+  "key": {
+    "f": "minecraft:flint"
+  },
+  "result": {
+    "id": "cyclic:shears_flint",
+    "count": 1
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "cyclic:crusher",
+  "ingredient": "minecraft:blaze_rod",
+  "energy": {
+    "rfpertick": 40,
+    "ticks": 160
+  },
+  "result": {
+    "id": "minecraft:blaze_powder",
+    "count": 2
+  },
+  "bonus": {
+    "percent": 90,
+    "bonus": {
+      "id": "minecraft:blaze_powder",
+      "count": 3
+    }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "cyclic:crusher"
+      ]
+    }
+  ]
+}

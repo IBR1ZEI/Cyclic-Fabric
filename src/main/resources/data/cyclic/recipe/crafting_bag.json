@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "is",
+    "ti"
+  ],
+  "key": {
+    "t": "cyclic:crafting_stick",
+    "s": "#c:chests/wooden",
+    "i": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "cyclic:crafting_bag",
+    "count": 1
+  }
+}

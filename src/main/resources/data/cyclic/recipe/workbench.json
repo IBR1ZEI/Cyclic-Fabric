@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:crafting_table",
+    "#minecraft:stone_tool_materials",
+    "#minecraft:stone_tool_materials"
+  ],
+  "result": {
+    "id": "cyclic:workbench",
+    "count": 1
+  }
+}

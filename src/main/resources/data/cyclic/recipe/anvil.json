@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ddd",
+    "rer",
+    "iii"
+  ],
+  "key": {
+    "r": "minecraft:redstone",
+    "i": "minecraft:iron_block",
+    "d": "minecraft:diamond",
+    "e": "cyclic:gem_obsidian"
+  },
+  "result": {
+    "id": "cyclic:anvil",
+    "count": 1
+  }
+}

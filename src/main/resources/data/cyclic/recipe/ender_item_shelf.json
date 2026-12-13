@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sss",
+    "sss"
+  ],
+  "key": {
+    "s": "#minecraft:wooden_pressure_plates"
+  },
+  "result": {
+    "id": "cyclic:ender_item_shelf",
+    "count": 1
+  }
+}

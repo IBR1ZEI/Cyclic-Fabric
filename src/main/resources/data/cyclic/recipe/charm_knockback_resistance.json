@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gfg",
+    "faf",
+    "gfg"
+  ],
+  "key": {
+    "g": "minecraft:gold_ingot",
+    "f": "minecraft:obsidian",
+    "a": "cyclic:gem_obsidian"
+  },
+  "result": {
+    "id": "cyclic:charm_knockback_resistance",
+    "count": 1
+  }
+}

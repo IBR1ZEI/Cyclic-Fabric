@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ggg",
+    "fbf",
+    "gag"
+  ],
+  "key": {
+    "g": "minecraft:gold_nugget",
+    "f": "minecraft:fermented_spider_eye",
+    "a": "cyclic:apple_lapis",
+    "b": "cyclic:gem_amber"
+  },
+  "result": {
+    "id": "cyclic:charm_boostpotion",
+    "count": 1
+  }
+}

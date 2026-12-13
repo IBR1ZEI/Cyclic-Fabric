@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pcp",
+    "xdx",
+    "pcp"
+  ],
+  "key": {
+    "c": "minecraft:crafting_table",
+    "d": "cyclic:gem_amber",
+    "x": "minecraft:sticky_piston",
+    "p": "minecraft:amethyst_block"
+  },
+  "result": {
+    "id": "cyclic:crafter",
+    "count": 1
+  }
+}

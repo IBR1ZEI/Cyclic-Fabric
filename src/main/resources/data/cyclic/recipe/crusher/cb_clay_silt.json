@@ -1,0 +1,27 @@
+{
+  "type": "cyclic:crusher",
+  "ingredient": "cobblestoney:clay_silt",
+  "energy": {
+    "rfpertick": 20,
+    "ticks": 40
+  },
+  "result": {
+    "id": "cobblestoney:loam",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "cobblestoney"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "cyclic:crusher"
+      ]
+    }
+  ]
+}

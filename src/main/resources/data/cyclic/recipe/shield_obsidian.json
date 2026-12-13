@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WoW",
+    "WWW",
+    " W "
+  ],
+  "key": {
+    "W": "#minecraft:planks",
+    "o": "#c:obsidians"
+  },
+  "result": {
+    "id": "cyclic:shield_obsidian",
+    "count": 1
+  }
+}

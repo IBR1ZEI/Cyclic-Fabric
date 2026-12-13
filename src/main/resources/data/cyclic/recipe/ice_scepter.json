@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cdc",
+    "csc",
+    " i "
+  ],
+  "key": {
+    "c": "minecraft:ice",
+    "d": "#c:nuggets/copper",
+    "s": "minecraft:redstone",
+    "i": "#c:nuggets/gold"
+  },
+  "result": {
+    "id": "cyclic:ice_scepter",
+    "count": 1
+  }
+}

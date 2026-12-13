@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " rd",
+    " ir",
+    "i  "
+  ],
+  "key": {
+    "i": "minecraft:stick",
+    "d": "minecraft:iron_hoe",
+    "r": "#c:nuggets/copper"
+  },
+  "result": {
+    "id": "cyclic:scythe_harvest",
+    "count": 1
+  }
+}

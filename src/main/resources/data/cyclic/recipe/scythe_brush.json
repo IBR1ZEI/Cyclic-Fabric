@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " th",
+    " st",
+    "s  "
+  ],
+  "key": {
+    "s": "minecraft:stick",
+    "t": "minecraft:iron_nugget",
+    "h": "minecraft:stone_hoe"
+  },
+  "result": {
+    "id": "cyclic:scythe_brush",
+    "count": 1
+  }
+}

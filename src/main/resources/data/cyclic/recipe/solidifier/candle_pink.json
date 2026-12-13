@@ -1,0 +1,19 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "#c:strings",
+    "#c:dyes/pink"
+  ],
+  "mix": {
+    "ingredient": "#c:wax",
+    "amount": 100
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 120
+  },
+  "result": {
+    "id": "minecraft:pink_candle",
+    "count": 1
+  }
+}

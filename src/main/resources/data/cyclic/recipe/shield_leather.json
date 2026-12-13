@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WoW",
+    "WWW",
+    " W "
+  ],
+  "key": {
+    "W": "#minecraft:planks",
+    "o": "#c:leathers"
+  },
+  "result": {
+    "id": "cyclic:shield_leather",
+    "count": 1
+  }
+}

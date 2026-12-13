@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rlr",
+    "g g",
+    "ooo"
+  ],
+  "key": {
+    "o": "minecraft:cobblestone_slab",
+    "g": "#c:nuggets/copper",
+    "l": "minecraft:dropper",
+    "r": "minecraft:diorite"
+  },
+  "result": {
+    "id": "cyclic:breaker",
+    "count": 1
+  }
+}

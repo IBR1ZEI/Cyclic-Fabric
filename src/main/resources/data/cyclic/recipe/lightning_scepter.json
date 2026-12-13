@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ngn",
+    "nsn",
+    " o "
+  ],
+  "key": {
+    "g": "#c:nuggets/netherite",
+    "o": "minecraft:glowstone",
+    "n": "minecraft:ender_pearl",
+    "s": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "cyclic:lightning_scepter",
+    "count": 1
+  }
+}

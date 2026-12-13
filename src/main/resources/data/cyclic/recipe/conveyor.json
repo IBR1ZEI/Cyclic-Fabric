@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "r r",
+    "rcr",
+    "r r"
+  ],
+  "key": {
+    "r": "minecraft:rail",
+    "c": "#c:dusts/redstone"
+  },
+  "result": {
+    "id": "cyclic:conveyor",
+    "count": 8
+  }
+}

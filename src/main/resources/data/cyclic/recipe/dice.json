@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sts",
+    "t t",
+    "sts"
+  ],
+  "key": {
+    "t": "#minecraft:stone_crafting_materials",
+    "s": "#c:storage_blocks/cobblestone"
+  },
+  "result": {
+    "id": "cyclic:dice",
+    "count": 4
+  }
+}

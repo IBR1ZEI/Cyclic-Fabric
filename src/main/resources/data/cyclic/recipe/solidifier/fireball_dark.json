@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "cyclic:fireball",
+    "minecraft:dark_prismarine",
+    "minecraft:chorus_fruit"
+  ],
+  "mix": {
+    "ingredient": "#c:magma",
+    "amount": 2000
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 120
+  },
+  "result": {
+    "id": "cyclic:fireball_dark",
+    "count": 2
+  }
+}

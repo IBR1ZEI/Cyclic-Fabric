@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "crc",
+    " b ",
+    " b "
+  ],
+  "key": {
+    "c": "minecraft:gold_ingot",
+    "b": "cyclic:gem_amber",
+    "r": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "cyclic:wand_hypno",
+    "count": 1
+  }
+}

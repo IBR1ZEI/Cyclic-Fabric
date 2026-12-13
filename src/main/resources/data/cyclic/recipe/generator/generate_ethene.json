@@ -1,0 +1,26 @@
+{
+  "type": "cyclic:generator_fluid",
+  "fuel": {
+    "ingredient": "mekanism:ethene",
+    "amount": 1000
+  },
+  "energy": {
+    "rfpertick": 60,
+    "ticks": 100
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "cyclic:generator_fluid"
+      ]
+    }
+  ]
+}

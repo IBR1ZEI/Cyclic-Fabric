@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ddd",
+    " d ",
+    "sss"
+  ],
+  "key": {
+    "s": "minecraft:anvil",
+    "d": "#c:storage_blocks/iron"
+  },
+  "result": {
+    "id": "cyclic:anvil_void",
+    "count": 1
+  }
+}

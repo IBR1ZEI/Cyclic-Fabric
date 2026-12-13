@@ -1,0 +1,21 @@
+{
+  "type": "cyclic:crusher",
+  "ingredient": "#c:sandstone/blocks",
+  "energy": {
+    "rfpertick": 10,
+    "ticks": 60
+  },
+  "result": {
+    "id": "minecraft:sand",
+    "count": 4
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "cyclic:crusher"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WoW",
+    "WWW",
+    " W "
+  ],
+  "key": {
+    "W": "#minecraft:planks",
+    "o": "#c:storage_blocks/flint"
+  },
+  "result": {
+    "id": "cyclic:shield_flint",
+    "count": 1
+  }
+}

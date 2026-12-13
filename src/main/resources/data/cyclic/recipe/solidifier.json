@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rlr",
+    "gqg",
+    "hhh"
+  ],
+  "key": {
+    "l": "minecraft:quartz",
+    "g": "#c:glass_blocks/colorless",
+    "r": "#c:storage_blocks/lapis",
+    "h": "cyclic:obsidian_pressure_plate",
+    "q": "#c:storage_blocks/cobblestone"
+  },
+  "result": {
+    "id": "cyclic:solidifier",
+    "count": 1
+  }
+}

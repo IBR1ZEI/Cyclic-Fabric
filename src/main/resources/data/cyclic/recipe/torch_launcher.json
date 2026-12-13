@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " gc",
+    " cg",
+    "l  "
+  ],
+  "key": {
+    "g": "minecraft:gold_ingot",
+    "c": "minecraft:coal_block",
+    "l": "#minecraft:logs"
+  },
+  "result": {
+    "id": "cyclic:torch_launcher",
+    "count": 1
+  }
+}

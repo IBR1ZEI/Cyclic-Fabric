@@ -1,0 +1,28 @@
+{
+  "type": "cyclic:crusher",
+  "ingredient": "minecraft:lilac",
+  "energy": {
+    "rfpertick": 10,
+    "ticks": 100
+  },
+  "result": {
+    "id": "minecraft:magenta_dye",
+    "count": 3
+  },
+  "bonus": {
+    "percent": 50,
+    "bonus": {
+      "id": "minecraft:magenta_dye",
+      "count": 1
+    }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "cyclic:crusher"
+      ]
+    }
+  ]
+}

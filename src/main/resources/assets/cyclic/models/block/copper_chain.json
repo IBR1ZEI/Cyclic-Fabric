@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_chain",
+  "textures": {
+    "particle": "cyclic:block/copper_chain",
+    "texture": "cyclic:block/copper_chain"
+  }
+}

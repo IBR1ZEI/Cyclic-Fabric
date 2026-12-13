@@ -1,0 +1,26 @@
+{
+  "type": "cyclic:melter",
+  "ingredients": [
+    "minecraft:slime_block",
+    "minecraft:slime_block"
+  ],
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 160
+  },
+  "result": {
+    "id": "cyclic:slime",
+    "amount": 4500
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "tconstruct"
+        ]
+      }
+    }
+  ]
+}

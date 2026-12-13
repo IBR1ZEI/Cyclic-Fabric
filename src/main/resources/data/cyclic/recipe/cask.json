@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rsr",
+    "scs",
+    "rsr"
+  ],
+  "key": {
+    "s": "minecraft:barrel",
+    "r": "#minecraft:logs",
+    "c": "minecraft:sandstone"
+  },
+  "result": {
+    "id": "cyclic:cask",
+    "count": 2
+  }
+}

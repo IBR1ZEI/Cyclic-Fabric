@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gag",
+    "fsf",
+    "gag"
+  ],
+  "key": {
+    "s": "#c:storage_blocks/flint",
+    "g": "minecraft:gold_nugget",
+    "f": "minecraft:gunpowder",
+    "a": "minecraft:redstone"
+  },
+  "result": {
+    "id": "cyclic:charm_stealthpotion",
+    "count": 1
+  }
+}

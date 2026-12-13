@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s s",
+    "sds",
+    "s s"
+  ],
+  "key": {
+    "s": "minecraft:stick",
+    "d": "#c:dyes/red"
+  },
+  "result": {
+    "id": "cyclic:scaffold_responsive",
+    "count": 16
+  }
+}

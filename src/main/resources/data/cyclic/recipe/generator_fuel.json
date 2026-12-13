@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pip",
+    "cbc",
+    "pip"
+  ],
+  "key": {
+    "p": "minecraft:coal_block",
+    "i": "minecraft:piston",
+    "b": "#c:nuggets/copper",
+    "c": "minecraft:repeater"
+  },
+  "result": {
+    "id": "cyclic:generator_fuel",
+    "count": 1
+  }
+}

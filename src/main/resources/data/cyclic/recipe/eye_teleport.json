@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "eee",
+    "eee",
+    "eee"
+  ],
+  "key": {
+    "e": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "cyclic:eye_teleport",
+    "count": 1
+  }
+}

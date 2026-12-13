@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    "cac",
+    "ccc"
+  ],
+  "key": {
+    "a": "cyclic:apple_chocolate",
+    "c": "minecraft:emerald"
+  },
+  "result": {
+    "id": "cyclic:apple_sprout_emerald",
+    "count": 2
+  }
+}

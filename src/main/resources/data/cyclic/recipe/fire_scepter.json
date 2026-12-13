@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ngn",
+    "nsn",
+    " o "
+  ],
+  "key": {
+    "g": "cyclic:fireball",
+    "o": "#c:obsidians",
+    "n": "#c:nuggets/gold",
+    "s": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "cyclic:fire_scepter",
+    "count": 1
+  }
+}

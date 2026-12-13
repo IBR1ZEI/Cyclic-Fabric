@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    "cac",
+    "ccc"
+  ],
+  "key": {
+    "a": "cyclic:apple_honey",
+    "c": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "cyclic:apple_ender",
+    "count": 1
+  }
+}

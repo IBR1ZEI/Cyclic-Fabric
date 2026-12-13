@@ -1,0 +1,23 @@
+{
+  "type": "cyclic:melter",
+  "ingredients": [
+    "tconstruct:blood_slime",
+    "tconstruct:blood_slime"
+  ],
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 160
+  },
+  "result": {
+    "id": "tconstruct:blood",
+    "amount": 4500
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "tconstruct"
+      ]
+    }
+  ]
+}

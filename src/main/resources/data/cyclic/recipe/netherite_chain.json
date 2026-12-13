@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "n",
+    "i",
+    "n"
+  ],
+  "key": {
+    "n": "#c:nuggets/netherite",
+    "i": "#c:ingots/netherite"
+  },
+  "result": {
+    "id": "cyclic:netherite_chain",
+    "count": 4
+  }
+}

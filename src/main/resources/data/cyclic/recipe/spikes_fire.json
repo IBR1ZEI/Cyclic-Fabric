@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s",
+    "t"
+  ],
+  "key": {
+    "s": "cyclic:fireball",
+    "t": "cyclic:spikes_iron"
+  },
+  "result": {
+    "id": "cyclic:spikes_fire",
+    "count": 1
+  }
+}

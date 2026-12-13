@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cbc",
+    "bab",
+    "cbc"
+  ],
+  "key": {
+    "c": "#c:nuggets/copper",
+    "b": "minecraft:heavy_weighted_pressure_plate",
+    "a": "minecraft:redstone_block"
+  },
+  "result": {
+    "id": "cyclic:battery",
+    "count": 1
+  }
+}

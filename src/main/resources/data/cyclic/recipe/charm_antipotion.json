@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ggg",
+    "fxf",
+    "gag"
+  ],
+  "key": {
+    "x": "minecraft:amethyst_shard",
+    "g": "minecraft:gold_nugget",
+    "f": "minecraft:fermented_spider_eye",
+    "a": "#c:storage_blocks/ender_pearl"
+  },
+  "result": {
+    "id": "cyclic:charm_antipotion",
+    "count": 1
+  }
+}

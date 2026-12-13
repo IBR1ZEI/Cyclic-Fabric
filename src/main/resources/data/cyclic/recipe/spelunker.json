@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " gs",
+    " bg",
+    "b  "
+  ],
+  "key": {
+    "b": "minecraft:stick",
+    "s": "#c:storage_blocks/flint",
+    "g": "#c:dyes/light_blue"
+  },
+  "result": {
+    "id": "cyclic:spelunker",
+    "count": 1
+  }
+}

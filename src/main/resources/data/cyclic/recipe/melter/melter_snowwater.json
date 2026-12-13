@@ -1,0 +1,15 @@
+{
+  "type": "cyclic:melter",
+  "ingredients": [
+    "minecraft:snow_block",
+    "minecraft:snow_block"
+  ],
+  "energy": {
+    "rfpertick": 40,
+    "ticks": 120
+  },
+  "result": {
+    "id": "minecraft:water",
+    "amount": 200
+  }
+}

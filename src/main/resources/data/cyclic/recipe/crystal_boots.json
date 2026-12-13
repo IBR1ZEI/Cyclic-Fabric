@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cdc",
+    "c c"
+  ],
+  "key": {
+    "d": "minecraft:diamond_boots",
+    "c": "cyclic:gem_obsidian"
+  },
+  "result": {
+    "id": "cyclic:crystal_boots",
+    "count": 1
+  }
+}

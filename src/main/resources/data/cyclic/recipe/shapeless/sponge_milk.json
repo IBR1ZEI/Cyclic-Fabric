@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:sponge",
+    "#c:milk",
+    "#c:dyes/magenta"
+  ],
+  "result": {
+    "id": "cyclic:sponge_milk",
+    "count": 1
+  }
+}

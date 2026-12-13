@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s s",
+    " s ",
+    "s s"
+  ],
+  "key": {
+    "s": "minecraft:stick"
+  },
+  "result": {
+    "id": "cyclic:scaffold_fragile",
+    "count": 16
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bcb",
+    "cbc",
+    "bcb"
+  ],
+  "key": {
+    "b": "cyclic:biomass",
+    "c": "cyclic:peat_fuel"
+  },
+  "result": {
+    "id": "cyclic:peat_unbaked",
+    "count": 8
+  }
+}

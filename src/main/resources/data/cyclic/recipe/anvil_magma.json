@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ddd",
+    " s ",
+    "rfr"
+  ],
+  "key": {
+    "s": "#c:storage_blocks/cobblestone",
+    "d": "minecraft:magma_block",
+    "r": "#c:obsidians",
+    "f": "cyclic:fireball"
+  },
+  "result": {
+    "id": "cyclic:anvil_magma",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:gravel",
+    "minecraft:gravel",
+    "minecraft:gravel"
+  ],
+  "mix": {
+    "ingredient": "minecraft:lava",
+    "amount": 1000
+  },
+  "energy": {
+    "rfpertick": 500,
+    "ticks": 220
+  },
+  "result": {
+    "id": "minecraft:magma_block",
+    "count": 1
+  }
+}

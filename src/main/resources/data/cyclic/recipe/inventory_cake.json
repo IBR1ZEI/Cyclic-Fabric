@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:ender_chest",
+    "minecraft:pumpkin_pie",
+    "minecraft:cake",
+    "minecraft:cookie",
+    "#c:nuggets/copper",
+    "minecraft:poisonous_potato",
+    "#c:gems/prismarine",
+    "#c:gems/emerald",
+    "#c:gems/quartz"
+  ],
+  "result": {
+    "id": "cyclic:inventory_cake",
+    "count": 1
+  }
+}

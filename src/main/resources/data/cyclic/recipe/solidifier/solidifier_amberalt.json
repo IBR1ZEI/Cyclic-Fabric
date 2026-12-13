@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:fire_charge",
+    "#c:storage_blocks/redstone",
+    "#c:ingots/gold"
+  ],
+  "mix": {
+    "ingredient": "#c:magma",
+    "amount": 1000
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 120
+  },
+  "result": {
+    "id": "cyclic:gem_amber",
+    "count": 2
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " gd",
+    " ig",
+    "i  "
+  ],
+  "key": {
+    "i": "#c:storage_blocks/cobblestone",
+    "d": "minecraft:diamond",
+    "g": "minecraft:light_blue_stained_glass"
+  },
+  "result": {
+    "id": "cyclic:prospector",
+    "count": 1
+  }
+}

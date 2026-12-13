@@ -1,0 +1,18 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:dirt"
+  ],
+  "mix": {
+    "ingredient": "#c:biomass",
+    "amount": 100
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 60
+  },
+  "result": {
+    "id": "minecraft:grass_block",
+    "count": 1
+  }
+}

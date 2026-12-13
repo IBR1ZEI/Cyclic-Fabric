@@ -1,0 +1,15 @@
+{
+  "type": "cyclic:melter",
+  "ingredients": [
+    "cyclic:experience_food",
+    "minecraft:ghast_tear"
+  ],
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 160
+  },
+  "result": {
+    "id": "cyclic:xpjuice",
+    "amount": 1200
+  }
+}

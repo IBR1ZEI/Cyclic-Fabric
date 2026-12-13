@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pip",
+    "cbc",
+    "pip"
+  ],
+  "key": {
+    "p": "minecraft:lava_bucket",
+    "i": "minecraft:piston",
+    "b": "minecraft:magma_block",
+    "c": "minecraft:repeater"
+  },
+  "result": {
+    "id": "cyclic:generator_fluid",
+    "count": 1
+  }
+}

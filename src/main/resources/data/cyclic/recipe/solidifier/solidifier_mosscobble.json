@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:cobblestone",
+    "minecraft:cobblestone",
+    "minecraft:cobblestone"
+  ],
+  "mix": {
+    "ingredient": "#c:biomass",
+    "amount": 10
+  },
+  "energy": {
+    "rfpertick": 50,
+    "ticks": 60
+  },
+  "result": {
+    "id": "minecraft:mossy_cobblestone",
+    "count": 3
+  }
+}

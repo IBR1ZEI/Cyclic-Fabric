@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cyclic:flower_lime_carnation"
+  ],
+  "result": {
+    "id": "minecraft:lime_dye",
+    "count": 2
+  }
+}

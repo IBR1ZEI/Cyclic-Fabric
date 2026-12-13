@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " fd",
+    "dgf",
+    " fd"
+  ],
+  "key": {
+    "d": "#c:nuggets/copper",
+    "g": "minecraft:amethyst_shard",
+    "f": "minecraft:stick"
+  },
+  "result": {
+    "id": "cyclic:boomerang_carry",
+    "count": 1
+  }
+}

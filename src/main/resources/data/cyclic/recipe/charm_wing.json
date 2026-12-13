@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "wgw",
+    "wew",
+    "i i"
+  ],
+  "key": {
+    "w": "#c:feathers",
+    "i": "#c:leathers",
+    "e": "minecraft:amethyst_shard",
+    "g": "#c:ingots/copper"
+  },
+  "result": {
+    "id": "cyclic:charm_wing",
+    "count": 1
+  }
+}

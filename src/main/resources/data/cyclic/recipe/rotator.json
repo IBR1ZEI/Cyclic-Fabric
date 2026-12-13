@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s ",
+    "lml",
+    "ooo"
+  ],
+  "key": {
+    "o": "#c:nuggets/copper",
+    "s": "minecraft:piston",
+    "l": "#minecraft:logs",
+    "m": "#c:storage_blocks/cobblestone"
+  },
+  "result": {
+    "id": "cyclic:rotator",
+    "count": 1
+  }
+}

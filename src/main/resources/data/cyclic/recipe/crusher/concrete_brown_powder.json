@@ -1,0 +1,28 @@
+{
+  "type": "cyclic:crusher",
+  "ingredient": "minecraft:brown_concrete_powder",
+  "energy": {
+    "rfpertick": 40,
+    "ticks": 60
+  },
+  "result": {
+    "id": "minecraft:sand",
+    "count": 1
+  },
+  "bonus": {
+    "percent": 10,
+    "bonus": {
+      "id": "minecraft:brown_dye",
+      "count": 1
+    }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "cyclic:crusher"
+      ]
+    }
+  ]
+}

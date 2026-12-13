@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s ",
+    "srs",
+    "ttt"
+  ],
+  "key": {
+    "s": "minecraft:iron_bars",
+    "t": "minecraft:iron_ingot",
+    "r": "minecraft:repeater"
+  },
+  "result": {
+    "id": "cyclic:spikes_iron",
+    "count": 4
+  }
+}

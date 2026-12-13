@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s ",
+    "lcl",
+    "lll"
+  ],
+  "key": {
+    "c": "minecraft:clay",
+    "s": "#c:strings",
+    "l": "#c:leathers"
+  },
+  "result": {
+    "id": "cyclic:tile_transporter_empty",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ab",
+    "cd"
+  ],
+  "key": {
+    "a": "minecraft:pumpkin_pie",
+    "b": "minecraft:fermented_spider_eye",
+    "c": "minecraft:beetroot",
+    "d": "minecraft:cookie"
+  },
+  "result": {
+    "id": "cyclic:heart_empty",
+    "count": 1
+  }
+}

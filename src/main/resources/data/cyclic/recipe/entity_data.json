@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cac",
+    "cpc",
+    "cac"
+  ],
+  "key": {
+    "a": "#c:dyes/gray",
+    "c": "minecraft:iron_nugget",
+    "p": "cyclic:carbon_paper"
+  },
+  "result": {
+    "id": "cyclic:entity_data",
+    "count": 4
+  }
+}

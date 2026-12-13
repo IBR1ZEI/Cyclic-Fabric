@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "cyclic:charm_magicdefense",
+      "required": false
+    },
+    {
+      "id": "cyclic:charm_wing",
+      "required": false
+    },
+    {
+      "id": "cyclic:charm_invisible",
+      "required": false
+    }
+  ]
+}

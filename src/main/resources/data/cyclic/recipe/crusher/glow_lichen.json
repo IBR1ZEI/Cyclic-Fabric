@@ -1,0 +1,28 @@
+{
+  "type": "cyclic:crusher",
+  "ingredient": "minecraft:glow_lichen",
+  "energy": {
+    "rfpertick": 40,
+    "ticks": 600
+  },
+  "result": {
+    "id": "minecraft:glowstone_dust",
+    "count": 1
+  },
+  "bonus": {
+    "percent": 10,
+    "bonus": {
+      "id": "minecraft:vine",
+      "count": 1
+    }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "cyclic:crusher"
+      ]
+    }
+  ]
+}

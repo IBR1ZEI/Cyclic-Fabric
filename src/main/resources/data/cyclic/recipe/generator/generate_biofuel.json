@@ -1,0 +1,26 @@
+{
+  "type": "cyclic:generator_fluid",
+  "fuel": {
+    "ingredient": "industrialforegoing:biofuel",
+    "amount": 1000
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 640
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "industrialforegoing"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "cyclic:generator_fluid"
+      ]
+    }
+  ]
+}

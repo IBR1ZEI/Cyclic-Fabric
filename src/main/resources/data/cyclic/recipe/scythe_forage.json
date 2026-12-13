@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " th",
+    " st",
+    "s  "
+  ],
+  "key": {
+    "s": "minecraft:stick",
+    "t": "minecraft:iron_nugget",
+    "h": "minecraft:golden_pickaxe"
+  },
+  "result": {
+    "id": "cyclic:scythe_forage",
+    "count": 1
+  }
+}

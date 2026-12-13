@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:dead_horn_coral",
+    "minecraft:horn_coral",
+    "minecraft:dead_horn_coral"
+  ],
+  "mix": {
+    "ingredient": "minecraft:water",
+    "amount": 100
+  },
+  "energy": {
+    "rfpertick": 500,
+    "ticks": 160
+  },
+  "result": {
+    "id": "minecraft:horn_coral",
+    "count": 3
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "cyclic:crusher",
+  "ingredient": "#c:ores/lapis",
+  "energy": {
+    "rfpertick": 70,
+    "ticks": 160
+  },
+  "result": {
+    "id": "minecraft:lapis_lazuli",
+    "count": 9
+  },
+  "bonus": {
+    "percent": 60,
+    "bonus": {
+      "id": "minecraft:lapis_lazuli",
+      "count": 12
+    }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "cyclic:crusher"
+      ]
+    }
+  ]
+}

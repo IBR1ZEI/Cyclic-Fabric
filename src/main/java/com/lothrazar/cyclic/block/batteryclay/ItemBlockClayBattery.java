@@ -1,0 +1,63 @@
+package com.lothrazar.cyclic.block.batteryclay;
+
+import com.lothrazar.cyclic.registry.TextureRegistry;
+import com.lothrazar.cyclic.util.CapabilityUtil;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.level.block.Block;
+import com.lothrazar.cyclic.lib.energy.IEnergyStorage;
+
+import java.util.function.Consumer;
+
+public class ItemBlockClayBattery extends BlockItem {
+
+  public static final String ENERGYTTMAX = "energyttmax";
+  public static final String ENERGYTT = "energytt";
+
+  public ItemBlockClayBattery(Block blockIn, Properties builder) {
+    super(blockIn, builder);
+  }
+
+  @Override
+  public boolean isBarVisible(ItemStack stack) {
+    IEnergyStorage storage = CapabilityUtil.energy(stack);
+    return storage != null && storage.getEnergyStored() > 0;
+  }
+
+  @Override
+  public int getBarWidth(ItemStack stack) {
+    float current = 0;
+    float max = 0;
+    IEnergyStorage storage = CapabilityUtil.energy(stack);
+    if (storage != null) {
+      current = storage.getEnergyStored();
+      max = storage.getMaxEnergyStored();
+    }
+    return (max == 0) ? 0 : Math.round(13.0F * current / max);
+  }
+
+  @Override
+  public int getBarColor(ItemStack stack) {
+    return TextureRegistry.COLOUR_RF_BAR;
+  }
+
+  @Override
+  public void appendHoverText(ItemStack stack, Item.TooltipContext worldIn, TooltipDisplay tooltipDisplay, Consumer<Component> tooltip, TooltipFlag flagIn) {
+    int current = 0;
+    int energyttmax = 0;
+    IEnergyStorage storage = CapabilityUtil.energy(stack);
+    if (storage != null) {
+      current = storage.getEnergyStored();
+      energyttmax = storage.getMaxEnergyStored();
+      tooltip.accept(Component.translatable(current + "/" + energyttmax).withStyle(ChatFormatting.RED));
+    }
+    super.appendHoverText(stack, worldIn, tooltipDisplay, tooltip, flagIn);
+  }
+
+}
+

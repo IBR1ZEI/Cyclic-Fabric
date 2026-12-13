@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#minecraft:candles",
+    "#c:dusts/glowstone",
+    "#c:torches"
+  ],
+  "result": {
+    "id": "cyclic:spark",
+    "count": 2
+  }
+}

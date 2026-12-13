@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "dcd",
+    " q ",
+    "r r"
+  ],
+  "key": {
+    "r": "#c:dusts/redstone",
+    "q": "#c:gems/quartz",
+    "c": "minecraft:observer",
+    "d": "#c:gems/lapis"
+  },
+  "result": {
+    "id": "cyclic:detector_item",
+    "count": 1
+  }
+}

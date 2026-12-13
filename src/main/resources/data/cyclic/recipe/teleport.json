@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "   ",
+    "ege",
+    "ccc"
+  ],
+  "key": {
+    "e": "minecraft:end_stone",
+    "c": "minecraft:calcite",
+    "g": "cyclic:gem_obsidian"
+  },
+  "result": {
+    "id": "cyclic:teleport",
+    "count": 1
+  }
+}

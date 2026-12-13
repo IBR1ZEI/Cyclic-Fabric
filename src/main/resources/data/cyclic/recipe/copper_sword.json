@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " c ",
+    " c ",
+    " d "
+  ],
+  "key": {
+    "d": "minecraft:stick",
+    "c": "#c:ingots/copper"
+  },
+  "result": {
+    "id": "cyclic:copper_sword",
+    "count": 1
+  }
+}

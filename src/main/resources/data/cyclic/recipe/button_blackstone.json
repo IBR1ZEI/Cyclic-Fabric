@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:blackstone",
+    "minecraft:stone_button"
+  ],
+  "result": {
+    "id": "cyclic:button_blackstone",
+    "count": 2
+  }
+}

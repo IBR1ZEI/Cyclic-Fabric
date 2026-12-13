@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s ",
+    "ncn",
+    "nnn"
+  ],
+  "key": {
+    "n": "minecraft:iron_nugget",
+    "s": "minecraft:iron_ingot",
+    "c": "#c:chests/wooden"
+  },
+  "result": {
+    "id": "cyclic:trash",
+    "count": 1
+  }
+}

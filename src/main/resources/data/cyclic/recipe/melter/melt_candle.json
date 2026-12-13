@@ -1,0 +1,14 @@
+{
+  "type": "cyclic:melter",
+  "ingredients": [
+    "#minecraft:candles"
+  ],
+  "energy": {
+    "rfpertick": 20,
+    "ticks": 40
+  },
+  "result": {
+    "id": "cyclic:wax",
+    "amount": 100
+  }
+}

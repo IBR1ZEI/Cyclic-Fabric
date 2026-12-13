@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cpc",
+    "cac",
+    "cpc"
+  ],
+  "key": {
+    "a": "minecraft:book",
+    "c": "cyclic:eye_redstone",
+    "p": "minecraft:end_rod"
+  },
+  "result": {
+    "id": "cyclic:ender_book",
+    "count": 1
+  }
+}

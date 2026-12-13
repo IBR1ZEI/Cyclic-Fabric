@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    " d ",
+    " d "
+  ],
+  "key": {
+    "d": "minecraft:diamond",
+    "c": "cyclic:gem_obsidian"
+  },
+  "result": {
+    "id": "cyclic:crystal_pickaxe",
+    "count": 1
+  }
+}

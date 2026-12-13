@@ -1,0 +1,38 @@
+{
+  "required": true,
+  "package": "com.lothrazar.cyclic.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "EntityPersistentDataMixin",
+    "FarmlandBlockMixin",
+    "LivingEntitySwimMixin",
+    "EnchantmentMenuMixin",
+    "ServerLevelTickMixin",
+    "LivingEntityEventsMixin",
+    "PlayerDamageMixin",
+    "MobTargetMixin",
+    "PlayerEventsMixin",
+    "LivingSleepMixin",
+    "ThrownEnderpearlMixin",
+    "ProjectileImpactMixin",
+    "ServerLevelExplosionMixin",
+    "MobSpawnMixin",
+    "ServerLevelAddEntityMixin",
+    "ItemEntityPickupMixin",
+    "ExperienceOrbPickupMixin",
+    "BowItemMixin",
+    "BoneMealItemMixin",
+    "BlockExperienceMixin",
+    "LivingTickMixin",
+    "HopperContainerMixin"
+  ],
+  "client": [
+    "client.ClientLevelTickMixin",
+    "client.KeyboardHandlerMixin",
+    "client.MouseHandlerMixin",
+    "client.SoundEngineMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

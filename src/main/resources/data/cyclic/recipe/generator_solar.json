@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cbc",
+    "cec",
+    "cpc"
+  ],
+  "key": {
+    "e": "cyclic:gem_amber",
+    "p": "minecraft:bone_block",
+    "b": "#c:enchanting_fuels",
+    "c": "#c:nuggets/copper"
+  },
+  "result": {
+    "id": "cyclic:generator_solar",
+    "count": 1
+  }
+}

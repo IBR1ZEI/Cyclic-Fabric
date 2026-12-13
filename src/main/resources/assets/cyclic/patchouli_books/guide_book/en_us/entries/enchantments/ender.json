@@ -1,0 +1,16 @@
+{
+  "name": "enchantment.cyclic.ender",
+  "icon": "minecraft:enchanted_book[stored_enchantments={\"cyclic:ender\":1}]",
+  "category": "cyclic:enchantments",
+  "pages": [
+    {
+      "type": "text",
+      "text": "enchantment.cyclic.ender.guide"
+    },
+    {
+      "type": "spotlight",
+      "item": "minecraft:enchanted_book[stored_enchantments={\"cyclic:ender\":1}]",
+      "link_recipe": true
+    }
+  ]
+}

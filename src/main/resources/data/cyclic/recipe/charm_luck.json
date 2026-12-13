@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gfg",
+    " a ",
+    "gbg"
+  ],
+  "key": {
+    "g": "minecraft:redstone",
+    "f": "minecraft:brain_coral_block",
+    "a": "#c:storage_blocks/flint",
+    "b": "minecraft:light_weighted_pressure_plate"
+  },
+  "result": {
+    "id": "cyclic:charm_luck",
+    "count": 1
+  }
+}

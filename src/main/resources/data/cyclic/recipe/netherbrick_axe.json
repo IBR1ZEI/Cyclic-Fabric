@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " cc",
+    " dc",
+    " d "
+  ],
+  "key": {
+    "d": "minecraft:stick",
+    "c": "minecraft:nether_brick"
+  },
+  "result": {
+    "id": "cyclic:netherbrick_axe",
+    "count": 1
+  }
+}

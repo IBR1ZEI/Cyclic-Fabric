@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rsr",
+    "s s",
+    "rsr"
+  ],
+  "key": {
+    "s": "#minecraft:signs",
+    "r": "minecraft:stick"
+  },
+  "result": {
+    "id": "cyclic:crate_mini",
+    "count": 1
+  }
+}

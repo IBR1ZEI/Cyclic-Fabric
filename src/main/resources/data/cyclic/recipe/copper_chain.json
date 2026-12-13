@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "n",
+    "i",
+    "n"
+  ],
+  "key": {
+    "n": "#c:nuggets/copper",
+    "i": "#c:ingots/copper"
+  },
+  "result": {
+    "id": "cyclic:copper_chain",
+    "count": 2
+  }
+}

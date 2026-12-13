@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s ",
+    "qdq",
+    "ggg"
+  ],
+  "key": {
+    "d": "#minecraft:candles",
+    "g": "minecraft:light_weighted_pressure_plate",
+    "s": "minecraft:amethyst_block",
+    "q": "minecraft:quartz"
+  },
+  "result": {
+    "id": "cyclic:water_candle",
+    "count": 1
+  }
+}

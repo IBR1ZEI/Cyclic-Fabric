@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sbs",
+    "ooo"
+  ],
+  "key": {
+    "b": "minecraft:beacon",
+    "o": "#c:storage_blocks/emerald",
+    "s": "#c:glass/dark"
+  },
+  "result": {
+    "id": "cyclic:beacon",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " io",
+    "ioi",
+    " i "
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "o": "#c:obsidians"
+  },
+  "result": {
+    "id": "cyclic:shears_obsidian",
+    "count": 1
+  }
+}

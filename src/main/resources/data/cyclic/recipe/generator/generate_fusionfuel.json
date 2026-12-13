@@ -1,0 +1,26 @@
+{
+  "type": "cyclic:generator_fluid",
+  "fuel": {
+    "ingredient": "mekanismgenerators:fusion_fuel",
+    "amount": 1000
+  },
+  "energy": {
+    "rfpertick": 80,
+    "ticks": 500
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanismgenerators"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "cyclic:generator_fluid"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "cyclic:crusher",
+  "ingredient": "minecraft:mutton",
+  "energy": {
+    "rfpertick": 40,
+    "ticks": 200
+  },
+  "result": {
+    "id": "minecraft:rotten_flesh",
+    "count": 1
+  },
+  "bonus": {
+    "percent": 10,
+    "bonus": {
+      "id": "minecraft:bone",
+      "count": 9
+    }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "cyclic:crusher"
+      ]
+    }
+  ]
+}

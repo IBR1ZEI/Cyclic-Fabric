@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cmc",
+    "cpc",
+    "cmc"
+  ],
+  "key": {
+    "m": "minecraft:cobweb",
+    "p": "minecraft:sea_pickle",
+    "c": "minecraft:snowball"
+  },
+  "result": {
+    "id": "cyclic:cloud",
+    "count": 4
+  }
+}

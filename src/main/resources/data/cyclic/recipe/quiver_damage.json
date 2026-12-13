@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ggg",
+    "f f",
+    "gag"
+  ],
+  "key": {
+    "g": "#c:leathers",
+    "f": "minecraft:arrow",
+    "a": "cyclic:gem_amber"
+  },
+  "result": {
+    "id": "cyclic:quiver_damage",
+    "count": 1
+  }
+}

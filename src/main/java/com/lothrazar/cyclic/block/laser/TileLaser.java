@@ -1,0 +1,195 @@
+package com.lothrazar.cyclic.block.laser;
+
+import com.lothrazar.cyclic.block.TileBlockEntityCyclic;
+import com.lothrazar.cyclic.item.datacard.LocationGpsCard;
+import com.lothrazar.cyclic.registry.BlockRegistry;
+import com.lothrazar.cyclic.registry.TileRegistry;
+import com.lothrazar.library.data.BlockPosDim;
+import com.lothrazar.library.data.OffsetEnum;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import com.lothrazar.cyclic.lib.items.IItemHandler;
+import com.lothrazar.cyclic.lib.items.ItemStackHandler;
+
+
+public class TileLaser extends TileBlockEntityCyclic implements MenuProvider {
+
+  static enum Fields {
+    REDSTONE, THICK, RED, GREEN, BLUE, ALPHA, XOFF, YOFF, ZOFF;
+  }
+
+  protected OffsetEnum xOffset = OffsetEnum.CENTER;
+  protected OffsetEnum yOffset = OffsetEnum.CENTER;
+  protected OffsetEnum zOffset = OffsetEnum.CENTER;
+  private int red = 255;
+  private int green = 0;
+  private int blue = 0;
+  private int alpha = 70;
+  private int thick = 8;
+  ItemStackHandler inventory = new ItemStackHandler(4) {
+
+    @Override
+    public boolean isItemValid(int slot, ItemStack stack) {
+      return stack.getItem() instanceof LocationGpsCard;
+    }
+  };
+
+  public TileLaser(BlockPos pos, BlockState state) {
+    super(TileRegistry.LASER.get(), pos, state);
+    this.needsRedstone = 0;
+  }
+
+  public static void serverTick(Level level, BlockPos blockPos, BlockState blockState, TileLaser e) {
+    e.tick();
+  }
+
+  public void tick() {
+  }
+
+  @Override
+  public Component getDisplayName() {
+    return BlockRegistry.LASER.get().getName();
+  }
+
+  @Override
+  public AbstractContainerMenu createMenu(int i, Inventory playerInventory, Player playerEntity) {
+    return new ContainerLaser(i, level, worldPosition, playerInventory, playerEntity);
+  }
+
+  BlockPos getPosTarget() {
+    //before going to nextpos
+    //do we have a center offset
+    BlockPosDim loc = LocationGpsCard.getPosition(inventory.getStackInSlot(0));
+    if (loc != null && loc.getPos() != null) {
+      return loc.getPos();
+    }
+    return this.getBlockPos();
+  }
+
+  @Override
+  public int getField(int id) {
+    switch (Fields.values()[id]) {
+      case THICK:
+        return this.thick;
+      case REDSTONE:
+        return this.needsRedstone;
+      case BLUE:
+        return blue;
+      case GREEN:
+        return green;
+      case RED:
+        return red;
+      case ALPHA:
+        return alpha;
+      case XOFF:
+        return this.xOffset.ordinal();
+      case YOFF:
+        return this.yOffset.ordinal();
+      case ZOFF:
+        return this.zOffset.ordinal();
+    }
+    return -1;
+  }
+
+  @Override
+  public void setField(int id, int value) {
+    switch (Fields.values()[id]) {
+      case THICK:
+        this.thick = value;
+        break;
+      case REDSTONE:
+        this.needsRedstone = value % 2;
+        break;
+      case BLUE:
+        blue = value;
+        break;
+      case GREEN:
+        green = value;
+        break;
+      case RED:
+        red = value;
+        break;
+      case ALPHA:
+        alpha = value;
+        break;
+      case XOFF:
+        if (value >= OffsetEnum.values().length) {
+          value = 0;
+        }
+        this.xOffset = OffsetEnum.values()[value];
+        break;
+      case YOFF:
+        if (value >= OffsetEnum.values().length) {
+          value = 0;
+        }
+        this.yOffset = OffsetEnum.values()[value];
+        break;
+      case ZOFF:
+        if (value >= OffsetEnum.values().length) {
+          value = 0;
+        }
+        this.zOffset = OffsetEnum.values()[value];
+        break;
+    }
+  }
+
+  @Override
+  public void loadAdditional(ValueInput input) {
+    inventory.deserialize(input.childOrEmpty(NBTINV));
+    red = input.getIntOr("red", 0);
+    green = input.getIntOr("green", 0);
+    blue = input.getIntOr("blue", 0);
+    alpha = input.getIntOr("alpha", 0);
+    thick = input.getIntOr("thick", 0);
+    super.loadAdditional(input);
+  }
+
+  @Override
+  public void saveAdditional(ValueOutput output) {
+    inventory.serialize(output.child(NBTINV));
+    output.putInt("red", red);
+    output.putInt("green", green);
+    output.putInt("blue", blue);
+    output.putInt("alpha", alpha);
+    output.putInt("thick", thick);
+    super.saveAdditional(output);
+  }
+
+  public float getRed() {
+    return red / 255F;
+  }
+
+  public float getBlue() {
+    return blue / 255F;
+  }
+
+  public float getGreen() {
+    return green / 255F;
+  }
+
+  public float getAlpha() {
+    float a = alpha;
+    return a / 100F;
+  }
+
+  public float getThick() {
+    float t = thick;
+    return t / 100F;
+  }
+
+  @Override
+  public IItemHandler getItemHandler(Direction side) {
+    return inventory;
+  }
+
+}

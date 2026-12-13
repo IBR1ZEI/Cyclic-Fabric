@@ -1,0 +1,18 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:honeycomb"
+  ],
+  "mix": {
+    "ingredient": "#c:wax",
+    "amount": 500
+  },
+  "energy": {
+    "rfpertick": 200,
+    "ticks": 40
+  },
+  "result": {
+    "id": "minecraft:honeycomb",
+    "count": 3
+  }
+}

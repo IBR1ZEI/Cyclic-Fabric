@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "ete",
+    "ooo"
+  ],
+  "key": {
+    "e": "minecraft:yellow_terracotta",
+    "a": "cyclic:gem_obsidian",
+    "t": "minecraft:enchanting_table",
+    "o": "cyclic:obsidian_pressure_plate"
+  },
+  "result": {
+    "id": "cyclic:disenchanter",
+    "count": 1
+  }
+}

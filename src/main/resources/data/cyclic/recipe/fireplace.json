@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "brb",
+    "bfb",
+    "bbb"
+  ],
+  "key": {
+    "b": "minecraft:brick_slab",
+    "r": "minecraft:netherrack",
+    "f": "cyclic:fireball"
+  },
+  "result": {
+    "id": "cyclic:fireplace",
+    "count": 1
+  }
+}

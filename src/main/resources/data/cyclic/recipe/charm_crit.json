@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gfg",
+    "faf",
+    "g g"
+  ],
+  "key": {
+    "g": "minecraft:diamond",
+    "f": "minecraft:blaze_powder",
+    "a": "cyclic:gem_amber"
+  },
+  "result": {
+    "id": "cyclic:charm_crit",
+    "count": 1
+  }
+}

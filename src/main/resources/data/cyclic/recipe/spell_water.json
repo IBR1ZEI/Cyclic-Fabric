@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ofo",
+    "beb",
+    "ofo"
+  ],
+  "key": {
+    "e": "cyclic:gem_amber",
+    "b": "#c:nuggets/copper",
+    "o": "minecraft:magma_block",
+    "f": "minecraft:ice"
+  },
+  "result": {
+    "id": "cyclic:spell_water",
+    "count": 1
+  }
+}

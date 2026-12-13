@@ -1,6 +1,9 @@
-MIT License
+The MIT License (MIT)
 
-Copyright (c) 2026 BR1ZE
+Copyright (c) 2014-2018 Samson Bassett (Lothrazar)
+Copyright (c) 2026 Lothrazar
+Copyright (c) 2021 Sam Bassett AKA Lothrazar (FLib, embedded as com.lothrazar.library)
+Copyright (c) 2026 BR1ZE (Fabric port)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +22,26 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+-------------------------------------------------------------------------------
+
+Origin of this code
+
+This project is a Fabric port of Cyclic by Lothrazar:
+  https://github.com/Lothrazar/Cyclic
+Content, ids and behaviour follow the Forge 1.20.1 branch (trunk/1.20.1, MIT,
+"Copyright (c) 2014-2018 Samson Bassett (Lothrazar)"). Parts of the NeoForge
+26.1.2 branch (trunk/26.1.2, MIT, "Copyright (c) 2026 Lothrazar") were used as
+the base for current Minecraft APIs.
+
+FLib (https://github.com/Lothrazar/FLib, MIT, "Copyright (c) 2021 Sam Bassett
+AKA Lothrazar") is embedded under com.lothrazar.library.
+
+Textures, models, sounds and language files come from the original Cyclic
+repository and are distributed under the same MIT license.
+
+Third-party notice kept from upstream: com/lothrazar/library/data/Vector3.java
+was originally written by ChickenBones for CodeChickenLib and distributed in
+Botania; its original attribution header is preserved in the file.
+
+This port is not affiliated with or supported by Lothrazar.

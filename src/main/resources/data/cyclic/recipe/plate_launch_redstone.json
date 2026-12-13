@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "ggg",
+    "iii"
+  ],
+  "key": {
+    "s": "#c:slime_balls",
+    "g": "minecraft:repeater",
+    "i": "#c:leathers"
+  },
+  "result": {
+    "id": "cyclic:plate_launch_redstone",
+    "count": 8
+  }
+}

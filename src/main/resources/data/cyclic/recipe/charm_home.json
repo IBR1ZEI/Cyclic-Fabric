@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ffq",
+    "ggf",
+    "egf"
+  ],
+  "key": {
+    "f": "#c:feathers",
+    "g": "#c:ingots/gold",
+    "e": "minecraft:ender_eye",
+    "q": "cyclic:gem_amber"
+  },
+  "result": {
+    "id": "cyclic:charm_home",
+    "count": 1
+  }
+}

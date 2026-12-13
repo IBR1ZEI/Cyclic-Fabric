@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bbb",
+    "b b",
+    "bbb"
+  ],
+  "key": {
+    "b": "#minecraft:logs"
+  },
+  "result": {
+    "id": "minecraft:chest",
+    "count": 4
+  }
+}

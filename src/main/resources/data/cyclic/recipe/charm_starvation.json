@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gag",
+    "fif",
+    "gag"
+  ],
+  "key": {
+    "g": "minecraft:cookie",
+    "f": "minecraft:cake",
+    "a": "cyclic:apple_chocolate",
+    "i": "minecraft:ghast_tear"
+  },
+  "result": {
+    "id": "cyclic:charm_starvation",
+    "count": 1
+  }
+}

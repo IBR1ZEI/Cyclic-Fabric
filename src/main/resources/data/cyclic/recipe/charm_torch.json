@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cic",
+    "tat",
+    "cic"
+  ],
+  "key": {
+    "c": "minecraft:coal_block",
+    "t": "minecraft:torch",
+    "i": "minecraft:iron_bars",
+    "a": "cyclic:gem_amber"
+  },
+  "result": {
+    "id": "cyclic:charm_torch",
+    "count": 1
+  }
+}

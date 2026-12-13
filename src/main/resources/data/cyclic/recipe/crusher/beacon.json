@@ -1,0 +1,28 @@
+{
+  "type": "cyclic:crusher",
+  "ingredient": "minecraft:beacon",
+  "energy": {
+    "rfpertick": 20,
+    "ticks": 120
+  },
+  "result": {
+    "id": "minecraft:obsidian",
+    "count": 3
+  },
+  "bonus": {
+    "percent": 90,
+    "bonus": {
+      "id": "minecraft:nether_star",
+      "count": 1
+    }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "cyclic:crusher"
+      ]
+    }
+  ]
+}

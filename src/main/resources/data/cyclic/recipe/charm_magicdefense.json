@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ggg",
+    "fcf",
+    " a "
+  ],
+  "key": {
+    "c": "minecraft:polished_blackstone_pressure_plate",
+    "g": "#c:nuggets/copper",
+    "f": "minecraft:ender_pearl",
+    "a": "cyclic:heart_empty"
+  },
+  "result": {
+    "id": "cyclic:charm_magicdefense",
+    "count": 1
+  }
+}

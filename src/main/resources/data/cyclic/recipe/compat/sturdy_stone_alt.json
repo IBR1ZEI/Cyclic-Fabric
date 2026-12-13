@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "csc",
+    "s s",
+    "csc"
+  ],
+  "key": {
+    "s": "minecraft:stone",
+    "c": "minecraft:cobblestone"
+  },
+  "result": {
+    "id": "quark:sturdy_stone",
+    "count": 4
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "quark"
+      ]
+    }
+  ]
+}

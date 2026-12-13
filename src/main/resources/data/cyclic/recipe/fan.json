@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " i ",
+    "iri",
+    "sis"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "r": "minecraft:repeater",
+    "s": "minecraft:stone_slab"
+  },
+  "result": {
+    "id": "cyclic:fan",
+    "count": 1
+  }
+}

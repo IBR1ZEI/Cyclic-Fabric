@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s ",
+    "sos",
+    " s "
+  ],
+  "key": {
+    "o": "#c:dyes/orange",
+    "s": "minecraft:white_terracotta"
+  },
+  "result": {
+    "id": "cyclic:soundproofing",
+    "count": 4
+  }
+}

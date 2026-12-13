@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "#c:mushrooms",
+    "#c:mushrooms",
+    "minecraft:dirt"
+  ],
+  "mix": {
+    "ingredient": "#c:biomass",
+    "amount": 50
+  },
+  "energy": {
+    "rfpertick": 150,
+    "ticks": 300
+  },
+  "result": {
+    "id": "minecraft:mycelium",
+    "count": 1
+  }
+}

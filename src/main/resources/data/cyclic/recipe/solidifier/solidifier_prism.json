@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:prismarine",
+    "#c:dusts/glowstone",
+    "minecraft:prismarine"
+  ],
+  "mix": {
+    "ingredient": "#c:biomass",
+    "amount": 100
+  },
+  "energy": {
+    "rfpertick": 200,
+    "ticks": 60
+  },
+  "result": {
+    "id": "minecraft:prismarine_crystals",
+    "count": 3
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " dl",
+    " ld",
+    "ii "
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "d": "minecraft:lead",
+    "l": "#c:leathers"
+  },
+  "result": {
+    "id": "cyclic:stirrups",
+    "count": 1
+  }
+}

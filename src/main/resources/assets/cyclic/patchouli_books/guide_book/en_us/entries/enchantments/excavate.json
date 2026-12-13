@@ -1,0 +1,16 @@
+{
+  "name": "enchantment.cyclic.excavate",
+  "icon": "minecraft:enchanted_book[stored_enchantments={\"cyclic:excavate\":5}]",
+  "category": "cyclic:enchantments",
+  "pages": [
+    {
+      "type": "text",
+      "text": "enchantment.cyclic.excavate.guide"
+    },
+    {
+      "type": "spotlight",
+      "item": "minecraft:enchanted_book[stored_enchantments={\"cyclic:excavate\":5}]",
+      "link_recipe": true
+    }
+  ]
+}

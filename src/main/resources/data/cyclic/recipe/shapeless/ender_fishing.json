@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:ender_pearl",
+    "minecraft:fishing_rod"
+  ],
+  "result": {
+    "id": "cyclic:ender_fishing",
+    "count": 32
+  }
+}

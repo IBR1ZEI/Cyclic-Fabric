@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aa",
+    "aa"
+  ],
+  "key": {
+    "a": "minecraft:apple"
+  },
+  "result": {
+    "id": "cyclic:apple_sprout",
+    "count": 2
+  }
+}

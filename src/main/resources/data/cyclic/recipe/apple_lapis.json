@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    "cac",
+    "ccc"
+  ],
+  "key": {
+    "a": "cyclic:apple_honey",
+    "c": "minecraft:lapis_lazuli"
+  },
+  "result": {
+    "id": "cyclic:apple_lapis",
+    "count": 1
+  }
+}

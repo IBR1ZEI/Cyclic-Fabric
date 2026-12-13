@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ggg",
+    "f f",
+    "gag"
+  ],
+  "key": {
+    "g": "minecraft:gold_nugget",
+    "f": "minecraft:end_crystal",
+    "a": "cyclic:apple_ender"
+  },
+  "result": {
+    "id": "cyclic:charm_stone",
+    "count": 1
+  }
+}

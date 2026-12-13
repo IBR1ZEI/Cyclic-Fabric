@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rlr",
+    "gqg",
+    "hhh"
+  ],
+  "key": {
+    "l": "#c:storage_blocks/lapis",
+    "g": "minecraft:bucket",
+    "r": "#c:storage_blocks/iron",
+    "h": "minecraft:hopper",
+    "q": "minecraft:comparator"
+  },
+  "result": {
+    "id": "cyclic:collector_fluid",
+    "count": 1
+  }
+}

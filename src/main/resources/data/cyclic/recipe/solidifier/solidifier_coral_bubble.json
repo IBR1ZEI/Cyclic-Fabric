@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:dead_bubble_coral",
+    "minecraft:bubble_coral",
+    "minecraft:dead_bubble_coral"
+  ],
+  "mix": {
+    "ingredient": "minecraft:water",
+    "amount": 100
+  },
+  "energy": {
+    "rfpertick": 500,
+    "ticks": 160
+  },
+  "result": {
+    "id": "minecraft:bubble_coral",
+    "count": 3
+  }
+}

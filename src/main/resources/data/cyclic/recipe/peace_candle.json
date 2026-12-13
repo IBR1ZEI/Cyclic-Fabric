@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s ",
+    " d ",
+    "ggg"
+  ],
+  "key": {
+    "d": "#minecraft:candles",
+    "g": "minecraft:calcite",
+    "s": "minecraft:emerald"
+  },
+  "result": {
+    "id": "cyclic:peace_candle",
+    "count": 1
+  }
+}

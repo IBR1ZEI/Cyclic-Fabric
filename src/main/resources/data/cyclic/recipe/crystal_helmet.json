@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    "cdc"
+  ],
+  "key": {
+    "d": "minecraft:diamond_helmet",
+    "c": "cyclic:gem_obsidian"
+  },
+  "result": {
+    "id": "cyclic:crystal_helmet",
+    "count": 1
+  }
+}

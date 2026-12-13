@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:egg",
+    "minecraft:wheat",
+    "minecraft:egg"
+  ],
+  "mix": {
+    "ingredient": "#c:honey",
+    "amount": 500
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 100
+  },
+  "result": {
+    "id": "minecraft:cake",
+    "count": 1
+  }
+}

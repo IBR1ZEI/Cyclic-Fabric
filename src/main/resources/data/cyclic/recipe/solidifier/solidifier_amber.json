@@ -1,0 +1,20 @@
+{
+  "type": "cyclic:solidifier",
+  "ingredients": [
+    "minecraft:fire_charge",
+    "#c:dusts/redstone",
+    "minecraft:magma_block"
+  ],
+  "mix": {
+    "ingredient": "#c:honey",
+    "amount": 500
+  },
+  "energy": {
+    "rfpertick": 100,
+    "ticks": 120
+  },
+  "result": {
+    "id": "cyclic:gem_amber",
+    "count": 2
+  }
+}

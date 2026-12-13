@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " f ",
+    "fgf",
+    " a "
+  ],
+  "key": {
+    "g": "minecraft:vine",
+    "f": "minecraft:lapis_lazuli",
+    "a": "cyclic:charm_xp_blocker"
+  },
+  "result": {
+    "id": "cyclic:charm_xp_speed",
+    "count": 1
+  }
+}

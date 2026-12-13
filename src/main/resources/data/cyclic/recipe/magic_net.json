@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "lal",
+    "qiq",
+    "lal"
+  ],
+  "key": {
+    "i": "minecraft:gold_ingot",
+    "l": "#c:vines",
+    "a": "#c:dyes/cyan",
+    "q": "minecraft:ice"
+  },
+  "result": {
+    "id": "cyclic:magic_net",
+    "count": 4
+  }
+}
