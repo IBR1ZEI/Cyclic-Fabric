@@ -6,7 +6,8 @@
   "environment": "*",
   "entrypoints": {
     "fabric-gametest": [
-      "com.lothrazar.cyclic.test.SmokeGameTest"
+      "com.lothrazar.cyclic.test.SmokeGameTest",
+      "com.lothrazar.cyclic.test.RegistrySweepGameTest"
     ],
     "fabric-client-gametest": [
       "com.lothrazar.cyclic.test.client.SmokeClientGameTest"
