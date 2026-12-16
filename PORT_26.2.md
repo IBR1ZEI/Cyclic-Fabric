@@ -43,9 +43,28 @@ From the Fabric post. The primer has the full list; read it before Phase 3.
 ## Phases
 
 ### Phase 0: prep
-- [ ] Commit or stash the uncommitted publishing work on `main` (`build.gradle` publishMods, `.github/`, `gradlew`) so the port starts from a clean tree. Ask the user first.
-- [ ] Create branch `port/26.2`.
-- [ ] Read the NeoForge 26.2 primer. List here every section that touches packages we use (screens/GUI, HUD, rendering/BER, registries, items/components, recipes, fluids, entities, menus, networking).
+- [x] Commit or stash the uncommitted publishing work on `main` (`build.gradle` publishMods, `.github/`, `gradlew`) so the port starts from a clean tree. Ask the user first. (Done in a7addb2.)
+- [x] Create branch `port/26.2`.
+- [x] Read the NeoForge 26.2 primer. List here every section that touches packages we use (screens/GUI, HUD, rendering/BER, registries, items/components, recipes, fluids, entities, menus, networking).
+  Primer sections: Pack Changes; Too Many Rendering Changes (Vulkan, Blend Factors, GPU Formats, Rewriting Vertex Formats,
+  Multiple Color Target States, Bind Group Layouts, Render Areas, Replacing `ChatFormatting` in Components, Gui Reorganization,
+  Font Preparations, Submitting Gizmos, Feature Rendering: The Takeover, Dispatching Picture-In-Picture, Shape Outlines Feature);
+  Object Collections; Advancements and Entity Sub Predicates; More Resource Keys and Separating Registry Objects (Tags Provider
+  Changes); Minor Migrations. Only the start and the end of the page could be read verbatim, so the middle (registries, items,
+  object collections) is looked up in the 26.2 sources instead. Notes that touch us:
+  - Gui reorganization: `Minecraft.screen` -> `Minecraft.gui.screen()`, `Minecraft.setScreen` -> `Minecraft.gui.setScreen`,
+    `gui.setOverlayMessage` -> `gui.hud.setOverlayMessage`. HUD state lives in `Hud`, reached through `Gui`.
+  - Fonts: `Font` draw methods removed; use `submitText` on the collector, or `Font.prepareText` + `Font.GlyphVisitor`.
+  - Shape outlines: `OrderedSubmitNodeCollector#submitShapeOutline` replaces `ShapeRenderer`.
+  - Vertex formats and pipelines: `VertexFormat.Mode` -> `PrimitiveTopology`, `VertexFormat.IndexType` -> `IndexType`,
+    `RenderPipeline.Builder` `withVertexFormat` -> `withVertexBinding`, `withUniform`/`withSampler` -> `withBindGroupLayout`.
+  - Feature rendering: `FeatureRenderDispatcher.prepareFrame` -> `PreparedFrame` (`executeSolid`, `executeTranslucent`, ...).
+  - Minor: `Holder` sealed; `BlockPos#getCenter`/`getBottomCenter` reported removed; `net.minecraft.util.Tuple` reported
+    removed; `MagmaCube`/`Slime` moved to `.monster.cubemob`; `EntityType#immuneTo` takes a `TagKey`;
+    `AbstractFurnaceMenu` no longer takes a `RecipeType`.
+  - Fabric docs: HUD via `HudElementRegistry` (`GuiGraphicsExtractor`), world rendering events in
+    `net.fabricmc.fabric.api.client.rendering.v1.level` (`LevelRenderEvents`, `LevelExtractionEvents`); Loom >= 1.17,
+    Gradle >= 9.5.1.
 
 ### Phase 1: build files
 - [ ] gradle.properties: set the versions from the table, and the Minecraft target: `mc_label=26.2`, `mc_supported=26.2`, `mc_dependency=~26.2`.
