@@ -4,7 +4,7 @@ Working doc for the 26.2 port. Tick boxes as steps finish, and add findings to t
 PORTING.md stays the record of the 1.20.1 -> 26.1.2 port and of the accepted divergences; do not reintroduce them.
 
 ## Ground rules
-- Work on branch `port/26.2`. `main` stays 26.1.2 so it can ship hotfixes.
+- Work on branch `port/26.2`. `main` stays 26.1.2 so it can ship hotfixes until the 26.2 release (see Phase 6 for the branch switch).
 - Let the compiler drive: bump versions, run `gradlew compileJava`, fix errors one package at a time.
 - Look up every API change in the primer or the 26.2 sources (Loom genSources) before fixing it. Never guess a renamed method.
 - Keep gameplay behaviour identical. Change only the code that has to change for the new API.
@@ -48,9 +48,9 @@ From the Fabric post. The primer has the full list; read it before Phase 3.
 - [ ] Read the NeoForge 26.2 primer. List here every section that touches packages we use (screens/GUI, HUD, rendering/BER, registries, items/components, recipes, fluids, entities, menus, networking).
 
 ### Phase 1: build files
-- [ ] gradle.properties: set the versions from the table.
+- [ ] gradle.properties: set the versions from the table, and the Minecraft target: `mc_label=26.2`, `mc_supported=26.2`, `mc_dependency=~26.2`.
 - [ ] build.gradle: architectury `20.0.6` -> `21.0.2`. Drop `localRuntime` Patchouli for now; it has no 26.2 build. Update the Patchouli comment.
-- [ ] fabric.mod.json: `"minecraft": "~26.1.2"` -> `"~26.2"`.
+- [ ] fabric.mod.json: nothing to do, the `minecraft` range comes from `mc_dependency` in gradle.properties.
 - [ ] `gradlew --refresh-dependencies genSources`, so the 26.2 sources are there to look things up in.
 - [ ] Check that `cyclic.classtweaker` entries still resolve (Loom reports bad entries at build time).
 
@@ -79,7 +79,8 @@ From the Fabric post. The primer has the full list; read it before Phase 3.
 - [ ] Try the experimental Vulkan backend once, to catch leftover raw GL calls.
 
 ### Phase 6: release
-- [ ] `fabric_revision` stays 1 (upstream_version is unchanged; the jar name carries the MC version).
+- [ ] `fabric_revision` starts at 1 for 26.2 (it is counted per Minecraft target). Version and tag: `1.13.7+fabric.1.mc26.2`, see README, Versioning.
+- [ ] Branch switch: create `mc/26.1` from `main` (26.1.2 keeps getting fixes there), then merge `port/26.2` into `main` through a pull request.
 - [ ] Update README and PORTING.md, and record the 26.2 divergences.
 - [ ] Release only after the user approves.
 
