@@ -10,6 +10,8 @@ concurrency:
 
 jobs:
   build:
+    # branches of this repo are built by the push event; pull_request only builds PRs from forks
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -39,6 +41,8 @@ jobs:
           path: build/libs/
 
   client_test:
+    # branches of this repo are built by the push event; pull_request only builds PRs from forks
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
