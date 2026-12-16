@@ -3,8 +3,16 @@
     "minecraft:player"
   ],
   "slots": [
+    "chest/back",
     "chest/charm",
+    "chest/necklace",
+    "chest/quiver",
+    "feet/shoes",
+    "hand/glove",
+    "hand/ring",
+    "head/hat",
+    "legs/belt",
     "offhand/bracelet",
-    "chest/quiver"
+    "offhand/ring"
   ]
 }
