@@ -74,16 +74,16 @@ From the Fabric post. The primer has the full list; read it before Phase 3.
 - [x] Check that `cyclic.classtweaker` entries still resolve (Loom reports bad entries at build time).
 
 ### Phase 2: core compile (no compat)
-- [ ] Temporarily exclude `compat/jei`, `compat/rei` and `compat/trinkets` from compilation (sourceSets exclude) so core errors come first.
-- [ ] `gradlew compileJava` and record the error count per package here.
-- [ ] Fix in this order: `lib/` (the NeoForge emulation everything depends on), `registry/`, `mixin/` (check that every injection target still exists; a failed mixin only shows up at runtime), then blocks/items/tiles, then client (screens, HUD, renderers).
-- [ ] Mixins: for each of the 23 mixin classes, confirm the target method signature against the 26.2 sources, not just that it compiles.
+- [x] Temporarily exclude `compat/jei`, `compat/rei` and `compat/trinkets` from compilation (sourceSets exclude) so core errors come first.
+- [x] `gradlew compileJava` and record the error count per package here.
+- [x] Fix in this order: `lib/` (the NeoForge emulation everything depends on), `registry/`, `mixin/` (check that every injection target still exists; a failed mixin only shows up at runtime), then blocks/items/tiles, then client (screens, HUD, renderers).
+- [x] Mixins: for each of the 23 mixin classes, confirm the target method signature against the 26.2 sources, not just that it compiles.
 
 ### Phase 3: compat
-- [ ] Put the compat packages back.
-- [ ] JEI 29 -> 30: fix `compat/jei` (8 files). Check the JEI changelog for 30.x API breaks.
-- [ ] REI 26.2.821: fix `compat/rei` (5 files).
-- [ ] Trinkets 4.1.1: `compat/trinkets/TrinketsCompat`, plus the `data/trinkets` slot JSON format.
+- [x] Put the compat packages back.
+- [x] JEI 29 -> 30: fix `compat/jei` (8 files). Check the JEI changelog for 30.x API breaks.
+- [x] REI 26.2.821: fix `compat/rei` (5 files).
+- [x] Trinkets 4.1.1: `compat/trinkets/TrinketsCompat`, plus the `data/trinkets` slot JSON format.
 - [ ] Team Reborn Energy: no code change expected (3 files use `EnergyStorage`). Confirm it loads with the Fabric API 26.2 transfer API (8.0.14).
 - [ ] Patchouli: the data stays (the recipe has a load condition). Recheck Modrinth for a 26.2 build before release.
 
@@ -111,3 +111,52 @@ From the Fabric post. The primer has the full list; read it before Phase 3.
   poms name architectury-fabric 21.0.2 and cloth-config 26.2.155, no basic-math, so basic-math 0.6.1 stays.
   Patchouli has no 26.2 build, `localRuntime` commented out. genSources ran; `validateAccessWidener` passed, so every
   `cyclic.classtweaker` entry resolves on 26.2.
+- 2026-12-16: Phase 2, first compile (compat excluded): 145 errors. block 52, library/util 24, enchant 19,
+  library/render 12, lib 11, item 10, render 6, library/data 2, event 2, fluid 2, mixin 2, client 1, util 1, ModCyclic 1.
+  Most were one rendering change; the rest were renames. What changed and how it was fixed:
+  - `MultiBufferSource` and `RenderBuffers.bufferSource()` are gone (RenderBuffers only has section buffers and a
+    `StagedVertexBuffer`). Immediate drawing is no longer possible: everything goes through `SubmitNodeCollector`
+    (`submitCustomGeometry`, `submitText`, `submitModel`). BERs now submit; `RenderBlockUtils.submitObject` (fluid
+    cuboids), `RenderTextUtil.submitString` (same text handling as the removed `Font.drawInBatch(String)`) and
+    `FacadeUtil.renderBlockState(collector, ...)` (quads grouped per render type) were added for that.
+  - Fabric `LevelRenderEvents`: the context has `submitNodeCollector()` and no `bufferSource()`. `END_MAIN` fires after
+    the frame's submits are drawn, so the world-overlay event (`RenderLevelStageEvent.AfterLevel`) now fires from
+    `COLLECT_SUBMITS` (after entities and block entities are submitted). Its pose stack is a fresh `PoseStack`
+    (`LevelRenderer.submitFeatures`) and vanilla still puts the camera rotation on `RenderSystem.getModelViewStack()`,
+    so the 26.1.2 rule holds: overlays only subtract the camera position. Needs an in-game check.
+  - Custom pipelines: `core/rendertype_text` was renamed `core/text`; samplers and uniforms are declared through
+    `BindGroupLayouts` (`withBindGroupLayout`), vertex formats through `withVertexBinding` + `withPrimitiveTopology`
+    (`VertexFormat.Mode` -> `com.mojang.blaze3d.PrimitiveTopology`). Our text-shader pipelines now start from
+    `RenderPipelines.WORLD_TEXT_SNIPPET` like vanilla `TEXT`, and the render setups that did not ask for the lightmap
+    (`FAKE_BLOCK`, `LASER_MAIN_BEAM` in FakeBlockRenderTypes, `OverlayRenderType`) now call `useLightmap()`, since the
+    shader samples it. Depth is reversed-Z in 26.2 (vanilla `LESS_THAN_OR_EQUAL` became `GREATER_THAN_OR_EQUAL`);
+    our pipelines only use `ALWAYS_PASS` or no depth, so nothing to flip.
+  - `Sheets.translucentBlockSheet()` removed; it was `RenderTypes.entityTranslucentCullItemTarget(LOCATION_BLOCKS)`.
+  - `GameRenderer.getMainCamera()` -> `mainCamera()`. `Minecraft.screen` -> `gui.screen()`, `getOverlay()` ->
+    `gui.overlay()`, `options.hideGui` -> `gui.hud.isHidden()`, `gui.setOverlayMessage` -> `gui.hud.setOverlayMessage`.
+  - `EntityType.<CONSTANT>` -> `EntityTypes.<CONSTANT>` (ids in `EntityTypeIds`); `EntityType.byString` removed.
+    `BlockTags.SAPLINGS` -> `BlockItemTags.SAPLINGS.block()`. `CriteriaTriggers` -> `advancements.triggers`.
+    `MobEffect#isInstantenous` -> `isInstantaneous`. `ChatFormatting.getByName` removed (ChatFormatting only keeps
+    legacy codes; colours are `TextColor`).
+  - `Holder` is sealed (`permits Holder.Direct, Holder.Reference`): `DeferredHolder` extends the non-sealed
+    `Holder.Reference` (stand-alone, with its key) and keeps delegating every method to the bound holder.
+  - `Block#updateEntityMovementAfterFallOn` removed: bounce is `BlockBehaviour.Properties#bounceRestitution`, applied
+    in `Entity.restituteMovementAfterCollisions` (0.8 factor for non-living, skipped when suppressing bounce). The
+    slime fluid gets 1.0F like vanilla slime. Vanilla's new bounce also compensates gravity, so the bounce height can
+    differ slightly from 26.1.2; this is the same change vanilla slime got.
+  - `FlyingAnimal` removed (`Entity#omnidirectionalAirMover`, protected). Only Bee and Parrot implemented it in
+    26.1.2, so the FLYING entity filter matches exactly those two (26.2's new SulfurCube is not added).
+  - Dead code with no callers that used removed APIs was deleted, not ported: `render/beacon/BeaconBeamRenderer`,
+    `RenderBlockUtils.renderAsBlock`/`renderOutline`/`createBox`/`renderColourCubes(event)`, `RenderUtil.createBox`.
+  - Mixins: all 26 classes checked against the 26.2 sources (method signatures, each `At` call inside the target
+    body, `@Shadow` members). Only `LivingEntity.knockback` changed: it is now
+    `knockback(double, double, double, DamageSource, float, boolean)` (the 5-arg overload forwards to it), so the
+    `@WrapMethod` targets that descriptor. EnchantmentMenu is byte-identical, so `lambda$slotsChanged$0` still holds.
+  - Seen while porting, not changed (were the same on 26.1.2): `RenderLaser.drawDirewolfLaser` emits no vertices
+    (stubbed since the 26.1 port), so the laser block beam is not drawn; the shelves draw text with colour `0`
+    (alpha 0); the disenchanter book sprite is `entity/enchanting_table_book` while vanilla uses
+    `entity/enchantment/enchanting_table_book`. Check these in game.
+- 2026-12-16: Phase 3. With the compat packages back, JEI 30.48.0.244, REI 26.2.821 and Trinkets 4.1.1+26.2 compile
+  with no code change. The Trinkets `data/trinkets` files in the 4.0.1+26.1 and 4.1.1+26.2 jars are identical, so our
+  slot JSON keeps its format. `gradlew build` passes; the jar is `cyclic-fabric-26.2-1.13.7+fabric.1.jar` with version
+  `1.13.7+fabric.1.mc26.2` and `"minecraft": "~26.2"`. JEI/REI pages, trinket slots and energy still need a runtime check.

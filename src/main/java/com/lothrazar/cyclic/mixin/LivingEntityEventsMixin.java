@@ -106,11 +106,13 @@ public abstract class LivingEntityEventsMixin {
     cyclic$shieldTakesDamage = true;
   }
 
-  @WrapMethod(method = "knockback")
-  private void cyclic$knockback(double power, double xd, double zd, Operation<Void> original) {
+  // 26.2: knockback(power, xd, zd) became knockback(power, xd, zd, source, damage, comesFromEffect); the 5-arg overload
+  // forwards to it, so wrapping this one still covers every knockback.
+  @WrapMethod(method = "knockback(DDDLnet/minecraft/world/damagesource/DamageSource;FZ)V")
+  private void cyclic$knockback(double power, double xd, double zd, DamageSource source, float damage, boolean comesFromEffect, Operation<Void> original) {
     LivingKnockBackEvent event = NeoForge.EVENT_BUS.post(new LivingKnockBackEvent(cyclic$self(), (float) power, xd, zd));
     if (!event.isCanceled()) {
-      original.call((double) event.getStrength(), event.getRatioX(), event.getRatioZ());
+      original.call((double) event.getStrength(), event.getRatioX(), event.getRatioZ(), source, damage, comesFromEffect);
     }
   }
 
