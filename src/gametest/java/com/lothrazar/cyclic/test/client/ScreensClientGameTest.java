@@ -55,6 +55,9 @@ public class ScreensClientGameTest implements FabricClientGameTest {
 
   @Override
   public void runTest(ClientGameTestContext context) {
+    if (ClientTestFilter.skip(this)) {
+      return;
+    }
     List<String> problems = new ArrayList<>();
     int opened = 0;
     try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {

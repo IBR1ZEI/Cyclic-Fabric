@@ -47,6 +47,22 @@ fabricApi {
 	}
 }
 
+// Run a subset of the game tests instead of all of them:
+//   gradlew runGameTest -PgameTests=cyclic-tests:registry_sweep*   (test id wildcard, one pattern)
+//   gradlew runClientGameTest -PclientTests=screens,worldrender   (class names without ClientGameTest)
+tasks.named("runGameTest") {
+	def filter = project.findProperty("gameTests")
+	if (filter) {
+		systemProperty "fabric-api.gametest.filter", filter
+	}
+}
+tasks.named("runClientGameTest") {
+	def filter = project.findProperty("clientTests")
+	if (filter) {
+		systemProperty "cyclic.clientTests", filter
+	}
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"

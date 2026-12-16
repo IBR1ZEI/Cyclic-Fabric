@@ -21,6 +21,9 @@ public class RecipeViewerClientGameTest implements FabricClientGameTest {
 
   @Override
   public void runTest(ClientGameTestContext context) {
+    if (ClientTestFilter.skip(this)) {
+      return;
+    }
     boolean jei = FabricLoader.getInstance().isModLoaded("jei");
     boolean rei = FabricLoader.getInstance().isModLoaded("roughlyenoughitems");
     if (!jei && !rei) {

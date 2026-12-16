@@ -45,6 +45,9 @@ public class WorldRenderClientGameTest implements FabricClientGameTest {
 
   @Override
   public void runTest(ClientGameTestContext context) {
+    if (ClientTestFilter.skip(this)) {
+      return;
+    }
     TestWorldSave save;
     Map<BlockPos, Placed> expected;
     BlockPos crate;

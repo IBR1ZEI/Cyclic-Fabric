@@ -10,6 +10,9 @@ public class SmokeClientGameTest implements FabricClientGameTest {
 
   @Override
   public void runTest(ClientGameTestContext context) {
+    if (ClientTestFilter.skip(this)) {
+      return;
+    }
     try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
       singleplayer.getConnection().waitForChunksRender();
       context.takeScreenshot("cyclic-smoke-world");
