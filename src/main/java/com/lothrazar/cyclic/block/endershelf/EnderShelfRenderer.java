@@ -5,7 +5,6 @@ import com.lothrazar.library.util.RenderTextUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -79,7 +78,6 @@ public class EnderShelfRenderer implements BlockEntityRenderer<TileEnderShelf, E
     final double z = 1.01;
     final float scaleNum = 0.094F;
     Font fontRenderer = Minecraft.getInstance().font; //this.renderer.getFont();
-    MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
     if (tile.renderStyle == RenderTextType.STACK) {
       final float sp = 0.19F;
       final float xf = 0.16F + slot * sp / 1.5F;
@@ -108,7 +106,7 @@ public class EnderShelfRenderer implements BlockEntityRenderer<TileEnderShelf, E
       ms.pushPose();
       ms.translate(x - 0.02, y + 0.06, z);
       ms.scale(1 / sh * scaleName, -1 / sh * scaleName, 0.00005F);
-      fontRenderer.drawInBatch(displayName, 0, 0, color, false, ms.last().pose(), buffer, Font.DisplayMode.NORMAL, 0, combinedLightIn);
+      RenderTextUtil.submitString(submitNodeCollector, ms, fontRenderer, displayName, 0, 0, color, false, Font.DisplayMode.NORMAL, 0, combinedLightIn);
       ms.popPose();
     }
     if (tile.renderStyle != RenderTextType.NONE) {
@@ -117,10 +115,9 @@ public class EnderShelfRenderer implements BlockEntityRenderer<TileEnderShelf, E
       ms.translate(x + 0.081F, y, z);
       ms.scale(1 / sh * scaleNum, -1 / sh * scaleNum, 0.00005F);
       String displayCount = "x" + stack.getCount();
-      fontRenderer.drawInBatch(displayCount, 110, 0, color, false, ms.last().pose(), buffer, Font.DisplayMode.NORMAL, 0, combinedLightIn);
+      RenderTextUtil.submitString(submitNodeCollector, ms, fontRenderer, displayCount, 110, 0, color, false, Font.DisplayMode.NORMAL, 0, combinedLightIn);
       ms.popPose();
     }
-    buffer.endBatch();
   }
 
   private float getScaleFactor(String displayName) {

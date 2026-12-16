@@ -8,7 +8,7 @@ import com.mojang.blaze3d.pipeline.DepthStencilState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.CompareOp;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.blaze3d.PrimitiveTopology;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
@@ -30,11 +30,12 @@ public class FakeBlockRenderTypes {
 
   public static final Identifier BEAM = Identifier.fromNamespaceAndPath(FutureLibMod.MODID, "textures/effect/beam.png");
 
-  private static final RenderPipeline BEAM_PIPELINE = RenderPipeline.builder(RenderPipelines.TEXT_SNIPPET, RenderPipelines.FOG_SNIPPET)
+  // 26.2: vanilla's world text pipeline is WORLD_TEXT_SNIPPET + core/text (core/rendertype_text was renamed);
+  // samplers are declared by the snippet's bind group layouts (SAMPLER0, SAMPLER2), not withSampler.
+  private static final RenderPipeline BEAM_PIPELINE = RenderPipeline.builder(RenderPipelines.WORLD_TEXT_SNIPPET)
       .withLocation(Identifier.fromNamespaceAndPath(FutureLibMod.MODID, "pipeline/fakeblock_beam"))
-      .withVertexShader("core/rendertype_text")
-      .withFragmentShader("core/rendertype_text")
-      .withSampler("Sampler0")
+      .withVertexShader("core/text")
+      .withFragmentShader("core/text")
       .withCull(false)
       .withDepthStencilState(Optional.empty())
       .build();
@@ -42,14 +43,14 @@ public class FakeBlockRenderTypes {
   public static final RenderType LASER_MAIN_BEAM = RenderType.create("flib:mininglasermainbeam",
       RenderSetup.builder(BEAM_PIPELINE)
           .withTexture("Sampler0", BEAM)
+          .useLightmap() // 26.2: core/text samples the lightmap, so its bind group must be filled
           .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
           .createRenderSetup());
 
-  private static final RenderPipeline FAKE_BLOCK_PIPELINE = RenderPipeline.builder(RenderPipelines.TEXT_SNIPPET, RenderPipelines.FOG_SNIPPET)
+  private static final RenderPipeline FAKE_BLOCK_PIPELINE = RenderPipeline.builder(RenderPipelines.WORLD_TEXT_SNIPPET)
       .withLocation(Identifier.fromNamespaceAndPath(FutureLibMod.MODID, "pipeline/fakeblock"))
-      .withVertexShader("core/rendertype_text")
-      .withFragmentShader("core/rendertype_text")
-      .withSampler("Sampler0")
+      .withVertexShader("core/text")
+      .withFragmentShader("core/text")
       .withColorTargetState(new ColorTargetState(BlendFunction.ADDITIVE))
       .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, true))
       .build();
@@ -60,6 +61,7 @@ public class FakeBlockRenderTypes {
   public static final RenderType FAKE_BLOCK = RenderType.create("flib:fakeblock",
       RenderSetup.builder(FAKE_BLOCK_PIPELINE)
           .withTexture("Sampler0", TextureAtlas.LOCATION_BLOCKS)
+          .useLightmap() // 26.2: core/text samples the lightmap, so its bind group must be filled
           .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
           .createRenderSetup());
 
@@ -67,7 +69,8 @@ public class FakeBlockRenderTypes {
       .withLocation(Identifier.fromNamespaceAndPath(FutureLibMod.MODID, "pipeline/solid_colour"))
       .withVertexShader("core/position_color")
       .withFragmentShader("core/position_color")
-      .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
+      .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+      .withPrimitiveTopology(PrimitiveTopology.QUADS)
       .withColorTargetState(new ColorTargetState(BlendFunction.ADDITIVE))
       .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, true))
       // Unlike this file's other pipelines (BEAM/FAKE_BLOCK/LASER all disable culling), this one

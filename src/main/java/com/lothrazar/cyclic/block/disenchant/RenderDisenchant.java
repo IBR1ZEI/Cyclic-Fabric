@@ -6,7 +6,6 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.object.book.BookModel;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -79,12 +78,13 @@ public class RenderDisenchant implements BlockEntityRenderer<TileDisenchant, Ren
     pageR = Mth.clamp(pageR, 0.0F, 1.0F);
     // 26.1: BookModel#setupAnim now takes a State record - State.forAnimation(time, pageL, pageR, open)
     // is the exact 4-arg drop-in replacement (confirmed against vanilla's own EnchantTableRenderer usage).
-    this.bookModel.setupAnim(BookModel.State.forAnimation(time, pageL, pageR, 0.2F));
-    MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
-    // 26.1: RenderType.entitySolid(...) static factory moved onto the new RenderTypes class
-    VertexConsumer vc = BOOK_LOCATION.buffer(this.sprites, buffer, RenderTypes::entitySolid);
-    this.bookModel.renderToBuffer(pose, vc, state.lightCoords, 0);
-    buffer.endBatch();
+    // 26.2: models are submitted (the collector runs setupAnim with this state), no immediate buffer
+    this.submitNodeBook(submitNodeCollector, pose, BookModel.State.forAnimation(time, pageL, pageR, 0.2F), state.lightCoords);
     pose.popPose();
+  }
+
+  private void submitNodeBook(SubmitNodeCollector submitNodeCollector, PoseStack pose, BookModel.State bookState, int light) {
+    // same sprite and entitySolid render type (BookModel's) as before, overlay 0 and no tint
+    submitNodeCollector.submitModel(this.bookModel, bookState, pose, light, 0, -1, BOOK_LOCATION, this.sprites, 0, null);
   }
 }

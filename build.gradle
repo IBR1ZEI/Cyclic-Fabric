@@ -28,6 +28,13 @@ repositories {
 	maven { url = "https://maven.architectury.dev/" } // Architectury (REI dependency)
 }
 
+// TEMPORARY (26.2 port, phase 2): compile the core without the optional compat packages
+sourceSets.main.java {
+	exclude "com/lothrazar/cyclic/compat/jei/**"
+	exclude "com/lothrazar/cyclic/compat/rei/**"
+	exclude "com/lothrazar/cyclic/compat/trinkets/**"
+}
+
 loom {
 	accessWidenerPath = file("src/main/resources/cyclic.classtweaker")
 	mods {

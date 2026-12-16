@@ -42,7 +42,7 @@ public class ScreenLunchbox extends ScreenBase<ContainerLunchbox> {
    */
   public static int getColour(ItemStack stack) {
     Minecraft mc = Minecraft.getInstance();
-    if (mc.player != null && mc.screen instanceof AbstractContainerScreen<?> && !(mc.screen instanceof CreativeModeInventoryScreen)) {
+    if (mc.player != null && mc.gui.screen() instanceof AbstractContainerScreen<?> && !(mc.gui.screen() instanceof CreativeModeInventoryScreen)) {
       ItemStack carried = mc.player.containerMenu.getCarried();
       if (carried.has(DataComponents.FOOD)) {
         return 0xFF0000FF;

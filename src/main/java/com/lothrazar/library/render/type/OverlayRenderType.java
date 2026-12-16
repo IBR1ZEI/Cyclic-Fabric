@@ -34,11 +34,12 @@ import com.lothrazar.cyclic.lib.client.event.RegisterRenderPipelinesEvent;
  */
 public class OverlayRenderType {
 
-  private static final RenderPipeline OVERLAY_PIPELINE = RenderPipeline.builder(RenderPipelines.TEXT_SNIPPET, RenderPipelines.FOG_SNIPPET)
+  // 26.2: vanilla's world text pipeline is WORLD_TEXT_SNIPPET + core/text (core/rendertype_text was renamed);
+  // samplers are declared by the snippet's bind group layouts (SAMPLER0, SAMPLER2), not withSampler.
+  private static final RenderPipeline OVERLAY_PIPELINE = RenderPipeline.builder(RenderPipelines.WORLD_TEXT_SNIPPET)
       .withLocation(Identifier.fromNamespaceAndPath(FutureLibMod.MODID, "pipeline/overlay"))
-      .withVertexShader("core/rendertype_text")
-      .withFragmentShader("core/rendertype_text")
-      .withSampler("Sampler0")
+      .withVertexShader("core/text")
+      .withFragmentShader("core/text")
       .withCull(false)
       .withDepthStencilState(Optional.empty())
       .build();
@@ -50,6 +51,7 @@ public class OverlayRenderType {
     return RenderType.create(id,
         RenderSetup.builder(OVERLAY_PIPELINE)
             .withTexture("Sampler0", resourceLocation)
+            .useLightmap() // 26.2: core/text samples the lightmap, so its bind group must be filled
             .setOutputTarget(OutputTarget.MAIN_TARGET)
             .createRenderSetup());
   }

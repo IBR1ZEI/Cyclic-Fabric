@@ -7,7 +7,6 @@ import com.lothrazar.library.util.RenderBlockUtils;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -77,14 +76,10 @@ public class RenderMelter implements BlockEntityRenderer<TileMelter, RenderMelte
     if (fluid.isEmpty()) {
       return;
     }
-    MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
-    VertexConsumer vertexBuffer = buffer.getBuffer(FluidTankRenderType.RESIZABLE);
     matrixStack.pushPose();
     matrixStack.scale(1F, FluidHelpers.getScale(tankHere.tank), 1F);
-    RenderBlockUtils.renderObject(FluidHelpers.getFluidModel(fluid, FluidHelpers.STAGES - 1),
-        matrixStack, vertexBuffer, RenderBlockUtils.getColorARGB(fluid),
-        RenderBlockUtils.calculateGlowLight(light, fluid));
+    RenderBlockUtils.submitObject(submitNodeCollector, matrixStack, FluidTankRenderType.RESIZABLE, FluidHelpers.getFluidModel(fluid, FluidHelpers.STAGES - 1),
+        RenderBlockUtils.getColorARGB(fluid), RenderBlockUtils.calculateGlowLight(light, fluid));
     matrixStack.popPose();
-    buffer.endBatch();
   }
 }

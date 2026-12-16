@@ -6,7 +6,7 @@ import com.lothrazar.library.util.PlayerClickBlockfaceUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -142,8 +142,8 @@ public class RenderBlockOverlay {
     }
     indexd = indexd.getOpposite();
     final int[] look = lookupArrows(indexd);
-    event.addCustomRenderer((renderState, buffer, poseStack, translucentPass, levelRenderState) -> {
-      renderOverlay(buffer, poseStack, cameraPos, blockPos, hitVec, look);
+    event.addCustomRenderer((renderState, collector, poseStack, translucentPass, levelRenderState) -> {
+      renderOverlay(collector, poseStack, cameraPos, blockPos, hitVec, look);
       return false;
     });
   }
@@ -167,7 +167,7 @@ public class RenderBlockOverlay {
     }
   }
 
-  private void renderOverlay(MultiBufferSource.BufferSource bufferSource, PoseStack poseStack, Vec3 cameraPos, BlockPos blockPos, Vec3 hitVec, int[] look) {
+  private void renderOverlay(SubmitNodeCollector collector, PoseStack poseStack, Vec3 cameraPos, BlockPos blockPos, Vec3 hitVec, int[] look) {
     double yDiff = hitVec.y - blockPos.getY();
     if (yDiff > PlayerClickBlockfaceUtil.HI && yDiff < PlayerClickBlockfaceUtil.LO) {
       //edge corner case
@@ -175,7 +175,6 @@ public class RenderBlockOverlay {
     }
     poseStack.pushPose();
     RenderType renderType = OverlayRenderType.overlayRenderer(id, overlayLocation);
-    VertexConsumer vertexConsumer = bufferSource.getBuffer(renderType);
     poseStack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
     poseStack.translate(blockPos.getX(), blockPos.getY(), blockPos.getZ());
     //P/N ONLY exist to prevent layer fighting/flashing, push it just outside ontop of the block, so 1 + this fract
@@ -183,25 +182,25 @@ public class RenderBlockOverlay {
     final int X = 1, Y = 2, Z = 4;
     //now draw the box
     int TOP = 1, EAST = 0, SOUTH = 2, WEST = 3, BOTTOM = 4, NORTH = 5;
+    // 26.2: no immediate buffers; each face is a deferred geometry node (the collector copies the pose)
     //draw east
     poseStack.translate(P, 0, 0);
-    drawSide(vertexConsumer, poseStack.last().pose(), X, Y, Z, uvs[look[EAST]]);// this one has to be est or west side
+    collector.submitCustomGeometry(poseStack, renderType, (pose, vc) -> drawSide(vc, pose.pose(), X, Y, Z, uvs[look[EAST]]));// this one has to be est or west side
     //draw top
     poseStack.translate(N, P, 0);
-    drawSide(vertexConsumer, poseStack.last().pose(), Y, Z, X, uvs[look[TOP]]); // TOP
+    collector.submitCustomGeometry(poseStack, renderType, (pose, vc) -> drawSide(vc, pose.pose(), Y, Z, X, uvs[look[TOP]])); // TOP
     //SOUTH
     poseStack.translate(0, N, P);
-    drawSide(vertexConsumer, poseStack.last().pose(), Z, X, Y, uvs[look[SOUTH]]);
+    collector.submitCustomGeometry(poseStack, renderType, (pose, vc) -> drawSide(vc, pose.pose(), Z, X, Y, uvs[look[SOUTH]]));
     //WEST
     poseStack.translate(N, 0, N);
-    drawSide(vertexConsumer, poseStack.last().pose(), 0, Z, Y, uvs[look[WEST]]);
+    collector.submitCustomGeometry(poseStack, renderType, (pose, vc) -> drawSide(vc, pose.pose(), 0, Z, Y, uvs[look[WEST]]));
     //BOTTOM
     poseStack.translate(P, N, 0);
-    drawSide(vertexConsumer, poseStack.last().pose(), 0, X, Z, uvs[look[BOTTOM]]);
+    collector.submitCustomGeometry(poseStack, renderType, (pose, vc) -> drawSide(vc, pose.pose(), 0, X, Z, uvs[look[BOTTOM]]));
     //NORTH
     poseStack.translate(0, P, N);
-    drawSide(vertexConsumer, poseStack.last().pose(), 0, Y, X, uvs[look[NORTH]]);
-    bufferSource.endBatch(renderType);
+    collector.submitCustomGeometry(poseStack, renderType, (pose, vc) -> drawSide(vc, pose.pose(), 0, Y, X, uvs[look[NORTH]]));
     poseStack.popPose();
   }
 

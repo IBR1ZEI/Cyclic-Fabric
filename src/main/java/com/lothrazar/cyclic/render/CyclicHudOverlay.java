@@ -19,7 +19,7 @@ public class CyclicHudOverlay {
   public static final HudElement LAYER = (gg, deltaTracker) -> {
     Minecraft mc = Minecraft.getInstance();
     LocalPlayer player = mc.player;
-    if (player == null || mc.options.hideGui) {
+    if (player == null || mc.gui.hud.isHidden()) {
       return;
     }
     ItemStack itemStackHeld = BuilderItem.getIfHeld(player);

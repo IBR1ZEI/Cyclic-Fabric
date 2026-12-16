@@ -22,12 +22,12 @@ import com.lothrazar.cyclic.lib.client.event.RegisterRenderPipelinesEvent;
  */
 public class FluidTankRenderType {
 
-  private static final RenderPipeline RESIZABLE_PIPELINE = RenderPipeline.builder(RenderPipelines.TEXT_SNIPPET, RenderPipelines.FOG_SNIPPET)
+  // 26.2: vanilla's world text pipeline is WORLD_TEXT_SNIPPET + core/text (core/rendertype_text was renamed);
+  // samplers are declared by the snippet's bind group layouts (SAMPLER0, SAMPLER2), not withSampler.
+  private static final RenderPipeline RESIZABLE_PIPELINE = RenderPipeline.builder(RenderPipelines.WORLD_TEXT_SNIPPET)
       .withLocation(Identifier.fromNamespaceAndPath(FutureLibMod.MODID, "pipeline/fluidtank_resizable"))
-      .withVertexShader("core/rendertype_text")
-      .withFragmentShader("core/rendertype_text")
-      .withSampler("Sampler0")
-      .withSampler("Sampler2")
+      .withVertexShader("core/text")
+      .withFragmentShader("core/text")
       .build();
 
   public static final RenderType RESIZABLE = RenderType.create(FutureLibMod.MODID + ":resizable_cuboid",

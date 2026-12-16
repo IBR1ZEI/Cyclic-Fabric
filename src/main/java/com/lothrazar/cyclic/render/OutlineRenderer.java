@@ -171,13 +171,13 @@ public class OutlineRenderer {
       }
     }
     //the block edge outline
-    RenderBlockUtils.createBoxes(event.getPoseStack(), putBoxHere);
+    RenderBlockUtils.createBoxes(event.getSubmitNodeCollector(), event.getPoseStack(), putBoxHere);
     //render the pos->colour map
     if (renderCubes.keySet().size() > 0) {
       float scale = 1;
       PoseStack matrix = event.getPoseStack();
-      Vec3 view = Minecraft.getInstance().gameRenderer.getMainCamera().position();
-      RenderBlockUtils.renderColourCubes(matrix, view, renderCubes, scale, alpha);
+      Vec3 view = Minecraft.getInstance().gameRenderer.mainCamera().position();
+      RenderBlockUtils.renderColourCubes(event.getSubmitNodeCollector(), matrix, view, renderCubes, scale, alpha);
     }
     /****************** end rendering cubes. start laser beam render ********************/
     stack = LaserItem.getIfHeld(player);

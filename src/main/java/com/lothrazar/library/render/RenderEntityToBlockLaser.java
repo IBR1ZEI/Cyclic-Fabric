@@ -10,7 +10,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -73,39 +73,29 @@ public class RenderEntityToBlockLaser {
    * Overload that allows the caller to specify both the main beam color (r,g,b) and the inner core beam color (beam2r,beam2g,beam2b).
    */
   public static void drawLasers(InteractionHand activeHand, ItemStack stack, RenderLevelStageEvent event, Vec3 from, HitResult trace, double xOffset, double yOffset, double zOffset, float r, float g, float b, float beam2r, float beam2g, float beam2b, float thickness, Player player, float ticks, float speedModifier) {
-    VertexConsumer builder;
     double distance = Math.max(1, from.subtract(trace.getLocation()).length());
     long gameTime = player.level().getGameTime();
     double v = gameTime * speedModifier;
     float additiveThickness = (thickness * 3.5f) * calculateLaserFlickerModifier(gameTime);
-    Vec3 view = Minecraft.getInstance().gameRenderer.getMainCamera().position();
-    MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
+    Vec3 view = Minecraft.getInstance().gameRenderer.mainCamera().position();
+    SubmitNodeCollector collector = event.getSubmitNodeCollector();
     PoseStack matrix = event.getPoseStack();
     matrix.pushPose();
-    // Camera rotation is NOT applied here: in the END_MAIN stage vanilla's model-view stack
-    // (LevelRenderer.renderLevel: modelViewStack.mul(modelViewMatrix)) already carries it to the
-    // shader, so multiplying it in again rotated everything twice (boxes swinging with the camera).
-    // Only the camera position is subtracted.
+    // Camera rotation is NOT applied here: vanilla's model-view stack (LevelRenderer.render:
+    // modelViewStack.mul(modelViewMatrix)) already carries it to the shader, so multiplying it in again
+    // rotated everything twice (boxes swinging with the camera). Only the camera position is subtracted.
     matrix.translate(-view.x(), -view.y(), -view.z());
     matrix.translate(from.x, from.y, from.z);
     matrix.mulPose(Axis.YP.rotationDegrees(Mth.lerp(ticks, -player.getYRot(), -player.yRotO)));
     matrix.mulPose(Axis.XP.rotationDegrees(Mth.lerp(ticks, player.getXRot(), player.xRotO)));
-    //
-    PoseStack.Pose matrixstack$entry = matrix.last();
-    Matrix3f matrixNormal = matrixstack$entry.normal();
-    Matrix4f positionMatrix = matrixstack$entry.pose();
+    // 26.2: no immediate buffers any more, each beam layer is one deferred geometry node with this pose
     //additive laser beam
-    builder = buffer.getBuffer(LaserRenderType.LASER_MAIN_ADDITIVE);
-    drawBeam(stack, xOffset, yOffset, zOffset, builder, positionMatrix, matrixNormal, additiveThickness, activeHand, distance, 0.5, 1, ticks, r, g, b, 0.7f);
+    collector.submitCustomGeometry(matrix, LaserRenderType.LASER_MAIN_ADDITIVE, (pose, builder) -> drawBeam(stack, xOffset, yOffset, zOffset, builder, pose.pose(), pose.normal(), additiveThickness, activeHand, distance, 0.5, 1, ticks, r, g, b, 0.7f));
     //main laser, colored part
-    builder = buffer.getBuffer(LaserRenderType.LASER_MAIN_BEAM);
-    drawBeam(stack, xOffset, yOffset, zOffset, builder, positionMatrix, matrixNormal, thickness, activeHand, distance, v, v + distance * 1.5, ticks, r, g, b, 1f);
+    collector.submitCustomGeometry(matrix, LaserRenderType.LASER_MAIN_BEAM, (pose, builder) -> drawBeam(stack, xOffset, yOffset, zOffset, builder, pose.pose(), pose.normal(), thickness, activeHand, distance, v, v + distance * 1.5, ticks, r, g, b, 1f));
     //core
-    builder = buffer.getBuffer(LaserRenderType.LASER_MAIN_CORE);
-    drawBeam(stack, xOffset, yOffset, zOffset, builder, positionMatrix, matrixNormal, thickness / 2, activeHand, distance, v, v + distance * 1.5, ticks, beam2r, beam2g, beam2b, 1f);
+    collector.submitCustomGeometry(matrix, LaserRenderType.LASER_MAIN_CORE, (pose, builder) -> drawBeam(stack, xOffset, yOffset, zOffset, builder, pose.pose(), pose.normal(), thickness / 2, activeHand, distance, v, v + distance * 1.5, ticks, beam2r, beam2g, beam2b, 1f));
     matrix.popPose();
-    //      RenderSystem.disableDepthTest();
-    buffer.endBatch();
   }
 
   /**

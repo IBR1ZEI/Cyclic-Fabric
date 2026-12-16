@@ -7,7 +7,6 @@ import com.lothrazar.library.util.RenderBlockUtils;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -52,15 +51,9 @@ public class RenderTank implements BlockEntityRenderer<TileTank, RenderTank.Stat
     if (fluid.isEmpty()) {
       return;
     }
-    //render types requiring a Normal vertex element can crash on the destroy-stage decal wrapper;
-    //our render type uses POSITION_COLOR_TEX_LIGHTMAP which has no Normal, so always go through
-    //our own immediate buffer source rather than any wrapped consumer.
-    MultiBufferSource.BufferSource bufferSource = Minecraft.getInstance().renderBuffers().bufferSource();
-    VertexConsumer buffer = bufferSource.getBuffer(FluidTankRenderType.RESIZABLE);
     matrix.scale(1F, FluidHelpers.getScale(tankHere.tank), 1F);
-    RenderBlockUtils.renderObject(FluidHelpers.getFluidModel(fluid, FluidHelpers.STAGES - 1),
-        matrix, buffer, RenderBlockUtils.getColorARGB(fluid),
-        RenderBlockUtils.calculateGlowLight(light, fluid));
-    bufferSource.endBatch();
+    // 26.2: deferred geometry node; our render type uses POSITION_COLOR_TEX_LIGHTMAP (no Normal element)
+    RenderBlockUtils.submitObject(submitNodeCollector, matrix, FluidTankRenderType.RESIZABLE, FluidHelpers.getFluidModel(fluid, FluidHelpers.STAGES - 1),
+        RenderBlockUtils.getColorARGB(fluid), RenderBlockUtils.calculateGlowLight(light, fluid));
   }
 }
