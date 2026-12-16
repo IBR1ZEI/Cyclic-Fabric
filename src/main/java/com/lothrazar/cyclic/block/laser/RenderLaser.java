@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
@@ -112,10 +113,12 @@ public class RenderLaser implements BlockEntityRenderer<TileLaser, RenderLaser.S
     p3.add(adjustedVec);
     Vector3f p4 = new Vector3f(to);
     p4.sub(adjustedVec);
-    // vertex call stub
-    // vertex call stub
-    // vertex call stub
-    // vertex call stub
+    // 1.20.1 quad p1, p3, p4, p2; the beam format (POSITION_TEX_LIGHTMAP_COLOR) has no overlay element
+    final int light = LightCoordsUtil.FULL_BRIGHT;
+    builder.addVertex(positionMatrix, p1.x(), p1.y(), p1.z()).setColor(r, g, b, alpha).setUv(1, v).setLight(light);
+    builder.addVertex(positionMatrix, p3.x(), p3.y(), p3.z()).setColor(r, g, b, alpha).setUv(1, v).setLight(light);
+    builder.addVertex(positionMatrix, p4.x(), p4.y(), p4.z()).setColor(r, g, b, alpha).setUv(0, v).setLight(light);
+    builder.addVertex(positionMatrix, p2.x(), p2.y(), p2.z()).setColor(r, g, b, alpha).setUv(0, v).setLight(light);
   }
 
   @Override

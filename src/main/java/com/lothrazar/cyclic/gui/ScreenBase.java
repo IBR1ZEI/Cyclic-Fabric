@@ -80,8 +80,24 @@ public abstract class ScreenBase<T extends AbstractContainerMenu> extends Abstra
    *
    * @param name
    */
+  // room between the top-left machine buttons and the energy bar (x 154) on a 176 wide screen
+  private static final int NAME_MARGIN = 28;
+
   protected void drawName(GuiGraphicsExtractor ms, String name) {
-    drawString(ms, name, (this.imageWidth - this.font.width(name)) / 2, 6.0F);
+    String text = ChatUtil.lang(name);
+    int width = this.font.width(text);
+    int maxWidth = this.imageWidth - 2 * NAME_MARGIN;
+    if (width <= maxWidth) {
+      drawString(ms, name, (this.imageWidth - width) / 2, 6.0F);
+      return;
+    }
+    // long translations would run over the buttons and the energy bar: shrink to fit, still centred
+    float scale = maxWidth / (float) width;
+    ms.pose().pushMatrix();
+    ms.pose().translate(NAME_MARGIN, 6.0F + (1 - scale) * this.font.lineHeight / 2);
+    ms.pose().scale(scale, scale);
+    ms.text(font, text, 0, 0, 0xFF404040, false);
+    ms.pose().popMatrix();
   }
 
   protected void drawString(GuiGraphicsExtractor gg, String name, float x, float y) {

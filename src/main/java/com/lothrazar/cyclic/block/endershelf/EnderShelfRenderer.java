@@ -72,7 +72,7 @@ public class EnderShelfRenderer implements BlockEntityRenderer<TileEnderShelf, E
       return;
     }
     final float sh = 16F;
-    final int color = 0;
+    final int color = 0xFF000000; // 1.20.1 color 0: Font made alpha-less colours opaque, so black; 26.x text is ARGB
     final double x = 1.5F / sh;
     final double y = (3 * slot + 2) / sh;
     final double z = 1.01;
