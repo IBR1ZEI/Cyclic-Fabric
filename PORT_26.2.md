@@ -92,7 +92,7 @@ From the Fabric post. The primer has the full list; read it before Phase 3.
 - [ ] `sh tools/build_all.sh` validate steps, if the formats changed.
 
 ### Phase 5: runtime
-- [ ] `gradlew runServer`: clean start, no mixin apply failures, no registry errors.
+- [x] `gradlew runServer`: clean start, no mixin apply failures, no registry errors.
 - [ ] `gradlew runClient` with JEI, then `-Prei_runtime=true` with REI.
 - [ ] Smoke test: one of each kind: machines with GUIs (melter, solidifier, packager), cables, tank, collectors, sliders, BER previews (structure builder, scepters), HUD text, inventory cake key, trinket slots, JEI/REI pages, shields, fluids (swim, slime flow).
 - [ ] Try the experimental Vulkan backend once, to catch leftover raw GL calls.
@@ -160,3 +160,9 @@ From the Fabric post. The primer has the full list; read it before Phase 3.
   with no code change. The Trinkets `data/trinkets` files in the 4.0.1+26.1 and 4.1.1+26.2 jars are identical, so our
   slot JSON keeps its format. `gradlew build` passes; the jar is `cyclic-fabric-26.2-1.13.7+fabric.1.jar` with version
   `1.13.7+fabric.1.mc26.2` and `"minecraft": "~26.2"`. JEI/REI pages, trinket slots and energy still need a runtime check.
+- 2026-12-16: Phase 5, first runtime pass. `runServer`: clean start on 26.2, no mixin, registry or data errors,
+  2247 recipes. `runClient` with JEI: the user checked held-item overlays (prospector, builder/randomizer scepters,
+  GPS and shape cards; they stay on the blocks while the camera turns, so the transform is applied once), the laser
+  item, fluids in tank/melter/solidifier/sprinkler, screen and shelf text, cable facades, disenchanter book,
+  structure builder previews, JEI pages, trinket slots and slime fluid bounce: all look fine.
+  Still open: REI at runtime (`-Prei_runtime=true`), the Vulkan backend, the rest of the smoke list.
