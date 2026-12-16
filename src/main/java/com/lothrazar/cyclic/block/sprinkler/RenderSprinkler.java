@@ -7,7 +7,6 @@ import com.lothrazar.library.util.RenderBlockUtils;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -47,7 +46,6 @@ public class RenderSprinkler implements BlockEntityRenderer<TileSprinkler, Rende
     TileSprinkler tankHere = state.blockEntity;
     float v = state.partialTicks;
     int light = state.lightCoords;
-    MultiBufferSource.BufferSource renderer = Minecraft.getInstance().renderBuffers().bufferSource();
     IFluidHandler handler = CapabilityUtil.fluid(tankHere.getLevel(), tankHere.getBlockPos());
     if (handler == null || handler.getFluidInTank(0) == null) {
       return;
@@ -56,14 +54,11 @@ public class RenderSprinkler implements BlockEntityRenderer<TileSprinkler, Rende
     if (fluid.isEmpty()) {
       return;
     }
-    VertexConsumer buffer = renderer.getBuffer(FluidTankRenderType.RESIZABLE);
     matrix.scale(1F, FluidHelpers.getScale(tankHere.tank) / 4F, 1F);
     float f = 0.5F;
     matrix.scale(f, 1F, f);
     matrix.translate(f, 0, f);
-    RenderBlockUtils.renderObject(FluidHelpers.getFluidModel(fluid, FluidHelpers.STAGES - 1),
-        matrix, buffer, RenderBlockUtils.getColorARGB(fluid),
-        RenderBlockUtils.calculateGlowLight(light, fluid));
-    renderer.endBatch();
+    RenderBlockUtils.submitObject(submitNodeCollector, matrix, FluidTankRenderType.RESIZABLE, FluidHelpers.getFluidModel(fluid, FluidHelpers.STAGES - 1),
+        RenderBlockUtils.getColorARGB(fluid), RenderBlockUtils.calculateGlowLight(light, fluid));
   }
 }

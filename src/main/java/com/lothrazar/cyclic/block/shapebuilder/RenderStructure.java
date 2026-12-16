@@ -8,9 +8,9 @@ import com.lothrazar.library.util.RenderBlockUtils;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.BlockStateModelSet;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
@@ -68,23 +68,21 @@ public class RenderStructure implements BlockEntityRenderer<TileStructure, Rende
     int previewType = te.getField(TileStructure.Fields.RENDER.ordinal());
     if (PreviewOutlineType.SHADOW.ordinal() == previewType) {
       ItemStack stack = inv.getStackInSlot(0);
-      MultiBufferSource.BufferSource ibuffer = Minecraft.getInstance().renderBuffers().bufferSource();
       try {
-        renderPreviewInWorld(te, matrixStack, submitNodeCollector, ibuffer, state.lightCoords, 0, stack);
+        renderPreviewInWorld(te, matrixStack, submitNodeCollector, state.lightCoords, 0, stack);
       } catch (NullPointerException e) {
         //handle unexpected & unsupported model types, for example: https://github.com/Lothrazar/Cyclic/issues/2473
         ModCyclic.LOGGER.error("Error rendering preview: broken or unsupported model", e);
       } catch (Exception ex) {
         ModCyclic.LOGGER.error("Error in structure block preview", ex);
       }
-      ibuffer.endBatch();
     }
     if (PreviewOutlineType.WIREFRAME.ordinal() == previewType) {
       RenderBlockUtils.submitBoxes(submitNodeCollector, matrixStack, te.getBlockPos(), te.getShape());
     }
   }
 
-  private void renderPreviewInWorld(TileStructure te, PoseStack matrixStack, SubmitNodeCollector submitNodeCollector, MultiBufferSource ibuffer, int packedLight, int packedOverlay, ItemStack stack) {
+  private void renderPreviewInWorld(TileStructure te, PoseStack matrixStack, SubmitNodeCollector submitNodeCollector, int packedLight, int packedOverlay, ItemStack stack) {
     if (stack.isEmpty()) {
       RenderBlockUtils.submitOutline(submitNodeCollector, matrixStack, te.getBlockPos(), te.getShape(), 0.9F, ClientConfigCyclic.getColor(te));
     }
@@ -104,9 +102,10 @@ public class RenderStructure implements BlockEntityRenderer<TileStructure, Rende
     if (state.getRenderShape() != RenderShape.MODEL) {
       return;
     }
-    // 26.1: Sheets.translucentCullBlockSheet() renamed to translucentBlockSheet(); drawn as one deferred node
+    // 26.1: Sheets.translucentCullBlockSheet() renamed to translucentBlockSheet(); drawn as one deferred node.
+    // 26.2: Sheets.translucentBlockSheet() was removed; it returned entityTranslucentCullItemTarget(LOCATION_BLOCKS).
     final List<BlockPos> copy = new ArrayList<>(positions);
-    submitNodeCollector.submitCustomGeometry(poseStack, Sheets.translucentBlockSheet(), (pose, consumer) -> {
+    submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentCullItemTarget(TextureAtlas.LOCATION_BLOCKS), (pose, consumer) -> {
       BlockStateModel model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state);
       for (BlockPos crd : copy) {
         PoseStack.Pose here = pose.copy();

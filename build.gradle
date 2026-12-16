@@ -47,12 +47,13 @@ dependencies {
 	// optional compat: compile against the APIs, run with the mods in dev
 	compileOnly "eu.pb4:trinkets:${project.trinkets_version}"
 	localRuntime "eu.pb4:trinkets:${project.trinkets_version}"
-	// Patchouli is data-only (book.json + entries); the blamejared 26.1 snapshot crashes on 26.1.2, the Modrinth release works
-	localRuntime "maven.modrinth:patchouli:${project.patchouli_version}"
+	// Patchouli is data-only (book.json + entries, the recipe has a load condition). It has no 26.2 build yet
+	// (Modrinth latest is 26.1-94-beta), so it is not run in dev; put this back when one is released:
+	// localRuntime "maven.modrinth:patchouli:${project.patchouli_version}"
 	compileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}"
 	compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:${project.rei_version}"
 	compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
-	compileOnly("dev.architectury:architectury-fabric:20.0.6") { transitive = false }
+	compileOnly("dev.architectury:architectury-fabric:21.0.2") { transitive = false }
 	if (project.findProperty("rei_runtime") == "true") {
 		// REI and JEI both show recipes; run REI only when asked: gradlew runClient -Prei_runtime=true
 		localRuntime "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"

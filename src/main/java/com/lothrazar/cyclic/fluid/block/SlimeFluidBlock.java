@@ -3,13 +3,11 @@ package com.lothrazar.cyclic.fluid.block;
 import com.lothrazar.library.fluid.GenericFluidBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -39,24 +37,7 @@ public class SlimeFluidBlock extends GenericFluidBlock {
     }
   }
 
-  @Override
-  public void updateEntityMovementAfterFallOn(BlockGetter worldIn, Entity entityIn) {
-    if (entityIn.isSuppressingBounce()) {
-      super.updateEntityMovementAfterFallOn(worldIn, entityIn);
-    }
-    else {
-      this.collision(entityIn);
-    }
-  }
-
-  /**
-   * From SlimeBlock.java bounceUp
-   */
-  private void collision(Entity entity) {
-    Vec3 vec3d = entity.getDeltaMovement();
-    if (vec3d.y < 0.0D) {
-      double d0 = entity instanceof LivingEntity ? 1.0D : 0.8D;
-      entity.setDeltaMovement(vec3d.x, -vec3d.y * d0, vec3d.z);
-    }
-  }
+  // 26.2: Block#updateEntityMovementAfterFallOn is gone; bouncing is the block property bounceRestitution, applied by
+  // Entity (it skips entities that suppress bounce). This block gets 1.0F like vanilla slime (FluidSlimeHolder),
+  // which replaces the old SlimeBlock.bounceUp copy here.
 }

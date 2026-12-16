@@ -47,7 +47,7 @@ replay_*.log
 .serena/
 .claude/
 CLAUDE.md
-PORTING.md
+dev-docs/
 tools/
 pending/
 *.log

@@ -26,7 +26,7 @@ public abstract class MouseHandlerMixin {
 
   @Inject(method = "onScroll", at = @At("HEAD"), cancellable = true)
   private void cyclic$onScroll(long handle, double xoffset, double yoffset, CallbackInfo ci) {
-    if (handle != minecraft.getWindow().handle() || minecraft.getOverlay() != null || minecraft.screen != null || minecraft.player == null) {
+    if (handle != minecraft.getWindow().handle() || minecraft.gui.overlay() != null || minecraft.gui.screen() != null || minecraft.player == null) {
       return;
     }
     boolean discreteScroll = minecraft.options.discreteMouseScroll().get();

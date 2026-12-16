@@ -1,14 +1,15 @@
 package com.lothrazar.library.util;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.List;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.QuadInstance;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.client.color.block.BlockTintSource;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.BlockStateModelSet;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
@@ -25,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class FacadeUtil {
 
-  public static void renderBlockState(Level level, BlockPos pos, MultiBufferSource ibuffer, PoseStack matrixStack, BlockState facadeState, int packedLight, int packedOverlay) {
+  public static void renderBlockState(Level level, BlockPos pos, SubmitNodeCollector collector, PoseStack matrixStack, BlockState facadeState, int packedLight, int packedOverlay) {
     if (facadeState == null) {
       return;
     }
@@ -37,20 +38,33 @@ public class FacadeUtil {
     RandomSource random = level.getRandom();
     List<BlockStateModelPart> parts = new ArrayList<>();
     model.collectParts(random, parts);
-    QuadInstance instance = new QuadInstance();
-    instance.setLightCoords(packedLight);
-    instance.setOverlayCoords(packedOverlay);
-    PoseStack.Pose pose = matrixStack.last();
+    // 26.2: no immediate buffers. Quads are grouped by render type (as the buffer source did) and each group is
+    // one deferred geometry node; tint colours are resolved now, as before.
+    Map<RenderType, List<BakedQuad>> quadsByType = new LinkedHashMap<>();
+    Map<RenderType, List<Integer>> coloursByType = new LinkedHashMap<>();
     for (BlockStateModelPart part : parts) {
       for (Direction direction : Direction.values()) {
-        putQuads(tintGetter, pos, facadeState, blockColors, ibuffer, pose, instance, part.getQuads(direction));
+        collectQuads(tintGetter, pos, facadeState, blockColors, quadsByType, coloursByType, part.getQuads(direction));
       }
-      putQuads(tintGetter, pos, facadeState, blockColors, ibuffer, pose, instance, part.getQuads(null));
+      collectQuads(tintGetter, pos, facadeState, blockColors, quadsByType, coloursByType, part.getQuads(null));
+    }
+    for (Map.Entry<RenderType, List<BakedQuad>> e : quadsByType.entrySet()) {
+      final List<BakedQuad> quads = e.getValue();
+      final List<Integer> colours = coloursByType.get(e.getKey());
+      collector.submitCustomGeometry(matrixStack, e.getKey(), (pose, vertexConsumer) -> {
+        QuadInstance instance = new QuadInstance();
+        instance.setLightCoords(packedLight);
+        instance.setOverlayCoords(packedOverlay);
+        for (int i = 0; i < quads.size(); i++) {
+          instance.setColor(colours.get(i));
+          vertexConsumer.putBakedQuad(pose, quads.get(i), instance);
+        }
+      });
     }
   }
 
-  private static void putQuads(BlockAndTintGetter level, BlockPos pos, BlockState state, BlockColors blockColors, MultiBufferSource ibuffer, PoseStack.Pose pose,
-      QuadInstance instance, List<BakedQuad> quads) {
+  private static void collectQuads(BlockAndTintGetter level, BlockPos pos, BlockState state, BlockColors blockColors,
+      Map<RenderType, List<BakedQuad>> quadsByType, Map<RenderType, List<Integer>> coloursByType, List<BakedQuad> quads) {
     for (BakedQuad quad : quads) {
       int tintIndex = quad.materialInfo().tintIndex();
       int color = -1;
@@ -60,9 +74,9 @@ public class FacadeUtil {
           color = tintSource.colorInWorld(state, level, pos);
         }
       }
-      instance.setColor(color);
-      VertexConsumer vertexConsumer = ibuffer.getBuffer(renderTypeForLayer(quad.materialInfo().layer()));
-      vertexConsumer.putBakedQuad(pose, quad, instance);
+      RenderType type = renderTypeForLayer(quad.materialInfo().layer());
+      quadsByType.computeIfAbsent(type, k -> new ArrayList<>()).add(quad);
+      coloursByType.computeIfAbsent(type, k -> new ArrayList<>()).add(color);
     }
   }
 

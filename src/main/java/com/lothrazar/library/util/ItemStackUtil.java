@@ -64,7 +64,7 @@ public class ItemStackUtil {
 
     List<Component> newLore = new java.util.ArrayList<>(loreDefault.lines());
 
-    newLore.add(Component.literal(lore).withStyle(ChatFormatting.getByName(color))); // TODO: color test
+    newLore.add(Component.literal(lore).withStyle(formattingByName(color))); // TODO: color test
     //then set overwrite
     crafting.set( DataComponents.LORE, new ItemLore(newLore));
 //    ChatFormatting fmt = ChatFormatting.getByName(color);
@@ -221,5 +221,22 @@ public class ItemStackUtil {
    */
   public static boolean isEdible(ItemStack s) {
     return s.get(DataComponents.FOOD) != null;
+  }
+
+  /**
+   * 26.2 removed ChatFormatting.getByName. Same lookup: names compared lower case with everything but a-z dropped
+   * ("dark_purple", "DARK_PURPLE" and "darkpurple" all match); null when unknown.
+   */
+  private static ChatFormatting formattingByName(String name) {
+    if (name == null) {
+      return null;
+    }
+    String clean = name.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z]", "");
+    for (ChatFormatting f : ChatFormatting.values()) {
+      if (f.name().toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z]", "").equals(clean)) {
+        return f;
+      }
+    }
+    return null;
   }
 }

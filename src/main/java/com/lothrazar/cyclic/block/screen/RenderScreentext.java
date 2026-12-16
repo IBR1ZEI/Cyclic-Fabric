@@ -4,7 +4,6 @@ import com.lothrazar.library.util.RenderTextUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -52,12 +51,10 @@ public class RenderScreentext implements BlockEntityRenderer<TileScreentext, Ren
     if (tile.requiresRedstone() && !tile.isPowered()) {
       return;
     }
-    MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
-    this.renderText(tile.getFieldString(0), tile, matrix, buffer, state.lightCoords, tile.getCurrentFacing());
-    buffer.endBatch();
+    this.renderText(tile.getFieldString(0), tile, matrix, submitNodeCollector, state.lightCoords, tile.getCurrentFacing());
   }
 
-  private void renderText(String text, TileScreentext tile, PoseStack matrix, MultiBufferSource buffer, int light, Direction side) {
+  private void renderText(String text, TileScreentext tile, PoseStack matrix, SubmitNodeCollector collector, int light, Direction side) {
     if (text == null || text.isEmpty()) {
       return;
     }
@@ -79,8 +76,8 @@ public class RenderScreentext implements BlockEntityRenderer<TileScreentext, Ren
     //then draw it
     Font fontRenderer = Minecraft.getInstance().font; //this.renderer.getFont();
     // the Font.DisplayMode.NORMAL was 'false'
-    fontRenderer.drawInBatch(text, 0, 0, tile.getColor(),
-        tile.getDropShadow(), matrix.last().pose(), buffer, Font.DisplayMode.NORMAL, 0, light); // 15728880
+    RenderTextUtil.submitString(collector, matrix, fontRenderer, text, 0, 0, tile.getColor(),
+        tile.getDropShadow(), Font.DisplayMode.NORMAL, 0, light); // 15728880
     matrix.popPose();
   }
 

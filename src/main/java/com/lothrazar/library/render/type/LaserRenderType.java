@@ -26,12 +26,12 @@ public class LaserRenderType {
   // Matches the old POSITION_COLOR_TEX_LIGHTMAP + RENDERTYPE_TEXT_SHADER + TRANSLUCENT_TRANSPARENCY +
   // NO_DEPTH_TEST + NO_CULL + LIGHTMAP combination: reuse vanilla's text pipeline shape (same vertex
   // format and shader) but disable depth testing and culling for an unlit, always-visible beam.
-  public static final RenderPipeline LASER_PIPELINE = RenderPipeline.builder(RenderPipelines.TEXT_SNIPPET, RenderPipelines.FOG_SNIPPET)
+  // 26.2: vanilla's world text pipeline is WORLD_TEXT_SNIPPET + core/text (core/rendertype_text was renamed);
+  // samplers are declared by the snippet's bind group layouts (SAMPLER0, SAMPLER2), not withSampler.
+  public static final RenderPipeline LASER_PIPELINE = RenderPipeline.builder(RenderPipelines.WORLD_TEXT_SNIPPET)
       .withLocation(Identifier.fromNamespaceAndPath(FutureLibMod.MODID, "pipeline/laser_beam"))
-      .withVertexShader("core/rendertype_text")
-      .withFragmentShader("core/rendertype_text")
-      .withSampler("Sampler0")
-      .withSampler("Sampler2")
+      .withVertexShader("core/text")
+      .withFragmentShader("core/text")
       .withCull(false)
       .withDepthStencilState(Optional.empty())
       .build();

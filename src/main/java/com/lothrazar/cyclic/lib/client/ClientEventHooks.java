@@ -29,18 +29,20 @@ public class ClientEventHooks {
         t.onChunkUnloaded();
       }
     });
-    LevelRenderEvents.END_MAIN.register(ctx -> NeoForge.EVENT_BUS.post(new RenderLevelStageEvent.AfterLevel(ctx.levelRenderer(), ctx.levelState(), ctx.poseStack(), ctx.bufferSource())));
+    // 26.2: END_MAIN runs after the frame's submits were drawn and has no buffer source any more; world overlays
+    // are submitted in COLLECT_SUBMITS instead, after entities and block entities.
+    LevelRenderEvents.COLLECT_SUBMITS.register(ctx -> NeoForge.EVENT_BUS.post(new RenderLevelStageEvent.AfterLevel(ctx.levelRenderer(), ctx.levelState(), ctx.poseStack(), ctx.submitNodeCollector())));
     LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register((ctx, outline) -> {
       Minecraft mc = Minecraft.getInstance();
       if (mc.level == null || !(mc.hitResult instanceof BlockHitResult hit)) {
         return true;
       }
       ExtractBlockOutlineRenderStateEvent event = new ExtractBlockOutlineRenderStateEvent(ctx.levelRenderer(), mc.level, outline.pos(), mc.level.getBlockState(outline.pos()),
-          hit, outline.isTranslucent(), mc.gameRenderer.getMainCamera(), ctx.levelState());
+          hit, outline.isTranslucent(), mc.gameRenderer.mainCamera(), ctx.levelState());
       NeoForge.EVENT_BUS.post(event);
       boolean suppress = event.isCanceled();
       for (CustomBlockOutlineRenderer r : event.getCustomRenderers()) {
-        suppress |= r.render(outline, ctx.bufferSource(), ctx.poseStack(), outline.isTranslucent(), ctx.levelState());
+        suppress |= r.render(outline, ctx.submitNodeCollector(), ctx.poseStack(), outline.isTranslucent(), ctx.levelState());
       }
       return !suppress;
     });

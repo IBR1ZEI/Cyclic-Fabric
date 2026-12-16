@@ -8,7 +8,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ambient.AmbientCreature;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.FlyingAnimal;
+import net.minecraft.world.entity.animal.bee.Bee;
+import net.minecraft.world.entity.animal.parrot.Parrot;
 import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -44,7 +45,9 @@ public enum EntityFilterType {
       break;
       case FLYING:
         // FlyingMob was removed; FlyingAnimal is now a plain marker interface, not an Entity subclass.
-        list.addAll(world.getEntitiesOfClass(LivingEntity.class, axisalignedbb, e -> e instanceof FlyingAnimal));
+        // 26.2: FlyingAnimal was removed too (Entity#omnidirectionalAirMover, protected). Its only implementors were
+        // Bee and Parrot, so the filter keeps matching exactly those.
+        list.addAll(world.getEntitiesOfClass(LivingEntity.class, axisalignedbb, e -> e instanceof Bee || e instanceof Parrot));
       break;
       case LIVING:
         list.addAll(world.getEntitiesOfClass(LivingEntity.class, axisalignedbb));
