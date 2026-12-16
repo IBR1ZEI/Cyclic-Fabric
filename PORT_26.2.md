@@ -67,11 +67,11 @@ From the Fabric post. The primer has the full list; read it before Phase 3.
     Gradle >= 9.5.1.
 
 ### Phase 1: build files
-- [ ] gradle.properties: set the versions from the table, and the Minecraft target: `mc_label=26.2`, `mc_supported=26.2`, `mc_dependency=~26.2`.
-- [ ] build.gradle: architectury `20.0.6` -> `21.0.2`. Drop `localRuntime` Patchouli for now; it has no 26.2 build. Update the Patchouli comment.
-- [ ] fabric.mod.json: nothing to do, the `minecraft` range comes from `mc_dependency` in gradle.properties.
-- [ ] `gradlew --refresh-dependencies genSources`, so the 26.2 sources are there to look things up in.
-- [ ] Check that `cyclic.classtweaker` entries still resolve (Loom reports bad entries at build time).
+- [x] gradle.properties: set the versions from the table, and the Minecraft target: `mc_label=26.2`, `mc_supported=26.2`, `mc_dependency=~26.2`.
+- [x] build.gradle: architectury `20.0.6` -> `21.0.2`. Drop `localRuntime` Patchouli for now; it has no 26.2 build. Update the Patchouli comment.
+- [x] fabric.mod.json: nothing to do, the `minecraft` range comes from `mc_dependency` in gradle.properties.
+- [x] `gradlew --refresh-dependencies genSources`, so the 26.2 sources are there to look things up in.
+- [x] Check that `cyclic.classtweaker` entries still resolve (Loom reports bad entries at build time).
 
 ### Phase 2: core compile (no compat)
 - [ ] Temporarily exclude `compat/jei`, `compat/rei` and `compat/trinkets` from compilation (sourceSets exclude) so core errors come first.
@@ -105,3 +105,9 @@ From the Fabric post. The primer has the full list; read it before Phase 3.
 
 ## Log
 - 2026-12-16: Plan written. Dependency versions checked on the maven repos. Next: Phase 0.
+- 2026-12-16: Phase 0 done (publishing work was already in a7addb2; branch `port/26.2` from main 5544caf).
+- 2026-12-16: Phase 1. Rechecked: Minecraft 26.2 release (rc-2 before it) needs Java 25; fabric-api 0.161.2+26.2 is the
+  latest 26.2 build; JEI 30.48.0.244, REI 26.2.821, Trinkets 4.1.1+26.2, energy 5.0.0 are the latest. The REI 26.2.821
+  poms name architectury-fabric 21.0.2 and cloth-config 26.2.155, no basic-math, so basic-math 0.6.1 stays.
+  Patchouli has no 26.2 build, `localRuntime` commented out. genSources ran; `validateAccessWidener` passed, so every
+  `cyclic.classtweaker` entry resolves on 26.2.
