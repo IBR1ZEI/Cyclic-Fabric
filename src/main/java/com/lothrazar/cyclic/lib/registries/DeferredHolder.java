@@ -15,14 +15,24 @@ import net.minecraft.tags.TagKey;
 
 /**
  * Reference to an object that is registered when its {@link DeferredRegister} is registered. Acts as a {@link Holder} once bound.
+ * <p>
+ * 26.2: {@link Holder} is sealed (permits only Holder.Direct and Holder.Reference), so this extends the non-sealed
+ * {@link Holder.Reference} as a stand-alone reference carrying the key. Every Holder method is still overridden and
+ * delegates to the registry's holder once bound, as before.
  */
-public class DeferredHolder<R, T extends R> implements Supplier<T>, Holder<R> {
+public class DeferredHolder<R, T extends R> extends Holder.Reference<R> implements Supplier<T> {
+
+  /** Owner of the stand-alone reference; serialization checks go to the bound registry holder instead. */
+  private static final HolderOwner<?> OWNER = new HolderOwner<Object>() {
+  };
 
   protected final ResourceKey<R> key;
   protected T value;
   protected Holder<R> holder;
 
+  @SuppressWarnings("unchecked")
   public DeferredHolder(ResourceKey<R> key) {
+    super(Holder.Reference.Type.STAND_ALONE, (HolderOwner<R>) OWNER, key, null);
     this.key = key;
   }
 
@@ -61,6 +71,11 @@ public class DeferredHolder<R, T extends R> implements Supplier<T>, Holder<R> {
   }
 
   public ResourceKey<R> getKey() {
+    return key;
+  }
+
+  @Override
+  public ResourceKey<R> key() {
     return key;
   }
 

@@ -81,7 +81,8 @@ public class EntityDataCard extends ItemBaseCyclic {
   private static EntityType<?> getEntityType(ItemStack stack) {
     if (stack.getItem() instanceof EntityDataCard) {
       final String key = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getStringOr(ENTITY_KEY, "");
-      return EntityType.byString(key).orElse(null);
+      // 26.2: EntityType.byString was removed; it was BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.tryParse(id))
+      return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getOptional(net.minecraft.resources.Identifier.tryParse(key)).orElse(null);
     }
     return null;
   }

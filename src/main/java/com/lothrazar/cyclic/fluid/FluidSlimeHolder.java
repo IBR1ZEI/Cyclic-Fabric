@@ -38,7 +38,7 @@ public class FluidSlimeHolder {
       () -> new ConfigurableFlowingFluid.Flowing(makeProperties(), 1, 2));
 
   public static final DeferredBlock<SlimeFluidBlock> BLOCK = BlockRegistry.BLOCKS.registerBlock(ID + "_block",
-      props -> new SlimeFluidBlock(STILL, props.liquid().strength(100.0F).noLootTable()));
+      props -> new SlimeFluidBlock(STILL, props.liquid().strength(100.0F).noLootTable().bounceRestitution(1.0F)));
 
   public static final DeferredItem<Item> BUCKET = ItemRegistry.ITEMS.registerItem(ID + "_bucket",
       props -> new BucketItemFlib(STILL.get(), props));
