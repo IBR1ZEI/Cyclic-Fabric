@@ -403,8 +403,8 @@ public class ConfigRegistry {
     WandMissileItem.RANGE = CFG.comment(" Range to search out enemies for this attack").defineInRange("wand_missile.range", 64, 1, 512);
     WandMissileItem.DAMAGE_MIN = ModConfigSpec.fixed(1);
     WandMissileItem.DAMAGE_MAX = ModConfigSpec.fixed(6);
-    OreProspector.RANGE = CFG.comment(" Ore Prospector radius around player to search for ores").defineInRange("prospector.range", 32, 1, 256);
-    OreProspector.HEIGHT = CFG.comment(" Ore Prospector height around player to search for ores").defineInRange("prospector.height", 8, 1, 128);
+    OreProspector.RANGE = CFG.comment(" Ore Prospector search depth: how many blocks behind the clicked face it searches for ores").defineInRange("prospector.range", 32, 1, 256);
+    OreProspector.HEIGHT = CFG.comment(" Ore Prospector search width: how many blocks to each side of the search line (8 = a 17x17 shaft)").defineInRange("prospector.height", 8, 1, 128);
     ///
     CFG.comment(WALL, " Emerald gear settings", WALL).push("emerald");
     MaterialRegistry.EMERALD_TOUGH = CFG.comment(" Armor toughness").defineInRange("toughness", 3.0F, 0.1F, 99F);
