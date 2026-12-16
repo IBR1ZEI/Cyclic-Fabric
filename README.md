@@ -59,7 +59,21 @@ Development runs:
 ```
 ## Versioning
 
-Versions are `<cyclic version>+fabric.<n>`, for example `1.13.7+fabric.1`. The first part is the original Cyclic release this port follows; `n` counts port releases on top of it and goes back to 1 when the port moves to a new Cyclic version. Both parts are set in `gradle.properties` (`upstream_version`, `fabric_revision`).
+Versions are `<cyclic version>+fabric.<n>.mc<minecraft>`, for example `1.13.7+fabric.1.mc26.1.2`:
+
+- `1.13.7`: the original Cyclic release this port follows (`upstream_version`).
+- `fabric.<n>`: port releases on top of it, counted separately for each Minecraft target; back to 1 when the port moves to a new Cyclic version (`fabric_revision`).
+- `mc<minecraft>`: the Minecraft target, one version (`mc26.1.2`) or a whole line when one jar covers several (`mc26.1`) (`mc_label`).
+
+The same Cyclic release can then ship for several Minecraft versions without clashing: `v1.13.7+fabric.1.mc26.1.2` and `v1.13.7+fabric.1.mc26.2` are different tags. The jar is named `cyclic-fabric-<minecraft>-<cyclic version>+fabric.<n>.jar`.
+
+All of it is set in `gradle.properties`, together with `mc_supported` (the Minecraft versions listed on CurseForge) and `mc_dependency` (the `minecraft` range in `fabric.mod.json`).
+
+### Branches and releases
+
+- `main` targets the newest supported Minecraft version. Changes go in through pull requests.
+- `mc/<version>` branches (for example `mc/26.1`) keep older Minecraft versions alive. Fixes are cherry-picked into them, also through pull requests.
+- To release, bump the version in `gradle.properties` on the branch of that Minecraft version, then publish a GitHub release from that branch with the tag `v<version>`, for example `v1.13.7+fabric.2.mc26.1.2`. The publish workflow checks that the tag matches the mod version, attaches the jar and uploads it to CurseForge.
 
 ## Credits
 
