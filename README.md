@@ -1,6 +1,6 @@
 # Cyclic Fabric
 
-A Fabric port of [Cyclic](https://github.com/Lothrazar/Cyclic) by Lothrazar for Minecraft 26.1.2.
+A Fabric port of [Cyclic](https://github.com/Lothrazar/Cyclic) by Lothrazar for Minecraft 26.2.
 
 Cyclic is a large, mixed-content mod: machines, item/fluid/energy cables, tools and scepters, charms, food, enchantments, potions, fluids, decorative blocks and much more. This port brings the content of **Cyclic 1.13.7 for Minecraft 1.20.1** to Fabric, keeping the same item/block ids, recipes, config keys and behaviour wherever the game allows.
 
@@ -16,12 +16,14 @@ Beta. The full content compiles and runs, and the core systems (collectors, cabl
 
 | | Version |
 |---|---|
-| Minecraft | 26.1.2 |
+| Minecraft | 26.2 |
 | Fabric Loader | 0.20.1 or newer |
-| [Fabric API](https://modrinth.com/mod/fabric-api) | for 26.1.2 |
+| [Fabric API](https://modrinth.com/mod/fabric-api) | for 26.2 |
 | Java | 25 |
 
 Team Reborn Energy is bundled in the jar, so you don't need to install it separately.
+
+For Minecraft 26.1.2, use the `1.13.7+fabric.2.mc26.1.2` release. That version gets bug fixes on the `mc/26.1` branch.
 
 ## Optional integrations
 
@@ -30,9 +32,9 @@ Team Reborn Energy is bundled in the jar, so you don't need to install it separa
 | JEI | Recipe categories for Cyclic machines, catalysts, recipe transfer, item info pages |
 | REI | The same categories and transfer handlers as JEI |
 | Trinkets (Updated, `eu.pb4`) | Charms and accessories in trinket slots; replaces Curios from the Forge version |
-| Patchouli | The Cyclic guide book |
+| Patchouli | The Cyclic guide book (Patchouli has no Minecraft 26.2 release yet; the book appears once it does) |
 
-Botania and CraftTweaker integrations from the Forge version are **not** included, because those mods have no Minecraft 26.1 releases.
+Botania and CraftTweaker integrations from the Forge version are **not** included, because those mods have no Minecraft 26.2 releases.
 
 ## Differences from the original Cyclic
 
@@ -57,6 +59,9 @@ Development runs:
 ./gradlew runClient -Prei_runtime=true # with REI instead
 ./gradlew runServer
 ```
+
+Add `--args="--graphicsBackend VULKAN"` to `runClient` to test the Vulkan renderer.
+
 ## Versioning
 
 Versions are `<cyclic version>+fabric.<n>.mc<minecraft>`, for example `1.13.7+fabric.1.mc26.1.2`:
