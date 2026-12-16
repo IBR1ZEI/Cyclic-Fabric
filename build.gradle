@@ -1,5 +1,6 @@
 plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'me.modmuss50.mod-publish-plugin' version "2.2.1"
 }
 
 version = "${project.upstream_version}+fabric.${project.fabric_revision}"
@@ -74,4 +75,25 @@ java {
 
 jar {
 	from("LICENSE")
+}
+
+// Publishing to CurseForge: run by .github/workflows/publish.yml when a GitHub release is published.
+// Needs CURSEFORGE_TOKEN and CURSEFORGE_PROJECT_ID in the environment; CHANGELOG and RELEASE_PRERELEASE are optional.
+publishMods {
+	file = jar.archiveFile
+	displayName = "Cyclic Fabric ${project.version}"
+	version = project.version.toString()
+	changelog = providers.environmentVariable("CHANGELOG").orElse("")
+	type = System.getenv("RELEASE_PRERELEASE") == "true" ? BETA : STABLE
+	modLoaders.add("fabric")
+
+	curseforge {
+		accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
+		projectId = providers.environmentVariable("CURSEFORGE_PROJECT_ID")
+		minecraftVersions.add(project.minecraft_version)
+		client = true
+		server = true
+		requires("fabric-api")
+		optional("jei", "roughly-enough-items", "patchouli")
+	}
 }
