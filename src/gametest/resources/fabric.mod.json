@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "cyclic-tests",
+  "version": "1.0.0",
+  "name": "Cyclic Fabric game tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "com.lothrazar.cyclic.test.SmokeGameTest"
+    ],
+    "fabric-client-gametest": [
+      "com.lothrazar.cyclic.test.client.SmokeClientGameTest"
+    ]
+  },
+  "depends": {
+    "cyclic": "*",
+    "fabric-api": "*"
+  }
+}
