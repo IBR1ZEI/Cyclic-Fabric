@@ -384,13 +384,10 @@ public class RenderBlockUtils {
     final Minecraft mc = Minecraft.getInstance();
     MultiBufferSource.BufferSource buffer = mc.renderBuffers().bufferSource();
     matrix.pushPose();
-    // 26.1: confirmed by testing that neither this event's PoseStack nor the GPU's
-    // ModelViewMat (DynamicTransforms UBO) supply the camera's view transform for this custom
-    // pipeline - removing the camera-subtract entirely (passing world-absolute coords with no
-    // adjustment) rendered nothing at all, since the vertices land nowhere near the projection
-    // matrix's expected range. So we build the camera transform ourselves: rotate first (ends up
-    // applied AFTER translation to each vertex, i.e. rotate(world - camera)), then translate.
-    matrix.mulPose(Minecraft.getInstance().gameRenderer.getMainCamera().getViewRotationMatrix(new Matrix4f()));
+    // Camera rotation is NOT applied here: in the END_MAIN stage vanilla's model-view stack
+    // (LevelRenderer.renderLevel: modelViewStack.mul(modelViewMatrix)) already carries it to the
+    // shader, so multiplying it in again rotated everything twice (boxes swinging with the camera).
+    // Only the camera position is subtracted.
     matrix.translate(-view.x(), -view.y(), -view.z());
     VertexConsumer builder = buffer.getBuffer(FakeBlockRenderTypes.TRANSPARENT_COLOUR);
     for (BlockPos posCurr : coords.keySet()) {
@@ -407,15 +404,9 @@ public class RenderBlockUtils {
   }
 
   /**
-   * 2-arg overload for use from {@link RenderLevelStageEvent} (e.g. OutlineRenderer). Confirmed by
-   * debug logging (2026-08-21): that event's PoseStack is neither camera-rotated nor
-   * camera-translated - it's effectively identity - AND the GPU-side ModelViewMat (from the
-   * DynamicTransforms UBO the shaders read) isn't supplying the camera transform for this custom
-   * pipeline either: passing Vec3.ZERO (raw world coords, no camera adjustment at all) rendered
-   * nothing, because the vertices land nowhere near the projection matrix's expected range. So
-   * NEITHER layer applies the camera's view transform automatically here - we have to build it
-   * ourselves: subtract the camera position AND apply the camera's own rotation matrix (see the
-   * mulPose(camera.getViewRotationMatrix(...)) call in the 6-arg overload below).
+   * 2-arg overload for use from {@link RenderLevelStageEvent} (e.g. OutlineRenderer). The event's PoseStack
+   * is identity; the camera rotation comes from vanilla's model-view stack (applied by the shader), so we
+   * only subtract the camera position here.
    */
   /**
    * Many boxes in one batch (RenderLevelStageEvent context, see {@link #createBox(PoseStack, BlockPos)}): the camera
@@ -430,7 +421,10 @@ public class RenderBlockUtils {
     Vec3 camera = mc.gameRenderer.getMainCamera().position();
     VertexConsumer vc = bufferSource.getBuffer(FakeBlockRenderTypes.TOMB_LINES);
     poseStack.pushPose();
-    poseStack.mulPose(mc.gameRenderer.getMainCamera().getViewRotationMatrix(new Matrix4f()));
+    // Camera rotation is NOT applied here: in the END_MAIN stage vanilla's model-view stack
+    // (LevelRenderer.renderLevel: modelViewStack.mul(modelViewMatrix)) already carries it to the
+    // shader, so multiplying it in again rotated everything twice (boxes swinging with the camera).
+    // Only the camera position is subtracted.
     poseStack.translate(-camera.x, -camera.y, -camera.z);
     PoseStack.Pose pose = poseStack.last();
     for (BlockPos pos : coords) {
@@ -477,13 +471,10 @@ public class RenderBlockUtils {
       z += vec.z;
     }
     VertexConsumer vertexConsumer = bufferSource.getBuffer(FakeBlockRenderTypes.TOMB_LINES);
-    // 26.1: confirmed by testing that neither this event's PoseStack nor the GPU's
-    // ModelViewMat (DynamicTransforms UBO) supply the camera's view transform for this custom
-    // pipeline - so we build it ourselves: rotate first (so it ends up applied AFTER translation
-    // to each vertex, i.e. rotate(world - camera)), then translate. Call order matters: PoseStack
-    // composes each new op onto the right of the current matrix, so the vertex "sees" the
-    // rightmost/last-called op first.
-    poseStack.mulPose(Minecraft.getInstance().gameRenderer.getMainCamera().getViewRotationMatrix(new Matrix4f()));
+    // Camera rotation is NOT applied here: in the END_MAIN stage vanilla's model-view stack
+    // (LevelRenderer.renderLevel: modelViewStack.mul(modelViewMatrix)) already carries it to the
+    // shader, so multiplying it in again rotated everything twice (boxes swinging with the camera).
+    // Only the camera position is subtracted.
     poseStack.translate(-poseOriginInWorld.x, -poseOriginInWorld.y, -poseOriginInWorld.z);
     PoseStack.Pose pose = poseStack.last();
     float r = color[0], g = color[1], b = color[2];
