@@ -37,6 +37,16 @@ loom {
 	}
 }
 
+// Game tests: src/gametest (mod id cyclic-tests), not part of the released jar.
+// Server tests run with `gradlew build` (check); client tests: `gradlew runClientGameTest`.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "cyclic-tests"
+		eula = true // accepts the Minecraft EULA for the test run directories
+	}
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
