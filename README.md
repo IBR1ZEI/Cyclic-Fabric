@@ -1,6 +1,6 @@
 # Cyclic Fabric [![](https://cf.way2muchnoise.eu/1873337.svg)](https://www.curseforge.com/minecraft/mc-mods/cyclic-fabric) [![](https://cf.way2muchnoise.eu/versions/1873337.svg)](https://www.curseforge.com/minecraft/mc-mods/cyclic-fabric)
 
-A Fabric port of [Cyclic](https://github.com/Lothrazar/Cyclic) by Lothrazar for Minecraft 26.2 and 26.1.2.
+A Fabric port of [Cyclic](https://github.com/Lothrazar/Cyclic) by Lothrazar for Minecraft 26.3, 26.2 and 26.1.2.
 
 Cyclic is a large, mixed-content mod: machines, item/fluid/energy cables, tools and scepters, charms, food, enchantments, potions, fluids, decorative blocks and much more. This port brings the content of **Cyclic 1.13.7 for Minecraft 1.20.1** to Fabric, keeping the same item/block ids, recipes, config keys and behaviour wherever the game allows.
 
@@ -16,8 +16,9 @@ Beta. The full content compiles and runs, and the core systems (collectors, cabl
 
 | Minecraft | Branch | Status | Latest release |
 |---|---|---|---|
-| 26.2 | [`mc/26.2`](https://github.com/IBR1ZEI/Cyclic-Fabric/tree/mc/26.2) | Current | [`v1.13.7+fabric.2.mc26.2`](https://github.com/IBR1ZEI/Cyclic-Fabric/releases/tag/v1.13.7%2Bfabric.2.mc26.2) |
-| 26.1.2 | [`mc/26.1`](https://github.com/IBR1ZEI/Cyclic-Fabric/tree/mc/26.1) | Maintained | [`v1.13.7+fabric.3.mc26.1.2`](https://github.com/IBR1ZEI/Cyclic-Fabric/releases/tag/v1.13.7%2Bfabric.3.mc26.1.2) |
+| 26.3 | [`mc/26.3`](https://github.com/IBR1ZEI/Cyclic-Fabric/tree/mc/26.3) | Current | [`v1.13.7+fabric.1.mc26.3`](https://github.com/IBR1ZEI/Cyclic-Fabric/releases/tag/v1.13.7%2Bfabric.1.mc26.3) |
+| 26.2 | [`mc/26.2`](https://github.com/IBR1ZEI/Cyclic-Fabric/tree/mc/26.2) | Maintained | [`v1.13.7+fabric.3.mc26.2`](https://github.com/IBR1ZEI/Cyclic-Fabric/releases/tag/v1.13.7%2Bfabric.3.mc26.2) |
+| 26.1.2 | [`mc/26.1`](https://github.com/IBR1ZEI/Cyclic-Fabric/tree/mc/26.1) | Frozen | [`v1.13.7+fabric.3.mc26.1.2`](https://github.com/IBR1ZEI/Cyclic-Fabric/releases/tag/v1.13.7%2Bfabric.3.mc26.1.2) |
 
 Downloads are on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/cyclic-fabric) and on the [GitHub releases](https://github.com/IBR1ZEI/Cyclic-Fabric/releases) page. What each status means is described under [Supported Minecraft versions](#supported-minecraft-versions).
 
@@ -39,9 +40,9 @@ Team Reborn Energy is bundled in the jar, so you don't need to install it separa
 | JEI | Recipe categories for Cyclic machines, catalysts, recipe transfer, item info pages |
 | REI | The same categories and transfer handlers as JEI |
 | Trinkets (Updated, `eu.pb4`) | Charms and accessories in trinket slots; replaces Curios from the Forge version |
-| Patchouli | The Cyclic guide book (Patchouli has no Minecraft 26.2 release yet; the book appears once it does) |
+| Patchouli | The Cyclic guide book (Patchouli has no Minecraft 26.3 release yet; the book appears once it does) |
 
-Botania and CraftTweaker integrations from the Forge version are **not** included, because those mods have no Minecraft 26.2 releases.
+Botania and CraftTweaker integrations from the Forge version are **not** included, because those mods have no Minecraft 26.3 releases.
 
 ## Differences from the original Cyclic
 
