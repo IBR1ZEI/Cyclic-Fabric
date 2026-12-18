@@ -99,9 +99,6 @@ public class ScreensClientGameTest implements FabricClientGameTest {
           opened++;
         }
         singleplayer.getServer().runOnServer(server -> player(server).level().setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL));
-        // let the client drop the old block entity from its rendered sections before the next block takes the spot
-        context.waitFor(mc -> mc.level != null && mc.level.getBlockState(pos).isAir());
-        singleplayer.getConnection().waitForChunksRender();
       }
       for (ItemScreen entry : ITEM_SCREENS) {
         Identifier key = Identifier.fromNamespaceAndPath(ModCyclic.MODID, entry.path());

@@ -1,6 +1,5 @@
 package com.lothrazar.cyclic.block.sprinkler;
 
-import com.lothrazar.cyclic.util.CapabilityUtil;
 import com.lothrazar.cyclic.util.FluidHelpers;
 import com.lothrazar.library.render.type.FluidTankRenderType;
 import com.lothrazar.library.util.RenderBlockUtils;
@@ -46,7 +45,7 @@ public class RenderSprinkler implements BlockEntityRenderer<TileSprinkler, Rende
     TileSprinkler tankHere = state.blockEntity;
     float v = state.partialTicks;
     int light = state.lightCoords;
-    IFluidHandler handler = CapabilityUtil.fluid(tankHere.getLevel(), tankHere.getBlockPos());
+    IFluidHandler handler = tankHere.getFluidHandler(null);
     if (handler == null || handler.getFluidInTank(0) == null) {
       return;
     }

@@ -1,6 +1,5 @@
 package com.lothrazar.cyclic.block.solidifier;
 
-import com.lothrazar.cyclic.util.CapabilityUtil;
 import com.lothrazar.cyclic.util.FluidHelpers;
 import com.lothrazar.library.render.type.FluidTankRenderType;
 import com.lothrazar.library.util.RenderBlockUtils;
@@ -49,7 +48,7 @@ public class RenderSolidifier implements BlockEntityRenderer<TileSolidifier, Ren
                                  ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
     BlockEntityRenderer.super.extractRenderState(tankHere, state, partialTicks, cameraPosition, breakProgress);
     state.blockEntity = tankHere;
-    IItemHandler itemHandler = CapabilityUtil.item(tankHere.getLevel(), tankHere.getBlockPos());
+    IItemHandler itemHandler = tankHere.getItemHandler(null);
     if (itemHandler != null) {
       var level = tankHere.getLevel();
       ItemStack s0 = itemHandler.getStackInSlot(0);
@@ -97,7 +96,7 @@ public class RenderSolidifier implements BlockEntityRenderer<TileSolidifier, Ren
       state.item2.submit(matrixStack, submitNodeCollector, light, OverlayTexture.NO_OVERLAY, 0);
       matrixStack.popPose();
     }
-    IFluidHandler handler = CapabilityUtil.fluid(tankHere.getLevel(), tankHere.getBlockPos());
+    IFluidHandler handler = tankHere.getFluidHandler(null);
     if (handler == null || handler.getFluidInTank(0) == null) {
       return;
     }

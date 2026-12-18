@@ -1,6 +1,5 @@
 package com.lothrazar.cyclic.block.tank;
 
-import com.lothrazar.cyclic.util.CapabilityUtil;
 import com.lothrazar.cyclic.util.FluidHelpers;
 import com.lothrazar.library.render.type.FluidTankRenderType;
 import com.lothrazar.library.util.RenderBlockUtils;
@@ -43,7 +42,7 @@ public class RenderTank implements BlockEntityRenderer<TileTank, RenderTank.Stat
   public void submit(State state, PoseStack matrix, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
     TileTank tankHere = state.blockEntity;
     int light = state.lightCoords;
-    IFluidHandler handler = CapabilityUtil.fluid(tankHere.getLevel(), tankHere.getBlockPos());
+    IFluidHandler handler = tankHere.getFluidHandler(null);
     if (handler == null || handler.getFluidInTank(0) == null) {
       return;
     }
