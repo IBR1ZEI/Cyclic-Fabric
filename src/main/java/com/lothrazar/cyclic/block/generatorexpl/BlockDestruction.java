@@ -44,7 +44,7 @@ public class BlockDestruction extends BlockCyclic implements SimpleWaterloggedBl
   @Override
   @SuppressWarnings("deprecation")
   public FluidState getFluidState(BlockState state) {
-    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
   }
 
   @Override

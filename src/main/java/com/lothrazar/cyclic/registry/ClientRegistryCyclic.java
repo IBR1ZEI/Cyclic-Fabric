@@ -108,25 +108,33 @@ import com.lothrazar.library.render.type.LineRenderType;
 import com.lothrazar.library.render.type.OverlayRenderType;
 import java.util.function.Supplier;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.client.color.block.BlockTintSources;
-import net.minecraft.client.color.item.ItemTintSources;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties;
-import net.minecraft.client.renderer.special.SpecialModelRenderers;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.material.Fluid;
 
 public class ClientRegistryCyclic {
+
+  // 26.4: renderers and screens are client registries; their register helpers take the writable registry
+  @SuppressWarnings({ "unchecked", "rawtypes" })
+  private static final WritableRegistry<BlockEntityRendererProvider<?, ?>> BLOCK_ENTITY_RENDERERS = (WritableRegistry) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER;
+  @SuppressWarnings({ "unchecked", "rawtypes" })
+  private static final WritableRegistry<MenuScreens.ScreenConstructor<?, ?>> MENU_SCREENS = (WritableRegistry) BuiltInClientRegistries.MENU_SCREEN;
 
   public static final HudElement ENERGY_HUD_LAYER = (guiGraphics, deltaTracker) -> {
     if (!ClientConfigCyclic.ENERGY_HUD.get()) {
@@ -195,143 +203,142 @@ public class ClientRegistryCyclic {
   }
 
   private static void registerBlockEntityRenderers() {
-    BlockEntityRendererRegistry.register(TileRegistry.PEAT_FARM.get(), RenderPeatFarm::new);
-    BlockEntityRendererRegistry.register(TileRegistry.STRUCTURE.get(), RenderStructure::new);
-    BlockEntityRendererRegistry.register(TileRegistry.COLLECTOR_FLUID.get(), RenderFluidCollect::new);
-    BlockEntityRendererRegistry.register(TileRegistry.COLLECTOR.get(), RenderItemCollect::new);
-    BlockEntityRendererRegistry.register(TileRegistry.DETECTOR_ENTITY.get(), RenderDetector::new);
-    BlockEntityRendererRegistry.register(TileRegistry.DETECTOR_ITEM.get(), RenderDetectorItem::new);
-    BlockEntityRendererRegistry.register(TileRegistry.DISENCHANTER.get(), RenderDisenchant::new);
-    BlockEntityRendererRegistry.register(TileRegistry.DROPPER.get(), RenderDropper::new);
-    BlockEntityRendererRegistry.register(TileRegistry.SHELF.get(), ItemShelfRenderer::new);
-    BlockEntityRendererRegistry.register(TileRegistry.FAN.get(), RenderFan::new);
-    BlockEntityRendererRegistry.register(TileRegistry.ENDER_SHELF.get(), EnderShelfRenderer::new);
-    BlockEntityRendererRegistry.register(TileRegistry.FISHER.get(), RenderFisher::new);
-    BlockEntityRendererRegistry.register(TileRegistry.FORESTER.get(), RenderForester::new);
-    BlockEntityRendererRegistry.register(TileRegistry.HARVESTER.get(), RenderHarvester::new);
-    BlockEntityRendererRegistry.register(TileRegistry.LASER.get(), RenderLaser::new);
-    BlockEntityRendererRegistry.register(TileRegistry.LIGHT_CAMO.get(), RenderLightFacade::new);
-    BlockEntityRendererRegistry.register(TileRegistry.MELTER.get(), RenderMelter::new);
-    BlockEntityRendererRegistry.register(TileRegistry.MINER.get(), RenderMiner::new);
-    BlockEntityRendererRegistry.register(TileRegistry.SCREEN.get(), RenderScreentext::new);
-    BlockEntityRendererRegistry.register(TileRegistry.COMPUTER_SHAPE.get(), RenderShapedata::new);
-    BlockEntityRendererRegistry.register(TileRegistry.SOLIDIFIER.get(), RenderSolidifier::new);
-    BlockEntityRendererRegistry.register(TileRegistry.SOUNDPROOFING_GHOST.get(), SoundmuffRenderFacade::new);
-    BlockEntityRendererRegistry.register(TileRegistry.SPRINKLER.get(), RenderSprinkler::new);
-    BlockEntityRendererRegistry.register(TileRegistry.TANK.get(), RenderTank::new);
-    BlockEntityRendererRegistry.register(TileRegistry.WIRELESS_TRANSMITTER.get(), RenderTransmit::new);
-    BlockEntityRendererRegistry.register(TileRegistry.BEACON.get(), RenderBeaconPotion::new);
-    BlockEntityRendererRegistry.register(TileRegistry.BEACON_SPONGE.get(), RenderBeaconAnti::new);
-    BlockEntityRendererRegistry.register(TileRegistry.BEACON_REDSTONE.get(), RenderBeaconRedstone::new);
-    net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<com.lothrazar.cyclic.block.cable.TileCableBase, RenderCableFacade.State> cableRenderer = RenderCableFacade::new;
-    BlockEntityRendererRegistry.register(TileRegistry.ENERGY_PIPE.get(), cableRenderer);
-    BlockEntityRendererRegistry.register(TileRegistry.ITEM_PIPE.get(), cableRenderer);
-    BlockEntityRendererRegistry.register(TileRegistry.FLUID_PIPE.get(), cableRenderer);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.PEAT_FARM.get(), RenderPeatFarm::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.STRUCTURE.get(), RenderStructure::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.COLLECTOR_FLUID.get(), RenderFluidCollect::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.COLLECTOR.get(), RenderItemCollect::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.DETECTOR_ENTITY.get(), RenderDetector::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.DETECTOR_ITEM.get(), RenderDetectorItem::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.DISENCHANTER.get(), RenderDisenchant::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.DROPPER.get(), RenderDropper::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.SHELF.get(), ItemShelfRenderer::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.FAN.get(), RenderFan::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.ENDER_SHELF.get(), EnderShelfRenderer::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.FISHER.get(), RenderFisher::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.FORESTER.get(), RenderForester::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.HARVESTER.get(), RenderHarvester::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.LASER.get(), RenderLaser::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.LIGHT_CAMO.get(), RenderLightFacade::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.MELTER.get(), RenderMelter::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.MINER.get(), RenderMiner::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.SCREEN.get(), RenderScreentext::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.COMPUTER_SHAPE.get(), RenderShapedata::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.SOLIDIFIER.get(), RenderSolidifier::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.SOUNDPROOFING_GHOST.get(), SoundmuffRenderFacade::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.SPRINKLER.get(), RenderSprinkler::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.TANK.get(), RenderTank::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.WIRELESS_TRANSMITTER.get(), RenderTransmit::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.BEACON.get(), RenderBeaconPotion::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.BEACON_SPONGE.get(), RenderBeaconAnti::new);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.BEACON_REDSTONE.get(), RenderBeaconRedstone::new);
+    BlockEntityRendererProvider<com.lothrazar.cyclic.block.cable.TileCableBase, RenderCableFacade.State> cableRenderer = RenderCableFacade::new;
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.ENERGY_PIPE.get(), cableRenderer);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.ITEM_PIPE.get(), cableRenderer);
+    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.FLUID_PIPE.get(), cableRenderer);
   }
 
   private static void registerEntityRenderers() {
-    EntityRendererRegistry.register(EntityRegistry.SNOW_BOLT.get(), ThrownItemRenderer::new);
-    EntityRendererRegistry.register(EntityRegistry.BOOMERANG_STUN.get(), BoomerangRenderer::new);
-    EntityRendererRegistry.register(EntityRegistry.BOOMERANG_CARRY.get(), BoomerangRenderer::new);
-    EntityRendererRegistry.register(EntityRegistry.BOOMERANG_DAMAGE.get(), BoomerangRenderer::new);
-    EntityRendererRegistry.register(EntityRegistry.MOB_CONTAINER_EMPTY.get(), ThrownItemRenderer::new);
-    EntityRendererRegistry.register(EntityRegistry.TORCH_BOLT.get(), ThrownItemRenderer::new);
-    EntityRendererRegistry.register(EntityRegistry.DUNGEON.get(), ThrownItemRenderer::new);
-    EntityRendererRegistry.register(EntityRegistry.EYE.get(), ThrownItemRenderer::new);
-    EntityRendererRegistry.register(EntityRegistry.FIRE_BOLT.get(), ThrownItemRenderer::new);
-    EntityRendererRegistry.register(EntityRegistry.DARKFIRE_BOLT.get(), ThrownItemRenderer::new);
-    EntityRendererRegistry.register(EntityRegistry.ENDER_FISHING.get(), ThrownItemRenderer::new);
-    EntityRendererRegistry.register(EntityRegistry.STONE_BOLT.get(), ThrownItemRenderer::new);
-    EntityRendererRegistry.register(EntityRegistry.LIGHTNING_BOLT.get(), ThrownItemRenderer::new);
-    EntityRendererRegistry.register(EntityRegistry.MAGIC_MISSILE.get(), ThrownItemRenderer::new);
-    EntityRendererRegistry.register(EntityRegistry.CONVEYOR_ITEM.get(), ConveyorItemRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EntityRegistry.SNOW_BOLT.get(), ThrownItemRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EntityRegistry.BOOMERANG_STUN.get(), BoomerangRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EntityRegistry.BOOMERANG_CARRY.get(), BoomerangRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EntityRegistry.BOOMERANG_DAMAGE.get(), BoomerangRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EntityRegistry.MOB_CONTAINER_EMPTY.get(), ThrownItemRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EntityRegistry.TORCH_BOLT.get(), ThrownItemRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EntityRegistry.DUNGEON.get(), ThrownItemRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EntityRegistry.EYE.get(), ThrownItemRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EntityRegistry.FIRE_BOLT.get(), ThrownItemRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EntityRegistry.DARKFIRE_BOLT.get(), ThrownItemRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EntityRegistry.ENDER_FISHING.get(), ThrownItemRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EntityRegistry.STONE_BOLT.get(), ThrownItemRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EntityRegistry.LIGHTNING_BOLT.get(), ThrownItemRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EntityRegistry.MAGIC_MISSILE.get(), ThrownItemRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EntityRegistry.CONVEYOR_ITEM.get(), ConveyorItemRenderer::new);
   }
 
   private static void registerMenuScreens() {
-    MenuScreens.register(MenuTypeRegistry.STORAGE_BAG.get(), ScreenStorageBag::new);
-    MenuScreens.register(MenuTypeRegistry.CRAFTING_BAG.get(), CraftingBagScreen::new);
-    MenuScreens.register(MenuTypeRegistry.ENDER_BOOK.get(), EnderBookScreen::new);
-    MenuScreens.register(MenuTypeRegistry.INVENTORY_CAKE.get(), com.lothrazar.cyclic.item.food.inventorycake.ScreenCake::new);
-    MenuScreens.register(MenuTypeRegistry.CRAFTING_STICK.get(), CraftingStickScreen::new);
-    MenuScreens.register(MenuTypeRegistry.FILTER_DATA.get(), ScreenFilterCard::new);
-    MenuScreens.register(MenuTypeRegistry.DROPPER.get(), ScreenDropper::new);
-    MenuScreens.register(MenuTypeRegistry.FISHER.get(), ScreenFisher::new);
-    MenuScreens.register(MenuTypeRegistry.DETECTOR_ITEM.get(), ScreenDetectorItem::new);
-    MenuScreens.register(MenuTypeRegistry.GENERATOR_DROPS.get(), ScreenGeneratorDrops::new);
-    MenuScreens.register(MenuTypeRegistry.BREAKER.get(), ScreenBreaker::new);
-    MenuScreens.register(MenuTypeRegistry.GENERATOR_FOOD.get(), ScreenGeneratorFood::new);
-    MenuScreens.register(MenuTypeRegistry.SOLIDIFIER.get(), ScreenSolidifier::new);
-    MenuScreens.register(MenuTypeRegistry.HARVESTER.get(), ScreenHarvester::new);
-    MenuScreens.register(MenuTypeRegistry.DETECTOR_ENTITY.get(), ScreenDetector::new);
-    MenuScreens.register(MenuTypeRegistry.STRUCTURE.get(), ScreenStructure::new);
-    MenuScreens.register(MenuTypeRegistry.CRATE_MINI.get(), ScreenCrateMini::new);
-    MenuScreens.register(MenuTypeRegistry.COLLECTOR_FLUID.get(), ScreenFluidCollect::new);
-    MenuScreens.register(MenuTypeRegistry.CRUSHER.get(), ScreenCrusher::new);
-    MenuScreens.register(MenuTypeRegistry.PLACER.get(), ScreenPlacer::new);
-    MenuScreens.register(MenuTypeRegistry.MELTER.get(), ScreenMelter::new);
-    MenuScreens.register(MenuTypeRegistry.ANVIL_VOID.get(), ScreenAnvilVoid::new);
-    MenuScreens.register(MenuTypeRegistry.TELEPORT.get(), ScreenTeleport::new);
-    MenuScreens.register(MenuTypeRegistry.USER.get(), ScreenUser::new);
-    MenuScreens.register(MenuTypeRegistry.EXPERIENCE_PYLON.get(), ScreenExpPylon::new);
-    MenuScreens.register(MenuTypeRegistry.UNCRAFTER.get(), ScreenUncraft::new);
-    MenuScreens.register(MenuTypeRegistry.GENERATOR_FLUID.get(), ScreenGeneratorFluid::new);
-    MenuScreens.register(MenuTypeRegistry.DISENCHANTER.get(), ScreenDisenchant::new);
-    MenuScreens.register(MenuTypeRegistry.LASER.get(), ScreenLaser::new);
-    MenuScreens.register(MenuTypeRegistry.GENERATOR_FUEL.get(), ScreenGeneratorFuel::new);
-    MenuScreens.register(MenuTypeRegistry.CRATE.get(), ScreenCrate::new);
-    MenuScreens.register(MenuTypeRegistry.WORKBENCH.get(), ScreenWorkbench::new);
-    MenuScreens.register(MenuTypeRegistry.SOUND_RECORDER.get(), ScreenSoundRecorder::new);
-    MenuScreens.register(MenuTypeRegistry.FLUID_PIPE.get(), ScreenCableFluid::new);
-    MenuScreens.register(MenuTypeRegistry.ITEM_PIPE.get(), ScreenCableItem::new);
-    MenuScreens.register(MenuTypeRegistry.WIRELESS_ENERGY.get(), ScreenWirelessEnergy::new);
-    MenuScreens.register(MenuTypeRegistry.WIRELESS_TRANSMITTER.get(), ScreenTransmit::new);
-    MenuScreens.register(MenuTypeRegistry.WIRELESS_FLUID.get(), ScreenWirelessFluid::new);
-    MenuScreens.register(MenuTypeRegistry.WIRELESS_ITEM.get(), ScreenWirelessItem::new);
-    MenuScreens.register(MenuTypeRegistry.SCREEN.get(), ScreenScreentext::new);
-    MenuScreens.register(MenuTypeRegistry.PACKAGER.get(), ScreenPackager::new);
-    MenuScreens.register(MenuTypeRegistry.FORESTER.get(), ScreenForester::new);
-    MenuScreens.register(MenuTypeRegistry.FAN.get(), ScreenFan::new);
-    MenuScreens.register(MenuTypeRegistry.ANVIL_MAGMA.get(), ScreenAnvilMagma::new);
-    MenuScreens.register(MenuTypeRegistry.CRAFTER.get(), ScreenCrafter::new);
-    MenuScreens.register(MenuTypeRegistry.BATTERY.get(), ScreenBattery::new);
-    MenuScreens.register(MenuTypeRegistry.COLLECTOR.get(), ScreenItemCollector::new);
-    MenuScreens.register(MenuTypeRegistry.BEACON.get(), ScreenPotion::new);
-    MenuScreens.register(MenuTypeRegistry.ANVIL.get(), ScreenAnvil::new);
-    MenuScreens.register(MenuTypeRegistry.PEAT_FARM.get(), ScreenPeatFarm::new);
-    MenuScreens.register(MenuTypeRegistry.PLACER_FLUID.get(), ScreenPlacerFluid::new);
-    MenuScreens.register(MenuTypeRegistry.BATTERY_CLAY.get(), ScreenClayBattery::new);
-    MenuScreens.register(MenuTypeRegistry.CLOCK.get(), ScreenClock::new);
-    MenuScreens.register(MenuTypeRegistry.GENERATOR_SOLAR.get(), ScreenGeneratorSolar::new);
-    MenuScreens.register(MenuTypeRegistry.SOUND_PLAYER.get(), ScreenSoundPlayer::new);
-    MenuScreens.register(MenuTypeRegistry.COMPUTER_SHAPE.get(), ScreenShapedata::new);
-    MenuScreens.register(MenuTypeRegistry.MINER.get(), ScreenMiner::new);
-    MenuScreens.register(MenuTypeRegistry.LUNCHBOX.get(), ScreenLunchbox::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.STORAGE_BAG.get(), ScreenStorageBag::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.CRAFTING_BAG.get(), CraftingBagScreen::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.ENDER_BOOK.get(), EnderBookScreen::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.INVENTORY_CAKE.get(), com.lothrazar.cyclic.item.food.inventorycake.ScreenCake::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.CRAFTING_STICK.get(), CraftingStickScreen::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.FILTER_DATA.get(), ScreenFilterCard::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.DROPPER.get(), ScreenDropper::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.FISHER.get(), ScreenFisher::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.DETECTOR_ITEM.get(), ScreenDetectorItem::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.GENERATOR_DROPS.get(), ScreenGeneratorDrops::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.BREAKER.get(), ScreenBreaker::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.GENERATOR_FOOD.get(), ScreenGeneratorFood::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.SOLIDIFIER.get(), ScreenSolidifier::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.HARVESTER.get(), ScreenHarvester::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.DETECTOR_ENTITY.get(), ScreenDetector::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.STRUCTURE.get(), ScreenStructure::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.CRATE_MINI.get(), ScreenCrateMini::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.COLLECTOR_FLUID.get(), ScreenFluidCollect::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.CRUSHER.get(), ScreenCrusher::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.PLACER.get(), ScreenPlacer::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.MELTER.get(), ScreenMelter::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.ANVIL_VOID.get(), ScreenAnvilVoid::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.TELEPORT.get(), ScreenTeleport::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.USER.get(), ScreenUser::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.EXPERIENCE_PYLON.get(), ScreenExpPylon::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.UNCRAFTER.get(), ScreenUncraft::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.GENERATOR_FLUID.get(), ScreenGeneratorFluid::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.DISENCHANTER.get(), ScreenDisenchant::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.LASER.get(), ScreenLaser::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.GENERATOR_FUEL.get(), ScreenGeneratorFuel::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.CRATE.get(), ScreenCrate::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.WORKBENCH.get(), ScreenWorkbench::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.SOUND_RECORDER.get(), ScreenSoundRecorder::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.FLUID_PIPE.get(), ScreenCableFluid::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.ITEM_PIPE.get(), ScreenCableItem::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.WIRELESS_ENERGY.get(), ScreenWirelessEnergy::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.WIRELESS_TRANSMITTER.get(), ScreenTransmit::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.WIRELESS_FLUID.get(), ScreenWirelessFluid::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.WIRELESS_ITEM.get(), ScreenWirelessItem::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.SCREEN.get(), ScreenScreentext::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.PACKAGER.get(), ScreenPackager::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.FORESTER.get(), ScreenForester::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.FAN.get(), ScreenFan::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.ANVIL_MAGMA.get(), ScreenAnvilMagma::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.CRAFTER.get(), ScreenCrafter::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.BATTERY.get(), ScreenBattery::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.COLLECTOR.get(), ScreenItemCollector::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.BEACON.get(), ScreenPotion::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.ANVIL.get(), ScreenAnvil::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.PEAT_FARM.get(), ScreenPeatFarm::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.PLACER_FLUID.get(), ScreenPlacerFluid::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.BATTERY_CLAY.get(), ScreenClayBattery::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.CLOCK.get(), ScreenClock::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.GENERATOR_SOLAR.get(), ScreenGeneratorSolar::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.SOUND_PLAYER.get(), ScreenSoundPlayer::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.COMPUTER_SHAPE.get(), ScreenShapedata::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.MINER.get(), ScreenMiner::new);
+    MenuScreens.register(MENU_SCREENS, MenuTypeRegistry.LUNCHBOX.get(), ScreenLunchbox::new);
   }
 
   // the | 0xFF000000 is to force max alpha
   private static void registerFluidModels() {
-    registerFluidModel(FluidXpJuiceHolder.FLUID_STILL, FluidXpJuiceHolder.FLUID_FLOW, FluidXpJuiceHolder.COLOR, FluidXpJuiceHolder.STILL, FluidXpJuiceHolder.FLOWING);
-    registerFluidModel(FluidMagmaHolder.FLUID_STILL, FluidMagmaHolder.FLUID_FLOW, FluidMagmaHolder.COLOR, FluidMagmaHolder.STILL, FluidMagmaHolder.FLOWING);
-    registerFluidModel(FluidSlimeHolder.FLUID_STILL, FluidSlimeHolder.FLUID_FLOW, FluidSlimeHolder.COLOR, FluidSlimeHolder.STILL, FluidSlimeHolder.FLOWING);
-    registerFluidModel(FluidWaxHolder.FLUID_STILL, FluidWaxHolder.FLUID_FLOW, FluidWaxHolder.COLOR, FluidWaxHolder.STILL, FluidWaxHolder.FLOWING);
-    registerFluidModel(FluidBiomassHolder.FLUID_STILL, FluidBiomassHolder.FLUID_FLOW, FluidBiomassHolder.COLOR, FluidBiomassHolder.STILL, FluidBiomassHolder.FLOWING);
-    registerFluidModel(FluidHoneyHolder.FLUID_STILL, FluidHoneyHolder.FLUID_FLOW, FluidHoneyHolder.COLOR, FluidHoneyHolder.STILL, FluidHoneyHolder.FLOWING);
+    registerFluidModel(FluidXpJuiceHolder.FLUID_STILL, FluidXpJuiceHolder.FLUID_FLOW, FluidXpJuiceHolder.COLOR, FluidXpJuiceHolder.STILL);
+    registerFluidModel(FluidMagmaHolder.FLUID_STILL, FluidMagmaHolder.FLUID_FLOW, FluidMagmaHolder.COLOR, FluidMagmaHolder.STILL);
+    registerFluidModel(FluidSlimeHolder.FLUID_STILL, FluidSlimeHolder.FLUID_FLOW, FluidSlimeHolder.COLOR, FluidSlimeHolder.STILL);
+    registerFluidModel(FluidWaxHolder.FLUID_STILL, FluidWaxHolder.FLUID_FLOW, FluidWaxHolder.COLOR, FluidWaxHolder.STILL);
+    registerFluidModel(FluidBiomassHolder.FLUID_STILL, FluidBiomassHolder.FLUID_FLOW, FluidBiomassHolder.COLOR, FluidBiomassHolder.STILL);
+    registerFluidModel(FluidHoneyHolder.FLUID_STILL, FluidHoneyHolder.FLUID_FLOW, FluidHoneyHolder.COLOR, FluidHoneyHolder.STILL);
   }
 
-  private static void registerFluidModel(Identifier stillTexture, Identifier flowTexture, int color,
-      Supplier<? extends Fluid> stillFluid, Supplier<? extends Fluid> flowingFluid) {
+  private static void registerFluidModel(Identifier stillTexture, Identifier flowTexture, int color, Supplier<? extends Fluid> fluid) {
     FluidModel.Unbaked model = new FluidModel.Unbaked(new Material(stillTexture, false), new Material(flowTexture, false), null,
         BlockTintSources.constant(color | 0xFF000000));
-    FluidRenderingRegistry.register(stillFluid.get(), flowingFluid.get(), model);
+    FluidRenderingRegistry.register(fluid.get(), model);
   }
 
   private static void registerItemModelTypes() {
-    SpecialModelRenderers.ID_MAPPER.put(Identifier.fromNamespaceAndPath(ModCyclic.MODID, "shield_wood"), ShieldMaterialSpecialRenderer.WoodUnbaked.MAP_CODEC);
-    SpecialModelRenderers.ID_MAPPER.put(Identifier.fromNamespaceAndPath(ModCyclic.MODID, "shield_leather"), ShieldMaterialSpecialRenderer.LeatherUnbaked.MAP_CODEC);
-    SpecialModelRenderers.ID_MAPPER.put(Identifier.fromNamespaceAndPath(ModCyclic.MODID, "shield_flint"), ShieldMaterialSpecialRenderer.FlintUnbaked.MAP_CODEC);
-    SpecialModelRenderers.ID_MAPPER.put(Identifier.fromNamespaceAndPath(ModCyclic.MODID, "shield_bone"), ShieldMaterialSpecialRenderer.BoneUnbaked.MAP_CODEC);
-    SpecialModelRenderers.ID_MAPPER.put(Identifier.fromNamespaceAndPath(ModCyclic.MODID, "shield_obsidian"), ShieldMaterialSpecialRenderer.ObsidianUnbaked.MAP_CODEC);
-    ItemTintSources.ID_MAPPER.put(Identifier.fromNamespaceAndPath(ModCyclic.MODID, "lunchbox_overlay"), LunchboxOverlayTintSource.MAP_CODEC);
-    ItemTintSources.ID_MAPPER.put(Identifier.fromNamespaceAndPath(ModCyclic.MODID, "storage_bag_body"), StorageBagBodyTintSource.MAP_CODEC);
+    Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Identifier.fromNamespaceAndPath(ModCyclic.MODID, "shield_wood"), ShieldMaterialSpecialRenderer.WoodUnbaked.MAP_CODEC);
+    Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Identifier.fromNamespaceAndPath(ModCyclic.MODID, "shield_leather"), ShieldMaterialSpecialRenderer.LeatherUnbaked.MAP_CODEC);
+    Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Identifier.fromNamespaceAndPath(ModCyclic.MODID, "shield_flint"), ShieldMaterialSpecialRenderer.FlintUnbaked.MAP_CODEC);
+    Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Identifier.fromNamespaceAndPath(ModCyclic.MODID, "shield_bone"), ShieldMaterialSpecialRenderer.BoneUnbaked.MAP_CODEC);
+    Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Identifier.fromNamespaceAndPath(ModCyclic.MODID, "shield_obsidian"), ShieldMaterialSpecialRenderer.ObsidianUnbaked.MAP_CODEC);
+    Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, Identifier.fromNamespaceAndPath(ModCyclic.MODID, "lunchbox_overlay"), LunchboxOverlayTintSource.MAP_CODEC);
+    Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, Identifier.fromNamespaceAndPath(ModCyclic.MODID, "storage_bag_body"), StorageBagBodyTintSource.MAP_CODEC);
   }
 }

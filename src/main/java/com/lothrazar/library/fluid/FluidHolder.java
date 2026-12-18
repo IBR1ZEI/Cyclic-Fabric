@@ -3,7 +3,6 @@ package com.lothrazar.library.fluid;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.PushReaction;
 import com.lothrazar.cyclic.lib.fluids.SoundActions;
 import com.lothrazar.cyclic.lib.fluids.FluidType;
@@ -17,7 +16,7 @@ public class FluidHolder {
     return Block.Properties.of().liquid()
         .replaceable()
         .pushReaction(PushReaction.POPPED)
-        .sound(SoundType.EMPTY)
+        .noSound()
         .noCollision()
         .noOcclusion()
         .strength(100.0F)
