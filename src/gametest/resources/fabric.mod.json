@@ -17,7 +17,8 @@
       "com.lothrazar.cyclic.test.client.ScreensClientGameTest",
       "com.lothrazar.cyclic.test.client.WorldRenderClientGameTest",
       "com.lothrazar.cyclic.test.client.RecipeViewerClientGameTest",
-      "com.lothrazar.cyclic.test.client.MouseButtonsClientGameTest"
+      "com.lothrazar.cyclic.test.client.MouseButtonsClientGameTest",
+      "com.lothrazar.cyclic.test.client.TexturesClientGameTest"
     ],
     "jei_mod_plugin": [
       "com.lothrazar.cyclic.test.client.compat.TestJeiPlugin"
