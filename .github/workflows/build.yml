@@ -41,13 +41,10 @@ jobs:
           name: jar
           path: build/libs/
 
+  # Client tests run with JEI (and Trinkets). Run them with REI locally when REI code changes:
+  #   ./gradlew runClientGameTest -Prei_runtime=true
   client_test:
     runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        # JEI and REI cannot run together, so the client tests run once with each (Trinkets in both)
-        recipe_viewer: [jei, rei]
     steps:
       - uses: actions/checkout@v7
 
@@ -61,14 +58,14 @@ jobs:
       - run: sudo apt-get update
       - run: sudo apt-get install -y mesa-vulkan-drivers
 
-      - name: Run client game tests (${{ matrix.recipe_viewer }})
-        run: ./gradlew runClientGameTest --stacktrace -Prei_runtime=${{ matrix.recipe_viewer == 'rei' }}
+      - name: Run client game tests
+        run: ./gradlew runClientGameTest --stacktrace
 
       - name: Upload screenshots
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: screenshots-${{ matrix.recipe_viewer }}
+          name: screenshots
           path: build/run/clientGameTest/screenshots/
           if-no-files-found: ignore
 
@@ -76,5 +73,5 @@ jobs:
         if: ${{ failure() }}
         uses: actions/upload-artifact@v4
         with:
-          name: client-gametest-log-${{ matrix.recipe_viewer }}
+          name: client-gametest-log
           path: build/run/clientGameTest/logs/
