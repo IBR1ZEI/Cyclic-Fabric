@@ -3,7 +3,6 @@ package com.lothrazar.cyclic.block.shapebuilder;
 import com.lothrazar.cyclic.ModCyclic;
 import com.lothrazar.cyclic.config.ClientConfigCyclic;
 import com.lothrazar.cyclic.data.PreviewOutlineType;
-import com.lothrazar.cyclic.util.CapabilityUtil;
 import com.lothrazar.library.util.RenderBlockUtils;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -61,7 +60,7 @@ public class RenderStructure implements BlockEntityRenderer<TileStructure, Rende
   @Override
   public void submit(State state, PoseStack matrixStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
     TileStructure te = state.blockEntity;
-    IItemHandler inv = CapabilityUtil.item(te.getLevel(), te.getBlockPos());
+    IItemHandler inv = te.getItemHandler(null);
     if (inv == null) {
       return;
     }
