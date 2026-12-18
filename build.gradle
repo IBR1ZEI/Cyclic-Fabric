@@ -17,15 +17,29 @@ tasks.withType(AbstractArchiveTask).configureEach {
 	archiveVersion = portVersion
 }
 
+// Each mod group is fetched only from its own repository, so Gradle does not look for it on Maven Central first
+// (CI runners share IPs, and Central answers those extra lookups with 429 Too Many Requests).
 repositories {
-	maven { url = "https://maven.blamejared.com/" } // JEI
+	exclusiveContent {
+		forRepository { maven { url = "https://maven.blamejared.com/" } }
+		filter { includeGroup "mezz.jei"; includeGroup "net.mezzdev.config" } // JEI and its config library
+	}
 	exclusiveContent {
 		forRepository { maven { url = "https://api.modrinth.com/maven" } }
 		filter { includeGroup "maven.modrinth" } // Patchouli release builds
 	}
-	maven { url = "https://maven.nucleoid.xyz/" } // Trinkets (eu.pb4)
-	maven { url = "https://maven.shedaniel.me/" } // REI, Cloth Config
-	maven { url = "https://maven.architectury.dev/" } // Architectury (REI dependency)
+	exclusiveContent {
+		forRepository { maven { url = "https://maven.nucleoid.xyz/" } }
+		filter { includeGroup "eu.pb4" } // Trinkets
+	}
+	exclusiveContent {
+		forRepository { maven { url = "https://maven.shedaniel.me/" } }
+		filter { includeGroup "me.shedaniel"; includeGroup "me.shedaniel.cloth" } // REI, Cloth Config, basic-math
+	}
+	exclusiveContent {
+		forRepository { maven { url = "https://maven.architectury.dev/" } }
+		filter { includeGroup "dev.architectury" } // Architectury (REI dependency)
+	}
 }
 
 loom {
