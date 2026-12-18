@@ -72,12 +72,14 @@ public class ScreenDetector extends ScreenBase<ContainerDetector> {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
-    super.extractRenderState(ms, mouseX, mouseY, partialTicks);
+  public void extractRenderState(GuiGraphicsExtractor ms) {
+    super.extractRenderState(ms);
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor ms, int mouseX, int mouseY) {
+  protected void extractLabels(GuiGraphicsExtractor ms) {
+    int mouseX = ms.mouseX();
+    int mouseY = ms.mouseY();
     this.drawButtonTooltips(ms, mouseX, mouseY);
     this.drawName(ms, this.title.getString());
     btnRender.onValueUpdate(menu.tile);
@@ -89,7 +91,7 @@ public class ScreenDetector extends ScreenBase<ContainerDetector> {
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
+  public void extractBackground(GuiGraphicsExtractor ms) {
     this.drawBackground(ms, TextureRegistry.INVENTORY_PLAIN);
   }
 }

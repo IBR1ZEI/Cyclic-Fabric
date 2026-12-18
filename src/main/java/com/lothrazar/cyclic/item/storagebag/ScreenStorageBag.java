@@ -75,11 +75,11 @@ public class ScreenStorageBag extends ScreenBase<ContainerStorageBag> {
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor gg, int x, int y) {
+  protected void extractLabels(GuiGraphicsExtractor gg) {
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor gg, int x, int y, float partialTicks) {
+  public void extractBackground(GuiGraphicsExtractor gg) {
     this.drawBackground(gg, TextureRegistry.INVENTORY_LARGE);
     gg.blit(RenderPipelines.GUI_TEXTURED, TextureRegistry.INVENTORY_SIDEBAR, this.leftPos - 24, this.topPos, 0, 0, 27, 101, 27, 101);
   }
@@ -112,7 +112,7 @@ public class ScreenStorageBag extends ScreenBase<ContainerStorageBag> {
     // 26.1: vanilla Button is abstract now (extractContents has no default impl unless built via
     // Button.builder()/Button.Plain) - mirror Button.Plain's own default-sprite/default-label rendering.
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
       this.extractDefaultSprite(graphics);
       this.extractDefaultLabel(graphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
     }

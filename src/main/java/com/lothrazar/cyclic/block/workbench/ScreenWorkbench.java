@@ -39,19 +39,21 @@ public class ScreenWorkbench extends ScreenBase<ContainerWorkbench> {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
-    super.extractRenderState(ms, mouseX, mouseY, partialTicks);
+  public void extractRenderState(GuiGraphicsExtractor ms) {
+    super.extractRenderState(ms);
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor ms, int mouseX, int mouseY) {
+  protected void extractLabels(GuiGraphicsExtractor ms) {
+    int mouseX = ms.mouseX();
+    int mouseY = ms.mouseY();
     //    super.drawGuiContainerForegroundLayer(ms, mouseX, mouseY);
     this.drawName(ms, title.getString());
     this.drawButtonTooltips(ms, mouseX, mouseY);
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor ms, int x, int y, float partialTicks) {
+  public void extractBackground(GuiGraphicsExtractor ms) {
     //previous was fine, but this references exactly the 'minecraft:' vanilla crafting table
     this.drawBackground(ms, TextureRegistry.V_CRAFTING);
   }

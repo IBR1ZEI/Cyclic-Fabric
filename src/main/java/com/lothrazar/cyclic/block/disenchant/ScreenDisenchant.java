@@ -36,21 +36,25 @@ public class ScreenDisenchant extends ScreenBase<ContainerDisenchant> {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
-    super.extractRenderState(ms, mouseX, mouseY, partialTicks);
+  public void extractRenderState(GuiGraphicsExtractor ms) {
+    int mouseX = ms.mouseX();
+    int mouseY = ms.mouseY();
+    super.extractRenderState(ms);
     energy.renderHoveredToolTip(ms, mouseX, mouseY, menu.tile.getEnergy());
     fluid.renderHoveredToolTip(ms, mouseX, mouseY, menu.tile.getFluid());
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor ms, int mouseX, int mouseY) {
+  protected void extractLabels(GuiGraphicsExtractor ms) {
+    int mouseX = ms.mouseX();
+    int mouseY = ms.mouseY();
     this.drawButtonTooltips(ms, mouseX, mouseY);
     this.drawName(ms, this.title.getString());
     btnRedstone.onValueUpdate(menu.tile);
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
+  public void extractBackground(GuiGraphicsExtractor ms) {
     this.drawBackground(ms, TextureRegistry.INVENTORY);
     int x = 23;
     int y = 39;

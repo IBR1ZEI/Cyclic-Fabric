@@ -36,8 +36,8 @@ public class ButtonTextured extends ExtendedButton implements IHasTooltip {
   }
 
   @Override
-  public void extractContents(GuiGraphicsExtractor gg, int mouseX, int mouseY, float partial) {
-    super.extractContents(gg, mouseX, mouseY, partial);
+  public void extractContents(GuiGraphicsExtractor gg) {
+    super.extractContents(gg);
     if (textureId != null) {
       gg.blit(RenderPipelines.GUI_TEXTURED, TextureRegistry.WIDGETS,
           this.getX() + textureId.getOffsetX(), this.getY() + textureId.getOffsetY(),

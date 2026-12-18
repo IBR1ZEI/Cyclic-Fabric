@@ -14,7 +14,7 @@ public class ScreenCake extends ScreenBase<ContainerCake> {
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
+  public void extractBackground(GuiGraphicsExtractor ms) {
     this.drawBackground(ms, TextureRegistry.INVENTORY);
     for (int row = 0; row < 3; row++) {
       for (int i = 0; i < 9; i++) {

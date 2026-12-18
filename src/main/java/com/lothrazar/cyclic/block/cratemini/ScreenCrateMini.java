@@ -19,17 +19,17 @@ public class ScreenCrateMini extends ScreenBase<ContainerCrateMini> {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
-    super.extractRenderState(ms, mouseX, mouseY, partialTicks);
+  public void extractRenderState(GuiGraphicsExtractor ms) {
+    super.extractRenderState(ms);
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor ms, int mouseX, int mouseY) {
-    super.extractLabels(ms, mouseX, mouseY);
+  protected void extractLabels(GuiGraphicsExtractor ms) {
+    super.extractLabels(ms);
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
+  public void extractBackground(GuiGraphicsExtractor ms) {
     this.drawBackground(ms, TextureRegistry.INVENTORY);
     for (int colPos = 0; colPos < 5; colPos++) {
       for (int rowPos = 0; rowPos < 3; rowPos++) {

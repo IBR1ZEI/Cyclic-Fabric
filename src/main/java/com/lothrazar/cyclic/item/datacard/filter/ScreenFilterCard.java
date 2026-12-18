@@ -21,8 +21,8 @@ public class ScreenFilterCard extends ScreenBase<ContainerFilterCard> {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
-    super.extractRenderState(ms, mouseX, mouseY, partialTicks);
+  public void extractRenderState(GuiGraphicsExtractor ms) {
+    super.extractRenderState(ms);
   }
 
   @Override
@@ -39,8 +39,10 @@ public class ScreenFilterCard extends ScreenBase<ContainerFilterCard> {
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor ms, int mouseX, int mouseY) {
-    super.extractLabels(ms, mouseX, mouseY);
+  protected void extractLabels(GuiGraphicsExtractor ms) {
+    int mouseX = ms.mouseX();
+    int mouseY = ms.mouseY();
+    super.extractLabels(ms);
     this.drawButtonTooltips(ms, mouseX, mouseY);
     boolean filter = screenContainer.bag != null && FilterCardItem.getIsIgnoreList(screenContainer.bag);
     btnType.setTextureId(filter ? TextureEnum.RENDER_HIDE : TextureEnum.RENDER_SHOW);
@@ -48,7 +50,7 @@ public class ScreenFilterCard extends ScreenBase<ContainerFilterCard> {
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
+  public void extractBackground(GuiGraphicsExtractor ms) {
     this.drawBackground(ms, TextureRegistry.INVENTORY);
     for (int i = 0; i < 9; i++) {
       int y = 31;
