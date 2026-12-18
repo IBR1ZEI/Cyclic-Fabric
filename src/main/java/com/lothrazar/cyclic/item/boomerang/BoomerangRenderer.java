@@ -44,9 +44,9 @@ public class BoomerangRenderer<T extends BoomerangEntity> extends EntityRenderer
     ms.pushPose();
     float spin = state.ageInTicks * SPIN_DEGREES_PER_TICK;
     // outer: spin around world Y (horizontal spin like a real boomerang)
-    ms.mulPose(Axis.YP.rotationDegrees(spin));
+    ms.rotate(Axis.YP.rotationDegrees(spin));
     // inner: tip the sprite flat so the face points up instead of at the camera
-    ms.mulPose(Axis.XP.rotationDegrees(-90.0F));
+    ms.rotate(Axis.XP.rotationDegrees(-90.0F));
     state.item.submit(ms, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
     ms.popPose();
     super.submit(state, ms, submitNodeCollector, camera);

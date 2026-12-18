@@ -103,7 +103,7 @@ public class ShapeCard extends ItemBaseCyclic {
     else {
       ChatUtil.sendStatusMessage(player, "item.cyclic.shape_data.nothing");
     }
-    player.swing(hand);
+    PlayerUtil.swing(player, hand);
     return super.use(world, player, hand);
   }
 }

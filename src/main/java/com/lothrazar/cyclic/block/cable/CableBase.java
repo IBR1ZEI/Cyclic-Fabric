@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.block.cable;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.google.common.collect.Maps;
 import com.lothrazar.cyclic.ModCyclic;
 import com.lothrazar.cyclic.block.BlockCyclic;
@@ -164,7 +165,7 @@ public abstract class CableBase extends BlockCyclic implements SimpleWaterlogged
       return InteractionResult.PASS;
     }
     rotateFromWrench(state, world, pos, player, hit);
-    player.swing(handIn);
+    PlayerUtil.swing(player, handIn);
     return InteractionResult.PASS;
   }
 

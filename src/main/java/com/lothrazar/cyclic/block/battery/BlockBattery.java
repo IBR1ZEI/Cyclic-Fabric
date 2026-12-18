@@ -27,6 +27,7 @@ import com.lothrazar.cyclic.lib.energy.IEnergyStorage;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.server.level.ServerPlayer;
 
 public class BlockBattery extends BlockCyclic {
 
@@ -50,7 +51,7 @@ public class BlockBattery extends BlockCyclic {
   }
 
   @Override
-  public void playerDestroy(Level world, Player player, BlockPos pos, BlockState state, BlockEntity ent, ItemStack stack) {
+  public void playerDestroy(ServerLevel world, ServerPlayer player, BlockPos pos, BlockState state, BlockEntity ent, ItemStack stack) {
     super.playerDestroy(world, player, pos, state, ent, stack);
     ItemStack newStackBattery = new ItemStack(this);
     if (ent instanceof TileBattery battery) {

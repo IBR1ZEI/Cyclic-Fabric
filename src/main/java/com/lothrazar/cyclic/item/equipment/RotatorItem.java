@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.item.equipment;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.item.ItemBaseCyclic;
 import com.lothrazar.library.packet.PacketRotateBlock;
 import net.minecraft.world.InteractionResult;
@@ -16,7 +17,7 @@ public class RotatorItem extends ItemBaseCyclic {
   public InteractionResult useOn(UseOnContext context) {
     if (context.getLevel().isClientSide()) {
       ClientPacketDistributor.sendToServer(new PacketRotateBlock(context.getClickedPos(), context.getClickedFace(), context.getHand()));
-      context.getPlayer().swing(context.getHand());
+      PlayerUtil.swing(context.getPlayer(), context.getHand());
     }
     return super.useOn(context);
   }

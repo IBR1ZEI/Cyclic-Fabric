@@ -7,11 +7,11 @@ public abstract class InputEvent extends Event {
 
   public static class Key extends InputEvent {
 
-    private final int key, scanCode, action, modifiers;
+    private final int key, keycode, action, modifiers;
 
-    public Key(int key, int scanCode, int action, int modifiers) {
+    public Key(int key, int keycode, int action, int modifiers) {
       this.key = key;
-      this.scanCode = scanCode;
+      this.keycode = keycode;
       this.action = action;
       this.modifiers = modifiers;
     }
@@ -20,8 +20,8 @@ public abstract class InputEvent extends Event {
       return key;
     }
 
-    public int getScanCode() {
-      return scanCode;
+    public int getKeycode() {
+      return keycode;
     }
 
     public int getAction() {

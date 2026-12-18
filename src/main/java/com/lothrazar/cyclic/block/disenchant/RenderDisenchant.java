@@ -64,11 +64,11 @@ public class RenderDisenchant implements BlockEntityRenderer<TileDisenchant, Ren
     //gentle bobbing, same as vanilla
     pose.translate(0.0F, 0.1F + Mth.sin(time * 0.1F) * 0.01F, 0.0F);
     //upside-down: flip the book over on the X axis
-    pose.mulPose(Axis.XP.rotationDegrees(180.0F));
+    pose.rotate(Axis.XP.rotationDegrees(180.0F));
     //slow continuous spin so the book is visibly alive
     float spin = time * 0.04F;
-    pose.mulPose(Axis.YP.rotation(-spin));
-    pose.mulPose(Axis.ZP.rotationDegrees(80.0F));
+    pose.rotate(Axis.YP.rotation(-spin));
+    pose.rotate(Axis.ZP.rotationDegrees(80.0F));
     //book is mostly open with a slight flutter
     float flip = time * 0.02F;
     float pageL = Mth.frac(flip + 0.25F) * 1.6F - 0.3F;
@@ -84,6 +84,7 @@ public class RenderDisenchant implements BlockEntityRenderer<TileDisenchant, Ren
 
   private void submitNodeBook(SubmitNodeCollector submitNodeCollector, PoseStack pose, BookModel.State bookState, int light) {
     // same sprite and entitySolid render type (BookModel's) as before, overlay 0 and no tint
-    submitNodeCollector.submitModel(this.bookModel, bookState, pose, light, 0, -1, BOOK_LOCATION, this.sprites, 0, null);
+    // 26.3: submitModel no longer takes the crumbling overlay (it was null here)
+    submitNodeCollector.submitModel(this.bookModel, bookState, pose, light, 0, -1, BOOK_LOCATION, this.sprites, 0);
   }
 }

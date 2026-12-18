@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.item.datacard;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.item.ItemBaseCyclic;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -122,7 +123,7 @@ public class BlockstateCard extends ItemBaseCyclic {
     stateTags.add(stateTag);
     final ListTag toSave = stateTags;
     CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.put(STATESTAG, toSave));
-    player.swing(hand);
+    PlayerUtil.swing(player, hand);
     return InteractionResult.SUCCESS;
   }
 }

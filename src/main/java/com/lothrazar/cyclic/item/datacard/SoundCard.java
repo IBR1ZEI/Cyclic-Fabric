@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.item.datacard;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.item.ItemBaseCyclic;
 import com.lothrazar.library.util.SoundUtil;
 import net.minecraft.ChatFormatting;
@@ -36,7 +37,7 @@ public class SoundCard extends ItemBaseCyclic {
     if (stack.has(DataComponents.CUSTOM_DATA) && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().contains(SOUND_ID)) {
       //assume sound is valid
       player.getCooldowns().addCooldown(stack, 10);
-      player.swing(context.getHand());
+      PlayerUtil.swing(player, context.getHand());
       //actually play it
       String sid = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getStringOr(SOUND_ID, "");
       SoundUtil.playSoundById(player, sid);

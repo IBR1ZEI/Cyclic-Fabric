@@ -44,7 +44,7 @@ public class EnderEyeReuseItem extends ItemBaseCyclic {
         }
         worldIn.playSound((Player) null, posX, posY, posZ, SoundEvents.ENDER_EYE_LAUNCH, SoundSource.NEUTRAL, 0.5F,
             0.4F / (worldIn.getRandom().nextFloat() * 0.4F + 0.8F));
-        worldIn.levelEvent((Player) null, 1003, new BlockPos(player.blockPosition()), 0);
+        worldIn.levelEvent((Player) null, 1003, player.blockPosition(), 0);
         ItemStackUtil.damageItem(player, stack);
         player.awardStat(Stats.ITEM_USED.get(this));
         player.getCooldowns().addCooldown(stack, 10);

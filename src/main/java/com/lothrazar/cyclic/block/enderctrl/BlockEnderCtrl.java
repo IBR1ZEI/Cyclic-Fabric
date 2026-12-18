@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.block.enderctrl;
 
+import com.lothrazar.library.util.PlayerUtil;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -98,7 +99,7 @@ public class BlockEnderCtrl extends BlockCyclic {
           ((TileEnderShelf) shelfy).renderStyle = nt;
         }
       }
-      player.swing(InteractionHand.MAIN_HAND);
+      PlayerUtil.swing(player, InteractionHand.MAIN_HAND);
       return InteractionResult.PASS;
     }
     if (heldItem.getItem() == Items.ENCHANTED_BOOK) {

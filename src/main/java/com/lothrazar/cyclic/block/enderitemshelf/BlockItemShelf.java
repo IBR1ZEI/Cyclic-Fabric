@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.block.enderitemshelf;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.block.BlockCyclic;
 import com.lothrazar.cyclic.block.endershelf.BlockEnderShelf;
 import com.lothrazar.cyclic.data.DataTags;
@@ -34,6 +35,7 @@ import com.lothrazar.cyclic.lib.items.ItemStackHandler;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.server.level.ServerPlayer;
 
 public class BlockItemShelf extends BlockCyclic {
 
@@ -76,7 +78,7 @@ public class BlockItemShelf extends BlockCyclic {
     if (heldItem.is(DataTags.WRENCH)) {
       //wrench tag
       shelf.toggleShowText();
-      player.swing(InteractionHand.MAIN_HAND);
+      PlayerUtil.swing(player, InteractionHand.MAIN_HAND);
       return InteractionResult.PASS;
     }
     Direction face = hit.getDirection();
@@ -94,7 +96,7 @@ public class BlockItemShelf extends BlockCyclic {
         shelf.updateComparatorOutputLevel();
         if (remaining.isEmpty() || remaining.getCount() != shelfStack.getCount()) {
           player.setItemInHand(InteractionHand.MAIN_HAND, remaining);
-          player.swing(InteractionHand.MAIN_HAND);
+          PlayerUtil.swing(player, InteractionHand.MAIN_HAND);
           SoundUtil.playSound(player, SoundRegistry.CRACKLE.get(), oldEmpty ? 0.3F : 0.1F, 0.3F);
 
           return InteractionResult.CONSUME;
@@ -105,7 +107,7 @@ public class BlockItemShelf extends BlockCyclic {
         int q = player.isCrouching() ? 1 : 64;
         ItemStack retrieved = shelf.inventory.extractItem(slot, q, false);
         player.setItemInHand(InteractionHand.MAIN_HAND, retrieved);
-        player.swing(InteractionHand.MAIN_HAND);
+        PlayerUtil.swing(player, InteractionHand.MAIN_HAND);
         shelf.updateComparatorOutputLevel();
       }
       if (!shelfStack.isEmpty() && !heldItem.isEmpty()) {
@@ -115,7 +117,7 @@ public class BlockItemShelf extends BlockCyclic {
         //extract all from shelf
         ItemStack forPlayer = shelf.inventory.extractItem(slot, 64, false);
         player.setItemInHand(InteractionHand.MAIN_HAND, forPlayer);
-        player.swing(InteractionHand.MAIN_HAND);
+        PlayerUtil.swing(player, InteractionHand.MAIN_HAND);
         shelf.inventory.insertItem(slot, forShelf, false);
         shelf.updateComparatorOutputLevel();
       }
@@ -155,7 +157,7 @@ public class BlockItemShelf extends BlockCyclic {
   }
 
   @Override
-  public void playerDestroy(Level world, Player player, BlockPos pos, BlockState state, BlockEntity tileentity, ItemStack stackToolUsed) {
+  public void playerDestroy(ServerLevel world, ServerPlayer player, BlockPos pos, BlockState state, BlockEntity tileentity, ItemStack stackToolUsed) {
     super.playerDestroy(world, player, pos, state, tileentity, stackToolUsed);
     ItemStack newStack = new ItemStack(this);
     if (tileentity instanceof TileItemShelf shelf) {

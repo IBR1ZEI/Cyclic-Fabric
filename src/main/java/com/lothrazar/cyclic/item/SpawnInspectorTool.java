@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.item;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.library.util.ChatUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -9,6 +10,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.random.Weighted;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacements;
@@ -56,7 +58,8 @@ public class SpawnInspectorTool extends ItemBaseCyclic {
     //    EntityClassification classif = context.getPlayer().isCrouching() ? EntityClassification.CREATURE : EntityClassification.MONSTER;
     for (MobCategory classif : MobCategory.values()) {
       //      UtilChat.addChatMessage(context.getPlayer(), new StringTextComponent(classif.getName()).mergeStyle(TextFormatting.DARK_PURPLE));
-      WeightedList<MobSpawnSettings.SpawnerData> list = context.getLevel().getBiome(pos).value().getMobSettings().getMobs(classif);
+      // 26.3: biome mob spawns moved to the NATURAL_MOB_SPAWNS environment attribute (as NaturalSpawner reads them)
+      WeightedList<MobSpawnSettings.SpawnerData> list = context.getLevel().environmentAttributes().getValue(EnvironmentAttributes.NATURAL_MOB_SPAWNS, pos).getMobsToSpawn(classif);
       //lop on abobe
       for (Weighted<MobSpawnSettings.SpawnerData> weightedSpawner : list.unwrap()) {
         MobSpawnSettings.SpawnerData spawnerInfo = weightedSpawner.value();
@@ -72,7 +75,7 @@ public class SpawnInspectorTool extends ItemBaseCyclic {
         ChatUtil.addServerChatMessage(context.getPlayer(), str);
       }
     }
-    context.getPlayer().swing(context.getHand());
+    PlayerUtil.swing(context.getPlayer(), context.getHand());
     return InteractionResult.PASS;
   }
 }

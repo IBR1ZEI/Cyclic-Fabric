@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.item.redstone;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.item.ItemBaseCyclic;
 import com.lothrazar.library.util.ChatUtil;
 import com.lothrazar.library.util.LevelWorldUtil;
@@ -58,7 +59,7 @@ public class LeverRemote extends ItemBaseCyclic {
     ItemStack stack = playerIn.getItemInHand(hand);
     boolean success = trigger(stack, worldIn, playerIn);
     if (success) {
-      playerIn.swing(hand);
+      PlayerUtil.swing(playerIn, hand);
       return InteractionResult.SUCCESS.heldItemTransformedTo(stack);
     }
     else {

@@ -12,6 +12,8 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -140,7 +142,10 @@ public class PacketSwapBlock implements CustomPacketPayload {
             PlayerUtil.decrStackSize(player, slot);
             world.levelEvent(2001, curPos, Block.getId(targetState));
             //always break with PLAYER CONTEXT in mind
-            replacedBlock.playerDestroy(world, player, curPos, replacedBlockState, null, itemStackHeld);
+            // 26.3: Block#playerDestroy takes ServerLevel and ServerPlayer (packet handlers run on the server)
+            if (world instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
+              replacedBlock.playerDestroy(serverLevel, serverPlayer, curPos, replacedBlockState, null, itemStackHeld);
+            }
           }
         } // close off the for loop
       }

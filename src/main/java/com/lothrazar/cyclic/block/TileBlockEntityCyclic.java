@@ -19,6 +19,7 @@ import com.lothrazar.library.util.ItemStackUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
@@ -355,7 +356,7 @@ public abstract class TileBlockEntityCyclic extends BlockEntity implements Conta
         ItemStack fromHopper = inventorySelf.extractItem(0, 1, true);
         if (!fromHopper.isEmpty()
             && compostContainer.canPlaceItem(i, fromHopper)
-            && ComposterBlock.COMPOSTABLES.containsKey(fromHopper.getItem())) {
+            && fromHopper.has(DataComponents.COMPOSTABLE)) {
           //yes isvalid and allowed
           compostContainer.setItem(i, fromHopper);
           compostContainer.setChanged();

@@ -1,14 +1,12 @@
 package com.lothrazar.cyclic.registry;
 
 import com.lothrazar.cyclic.ModCyclic;
+import com.lothrazar.cyclic.potion.PotionRecipeEnabledCondition;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionBrewing;
-import net.minecraft.world.item.alchemy.Potions;
-import net.minecraft.world.level.block.Blocks;
 import com.lothrazar.cyclic.lib.config.ModConfigSpec;
 import com.lothrazar.cyclic.lib.registries.DeferredHolder;
 import com.lothrazar.cyclic.lib.registries.DeferredRegister;
@@ -65,67 +63,8 @@ public class PotionRegistry {
     public static ModConfigSpec.BooleanValue WITHER;
   }
 
+  /** 26.3: brewing mixes are recipes in data/cyclic/recipe/brewing; each base mix has a load condition on its config option. */
   public static void registerBrewing() {
-    net.fabricmc.fabric.api.registry.FabricPotionBrewingBuilder.BUILD.register(PotionRegistry::onRegisterBrewingRecipes);
-  }
-
-  public static void onRegisterBrewingRecipes(PotionBrewing.Builder builder) {
-    if (PotionRecipeConfig.HASTE.get()) {
-      builder.addMix(Potions.AWKWARD, Items.EMERALD, PotionRegistry.HASTE);
-      builder.addMix(PotionRegistry.HASTE, Items.REDSTONE, PotionRegistry.HASTE_STRONG);
-    }
-    if (PotionRecipeConfig.STUN.get()) {
-      builder.addMix(Potions.AWKWARD, Items.CLAY, PotionRegistry.STUN);
-    }
-    if (PotionRecipeConfig.SWIMSPEED.get()) {
-      builder.addMix(Potions.AWKWARD, Items.DRIED_KELP_BLOCK, PotionRegistry.SWIMSPEED);
-    }
-    if (PotionRecipeConfig.BLIND.get()) {
-      builder.addMix(Potions.NIGHT_VISION, Items.BEETROOT, PotionRegistry.BLIND);
-    }
-    if (PotionRecipeConfig.LEVITATION.get()) {
-      builder.addMix(Potions.SLOW_FALLING, Items.FERMENTED_SPIDER_EYE, PotionRegistry.LEVITATION);
-    }
-    if (PotionRecipeConfig.RESISTANCE.get()) {
-      builder.addMix(Potions.STRENGTH, Items.IRON_INGOT, PotionRegistry.RESISTANCE);
-    }
-    if (PotionRecipeConfig.WITHER.get()) {
-      builder.addMix(Potions.WEAKNESS, Items.NETHER_BRICK, PotionRegistry.WITHER);
-    }
-    if (PotionRecipeConfig.HUNGER.get()) {
-      builder.addMix(Potions.THICK, Items.ROTTEN_FLESH, PotionRegistry.HUNGER);
-      builder.addMix(PotionRegistry.HUNGER, Items.REDSTONE, PotionRegistry.STRONG_HUNGER);
-    }
-    if (PotionRecipeConfig.WATERWALK.get()) {
-      builder.addMix(Potions.AWKWARD, Items.PRISMARINE_SHARD, PotionRegistry.WATERWALK);
-      builder.addMix(Potions.THICK, Items.COD, PotionRegistry.WATERWALK);
-    }
-    if (PotionRecipeConfig.SNOWWALK.get()) {
-      builder.addMix(Potions.AWKWARD, Items.SNOWBALL, PotionRegistry.SNOWWALK);
-    }
-    if (PotionRecipeConfig.BUTTERFINGERS.get()) {
-      builder.addMix(Potions.AWKWARD, Items.GOLD_INGOT, PotionRegistry.BUTTERFINGERS);
-    }
-    if (PotionRecipeConfig.FROST_WALKER.get()) {
-      builder.addMix(Potions.AWKWARD, Blocks.ICE.asItem(), PotionRegistry.FROST_WALKER);
-    }
-    if (PotionRecipeConfig.MAGNETIC.get()) {
-      builder.addMix(Potions.AWKWARD, Items.LAPIS_LAZULI, PotionRegistry.MAGNETIC);
-    }
-    if (PotionRecipeConfig.GRAVITY.get()) {
-      builder.addMix(Potions.LEAPING, Items.COPPER_INGOT, PotionRegistry.GRAVITY);
-    }
-    if (PotionRecipeConfig.REACH_DISTANCE.get()) {
-      builder.addMix(Potions.AWKWARD, Items.AMETHYST_SHARD, PotionRegistry.REACH_DISTANCE);
-    }
-    if (PotionRecipeConfig.ATTACK_RANGE.get()) {
-      builder.addMix(Potions.AWKWARD, Blocks.POINTED_DRIPSTONE.asItem(), PotionRegistry.ATTACK_RANGE);
-    }
-    if (PotionRecipeConfig.ANTIGRAVITY.get()) {
-      builder.addMix(PotionRegistry.GRAVITY, Items.FERMENTED_SPIDER_EYE, PotionRegistry.ANTIGRAVITY);
-    }
-    if (PotionRecipeConfig.FLIGHT.get()) {
-      builder.addMix(Potions.STRONG_HEALING, Items.CHORUS_FRUIT, PotionRegistry.FLIGHT);
-    }
+    ResourceConditions.register(PotionRecipeEnabledCondition.TYPE);
   }
 }

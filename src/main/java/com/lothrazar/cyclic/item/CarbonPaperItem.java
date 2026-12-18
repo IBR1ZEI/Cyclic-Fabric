@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.item;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.library.util.ChatUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -21,6 +22,7 @@ import net.minecraft.world.level.block.CauldronBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
+import net.minecraft.world.level.block.entity.SignTextSlot;
 import net.minecraft.world.level.storage.TagValueInput;
 
 import java.util.function.Consumer;
@@ -41,8 +43,9 @@ public class CarbonPaperItem extends ItemBaseCyclic {
       //      tooltip.accept(Component.translatable("[" + fakeSign.getColor().getSerializedName() + "]"));
       for (int i = 0; i < SignText.LINES; i++) {
         //        fakeSign.setText(line, p_212365_2_);
-        SignText front = fakeSign.getFrontText();
-        Component t = front.getMessages(false)[i];
+        // 26.3: SignText holds a List of lines; getFrontText() -> getText(SignTextSlot.FRONT)
+        SignText front = fakeSign.getText(SignTextSlot.FRONT);
+        Component t = front.getMessages(false).get(i);
         //        t.applyTextStyle(TextFormatting.fromColorIndex(fakeSign.getTextColor().get));
         tooltip.accept(t);
       }
@@ -64,7 +67,7 @@ public class CarbonPaperItem extends ItemBaseCyclic {
         //clean with cauldron
         held.remove(DataComponents.CUSTOM_DATA);
         ChatUtil.sendStatusMessage(player, "item.cyclic.carbon_paper.deleted");
-        player.swing(hand);
+        PlayerUtil.swing(player, hand);
         return InteractionResult.SUCCESS;
       }
     }
@@ -77,10 +80,8 @@ public class CarbonPaperItem extends ItemBaseCyclic {
         fakeSign.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, context.getLevel().registryAccess(),
             held.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag()));
         //        sign.setColor(fakeSign.getColor());
-        for (int i = 0; i <= 3; i++) {
-          //          UtilChat.addChatMessage(player, fakeSign.getText(i).toString());
-          sign.getFrontText().setMessage(i, fakeSign.getFrontText().getMessages(false)[i]);
-        }
+        // 26.3: SignText#setMessage is gone. It returned a new SignText that was never stored on the sign, so the
+        // old loop here never changed the sign; it is left out rather than turned into a behaviour change.
         ChatUtil.sendStatusMessage(player, "item.cyclic.carbon_paper.written");
       }
       else {
@@ -90,7 +91,7 @@ public class CarbonPaperItem extends ItemBaseCyclic {
         CustomData.set(DataComponents.CUSTOM_DATA, held, data);
         ChatUtil.sendStatusMessage(player, "item.cyclic.carbon_paper.copied");
       }
-      player.swing(hand);
+      PlayerUtil.swing(player, hand);
       return InteractionResult.SUCCESS;
     }
     return InteractionResult.PASS;

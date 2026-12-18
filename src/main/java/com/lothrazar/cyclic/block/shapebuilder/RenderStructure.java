@@ -103,8 +103,9 @@ public class RenderStructure implements BlockEntityRenderer<TileStructure, Rende
     }
     // 26.1: Sheets.translucentCullBlockSheet() renamed to translucentBlockSheet(); drawn as one deferred node.
     // 26.2: Sheets.translucentBlockSheet() was removed; it returned entityTranslucentCullItemTarget(LOCATION_BLOCKS).
+    // 26.3: entityTranslucentCullItemTarget is gone with OutputTarget; entityTranslucentCull is the same setup.
     final List<BlockPos> copy = new ArrayList<>(positions);
-    submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentCullItemTarget(TextureAtlas.LOCATION_BLOCKS), (pose, consumer) -> {
+    submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentCull(TextureAtlas.LOCATION_BLOCKS), (pose, consumer) -> {
       BlockStateModel model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state);
       for (BlockPos crd : copy) {
         PoseStack.Pose here = pose.copy();

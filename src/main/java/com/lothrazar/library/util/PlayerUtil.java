@@ -6,6 +6,7 @@ import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -135,5 +136,10 @@ public class PlayerUtil {
     }
     TeleportTransition dt = player.findRespawnPositionAndUseSpawnBlock(false, TeleportTransition.DO_NOTHING);
     return Optional.of(dt.position());
+  }
+
+  /** Swings the hand with the interact animation of the item held in it, like a vanilla item use. */
+  public static void swing(LivingEntity entity, InteractionHand hand) {
+    entity.swing(hand, entity.getItemInHand(hand).getInteractAnimation(), false);
   }
 }

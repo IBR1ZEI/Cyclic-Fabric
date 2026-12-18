@@ -18,6 +18,8 @@ import com.lothrazar.cyclic.lib.fluids.capability.IFluidHandler;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 
 
 public class BlockCask extends BlockCyclic {
@@ -67,7 +69,7 @@ public class BlockCask extends BlockCyclic {
   }
 
   @Override
-  public void playerDestroy(Level world, Player player, BlockPos pos, BlockState state, BlockEntity ent, ItemStack stack) {
+  public void playerDestroy(ServerLevel world, ServerPlayer player, BlockPos pos, BlockState state, BlockEntity ent, ItemStack stack) {
     super.playerDestroy(world, player, pos, state, ent, stack);
     ItemStack tankStack = new ItemStack(this);
     if (ent != null) {

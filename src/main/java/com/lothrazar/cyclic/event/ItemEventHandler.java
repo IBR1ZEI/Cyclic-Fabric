@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.event;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.ModCyclic;
 import com.lothrazar.cyclic.block.cable.CableBase;
 import com.lothrazar.cyclic.block.scaffolding.ItemScaffolding;
@@ -456,7 +457,7 @@ public class ItemEventHandler {
     }
     if (player.isCrouching() && event.getItemStack().is(DataTags.WRENCH)) {
       if (event.getLevel().getBlockState(event.getPos()).getBlock() instanceof CableBase) {
-        player.swing(event.getHand());
+        PlayerUtil.swing(player, event.getHand());
         CableBase.crouchClick(event, event.getLevel().getBlockState(event.getPos()));
         event.setCanceled(true);
         SoundUtil.playSound(player, SoundRegistry.THUNK.get(), 0.2F, 1F);

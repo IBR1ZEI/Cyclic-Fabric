@@ -86,8 +86,8 @@ public class RenderEntityToBlockLaser {
     // rotated everything twice (boxes swinging with the camera). Only the camera position is subtracted.
     matrix.translate(-view.x(), -view.y(), -view.z());
     matrix.translate(from.x, from.y, from.z);
-    matrix.mulPose(Axis.YP.rotationDegrees(Mth.lerp(ticks, -player.getYRot(), -player.yRotO)));
-    matrix.mulPose(Axis.XP.rotationDegrees(Mth.lerp(ticks, player.getXRot(), player.xRotO)));
+    matrix.rotate(Axis.YP.rotationDegrees(Mth.lerp(ticks, -player.getYRot(), -player.yRotO)));
+    matrix.rotate(Axis.XP.rotationDegrees(Mth.lerp(ticks, player.getXRot(), player.xRotO)));
     // 26.2: no immediate buffers any more, each beam layer is one deferred geometry node with this pose
     //additive laser beam
     collector.submitCustomGeometry(matrix, LaserRenderType.LASER_MAIN_ADDITIVE, (pose, builder) -> drawBeam(stack, xOffset, yOffset, zOffset, builder, pose.pose(), pose.normal(), additiveThickness, activeHand, distance, 0.5, 1, ticks, r, g, b, 0.7f));

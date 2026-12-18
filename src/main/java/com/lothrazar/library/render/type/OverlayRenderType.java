@@ -2,9 +2,8 @@ package com.lothrazar.library.render.type;
 
 import java.util.Optional;
 import com.lothrazar.library.FutureLibMod;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.rendertype.OutputTarget;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
@@ -45,14 +44,11 @@ public class OverlayRenderType {
       .build();
 
   public static RenderType overlayRenderer(String id, Identifier resourceLocation) {
-    // OutputTarget no longer has a dedicated TRANSLUCENT_TARGET (only MAIN_TARGET/OUTLINE_TARGET/
-    // WEATHER_TARGET/ITEM_ENTITY_TARGET) - defaulting to MAIN_TARGET, which is also the RenderSetup
-    // builder's own default if left unset.
+    // 26.3: OutputTarget is gone; this drew to MAIN_TARGET, where everything draws now.
     return RenderType.create(id,
         RenderSetup.builder(OVERLAY_PIPELINE)
             .withTexture("Sampler0", resourceLocation)
             .useLightmap() // 26.2: core/text samples the lightmap, so its bind group must be filled
-            .setOutputTarget(OutputTarget.MAIN_TARGET)
             .createRenderSetup());
   }
 

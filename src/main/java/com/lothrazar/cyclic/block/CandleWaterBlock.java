@@ -52,6 +52,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import com.lothrazar.cyclic.lib.config.ModConfigSpec.IntValue;
 import com.lothrazar.cyclic.lib.event.EventHooks;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 
 
 public class CandleWaterBlock extends BlockCyclic {
@@ -145,7 +146,8 @@ public class CandleWaterBlock extends BlockCyclic {
   }
 
   private Mob findMonsterToSpawn(Level world, BlockPos pos, RandomSource rand) {
-    WeightedList<MobSpawnSettings.SpawnerData> spawners = world.getBiome(pos).value().getMobSettings().getMobs(type);
+    // 26.3: biome mob spawns moved to the NATURAL_MOB_SPAWNS environment attribute (as NaturalSpawner reads them)
+    WeightedList<MobSpawnSettings.SpawnerData> spawners = world.environmentAttributes().getValue(EnvironmentAttributes.NATURAL_MOB_SPAWNS, pos).getMobsToSpawn(type);
     if (spawners.isEmpty()) {
       return null;
     }

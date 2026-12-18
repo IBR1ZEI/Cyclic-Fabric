@@ -23,6 +23,7 @@
  ******************************************************************************/
 package com.lothrazar.cyclic.item;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.item.magicnet.EntityMagicNetEmpty;
 import com.lothrazar.cyclic.registry.SoundRegistry;
 import com.lothrazar.library.core.IEntityInteractable;
@@ -104,7 +105,7 @@ public class FluteItem extends ItemBaseCyclic implements IEntityInteractable {
       CustomData.update(DataComponents.CUSTOM_DATA, event.getItemStack(), t -> t.putString(EntityMagicNetEmpty.NBT_ENTITYID, id));
       CustomData.update(DataComponents.CUSTOM_DATA, event.getItemStack(), t -> t.putInt(UNIQUEMAGIC, target.getId()));
       player.getCooldowns().addCooldown(event.getItemStack(), CD);
-      player.swing(event.getHand());
+      PlayerUtil.swing(player, event.getHand());
       ChatUtil.addChatMessage(player, "item.cyclic.flute_summoning.saved");
       SoundUtil.playSound(player, SoundRegistry.BASS_ECHO.get(), 0.5F);
       event.setCancellationResult(InteractionResult.SUCCESS);

@@ -117,15 +117,13 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.FoodConstants;
 import net.minecraft.world.food.Foods;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import com.lothrazar.cyclic.lib.registries.DeferredItem;
 import com.lothrazar.cyclic.lib.registries.DeferredRegister;
 
@@ -212,11 +210,11 @@ public class ItemRegistry {
   public static final DeferredItem<Item> HEART_EMPTY = ITEMS.registerItem("heart_empty", props -> new HeartToxicItem(props.stacksTo(16)));
   //
   public static final DeferredItem<Item> CARROT_ENDER = ITEMS.registerItem("carrot_ender", props -> new ItemHorseEnder(props));
-  public static final DeferredItem<Item> CARROT_DIAMOND = ITEMS.registerItem("diamond_carrot_health", props -> new ItemHorseHealthDiamondCarrot(props));
-  public static final DeferredItem<Item> CARROT_REDSTONE = ITEMS.registerItem("redstone_carrot_speed", props -> new ItemHorseRedstoneSpeed(props));
-  public static final DeferredItem<Item> CARROT_EMERALD = ITEMS.registerItem("emerald_carrot_jump", props -> new ItemHorseEmeraldJump(props));
-  public static final DeferredItem<Item> CARROT_LAPIS = ITEMS.registerItem("lapis_carrot_variant", props -> new ItemHorseLapisVariant(props));
-  public static final DeferredItem<Item> CARROT_TOXIC = ITEMS.registerItem("toxic_carrot", props -> new ItemHorseToxic(props));
+  public static final DeferredItem<Item> CARROT_DIAMOND = ITEMS.registerItem("diamond_carrot_health", props -> new ItemHorseHealthDiamondCarrot(props.compostable(ContextIntProviders.COMPOSTABLE_LOW)));
+  public static final DeferredItem<Item> CARROT_REDSTONE = ITEMS.registerItem("redstone_carrot_speed", props -> new ItemHorseRedstoneSpeed(props.compostable(ContextIntProviders.COMPOSTABLE_LOW)));
+  public static final DeferredItem<Item> CARROT_EMERALD = ITEMS.registerItem("emerald_carrot_jump", props -> new ItemHorseEmeraldJump(props.compostable(ContextIntProviders.COMPOSTABLE_LOW)));
+  public static final DeferredItem<Item> CARROT_LAPIS = ITEMS.registerItem("lapis_carrot_variant", props -> new ItemHorseLapisVariant(props.compostable(ContextIntProviders.COMPOSTABLE_LOW)));
+  public static final DeferredItem<Item> CARROT_TOXIC = ITEMS.registerItem("toxic_carrot", props -> new ItemHorseToxic(props.compostable(ContextIntProviders.COMPOSTABLE_LOW)));
   // ---- charms
   public static final DeferredItem<Item> CHARM_LONGFALL = ITEMS.registerItem("charm_longfall", props -> new ItemBaseToggle(props.durability(256 * 4)));
   public static final DeferredItem<Item> CHARM_CREEPER = ITEMS.registerItem("charm_creeper", props -> new ItemBaseToggle(props.durability(256)));
@@ -319,23 +317,23 @@ public class ItemRegistry {
   public static final DeferredItem<Item> SANDSTONE_PICKAXE = ITEMS.registerItem("sandstone_pickaxe", props -> new Item(props.pickaxe(MaterialRegistry.ToolMats.SANDSTONE, 1F, -2.8F)));
   public static final DeferredItem<Item> NETHERBRICK_PICKAXE = ITEMS.registerItem("netherbrick_pickaxe", props -> new Item(props.pickaxe(MaterialRegistry.ToolMats.NETHERBRICK, 1F, -2.8F)));
   public static final DeferredItem<Item> AMETHYST_AXE = ITEMS.registerItem("amethyst_axe", props -> new AmethystAxeItem(MaterialRegistry.ToolMats.AMETHYST, 6.0F, -3.1F, props));
-  public static final DeferredItem<Item> COPPER_AXE = ITEMS.registerItem("copper_axe", props -> new AxeItem(MaterialRegistry.ToolMats.COPPER, 6.0F, -3.1F, props));
-  public static final DeferredItem<Item> EMERALD_AXE = ITEMS.registerItem("emerald_axe", props -> new AxeItem(MaterialRegistry.ToolMats.EMERALD, 5.0F, -3.0F, props));
-  public static final DeferredItem<Item> CRYSTAL_AXE = ITEMS.registerItem("crystal_axe", props -> new AxeItem(MaterialRegistry.ToolMats.GEMOBSIDIAN, 5.0F, -3.0F, props));
-  public static final DeferredItem<Item> SANDSTONE_AXE = ITEMS.registerItem("sandstone_axe", props -> new AxeItem(MaterialRegistry.ToolMats.SANDSTONE, 5.0F, -3.0F, props));
-  public static final DeferredItem<Item> NETHERBRICK_AXE = ITEMS.registerItem("netherbrick_axe", props -> new AxeItem(MaterialRegistry.ToolMats.NETHERBRICK, 5.0F, -3.0F, props));
+  public static final DeferredItem<Item> COPPER_AXE = ITEMS.registerItem("copper_axe", props -> new Item(props.axe(MaterialRegistry.ToolMats.COPPER, 6.0F, -3.1F)));
+  public static final DeferredItem<Item> EMERALD_AXE = ITEMS.registerItem("emerald_axe", props -> new Item(props.axe(MaterialRegistry.ToolMats.EMERALD, 5.0F, -3.0F)));
+  public static final DeferredItem<Item> CRYSTAL_AXE = ITEMS.registerItem("crystal_axe", props -> new Item(props.axe(MaterialRegistry.ToolMats.GEMOBSIDIAN, 5.0F, -3.0F)));
+  public static final DeferredItem<Item> SANDSTONE_AXE = ITEMS.registerItem("sandstone_axe", props -> new Item(props.axe(MaterialRegistry.ToolMats.SANDSTONE, 5.0F, -3.0F)));
+  public static final DeferredItem<Item> NETHERBRICK_AXE = ITEMS.registerItem("netherbrick_axe", props -> new Item(props.axe(MaterialRegistry.ToolMats.NETHERBRICK, 5.0F, -3.0F)));
   public static final DeferredItem<Item> AMETHYST_HOE = ITEMS.registerItem("amethyst_hoe", props -> new AmethystHoeItem(ToolMats.AMETHYST, -4F, 0F, props));
-  public static final DeferredItem<Item> COPPER_HOE = ITEMS.registerItem("copper_hoe", props -> new HoeItem(ToolMats.COPPER, -4F, 0F, props));
-  public static final DeferredItem<Item> EMERALD_HOE = ITEMS.registerItem("emerald_hoe", props -> new HoeItem(ToolMats.EMERALD, -4F, 0F, props));
-  public static final DeferredItem<Item> CRYSTAL_HOE = ITEMS.registerItem("crystal_hoe", props -> new HoeItem(ToolMats.GEMOBSIDIAN, -4F, 0F, props));
-  public static final DeferredItem<Item> SANDSTONE_HOE = ITEMS.registerItem("sandstone_hoe", props -> new HoeItem(ToolMats.SANDSTONE, -4F, 0F, props));
-  public static final DeferredItem<Item> NETHERBRICK_HOE = ITEMS.registerItem("netherbrick_hoe", props -> new HoeItem(ToolMats.NETHERBRICK, -4F, 0F, props));
+  public static final DeferredItem<Item> COPPER_HOE = ITEMS.registerItem("copper_hoe", props -> new Item(props.hoe(ToolMats.COPPER, -4F, 0F)));
+  public static final DeferredItem<Item> EMERALD_HOE = ITEMS.registerItem("emerald_hoe", props -> new Item(props.hoe(ToolMats.EMERALD, -4F, 0F)));
+  public static final DeferredItem<Item> CRYSTAL_HOE = ITEMS.registerItem("crystal_hoe", props -> new Item(props.hoe(ToolMats.GEMOBSIDIAN, -4F, 0F)));
+  public static final DeferredItem<Item> SANDSTONE_HOE = ITEMS.registerItem("sandstone_hoe", props -> new Item(props.hoe(ToolMats.SANDSTONE, -4F, 0F)));
+  public static final DeferredItem<Item> NETHERBRICK_HOE = ITEMS.registerItem("netherbrick_hoe", props -> new Item(props.hoe(ToolMats.NETHERBRICK, -4F, 0F)));
   public static final DeferredItem<Item> AMETHYST_SHOVEL = ITEMS.registerItem("amethyst_shovel", props -> new AmethystShovelItem(MaterialRegistry.ToolMats.AMETHYST, 1.5F, -3.0F, props));
-  public static final DeferredItem<Item> COPPER_SHOVEL = ITEMS.registerItem("copper_shovel", props -> new ShovelItem(MaterialRegistry.ToolMats.COPPER, 1.5F, -3.0F, props));
-  public static final DeferredItem<Item> EMERALD_SHOVEL = ITEMS.registerItem("emerald_shovel", props -> new ShovelItem(MaterialRegistry.ToolMats.EMERALD, 1.5F, -3.0F, props));
-  public static final DeferredItem<Item> CRYSTAL_SHOVEL = ITEMS.registerItem("crystal_shovel", props -> new ShovelItem(MaterialRegistry.ToolMats.GEMOBSIDIAN, 1.5F, -3.0F, props));
-  public static final DeferredItem<Item> SANDSTONE_SHOVEL = ITEMS.registerItem("sandstone_shovel", props -> new ShovelItem(MaterialRegistry.ToolMats.SANDSTONE, 1.5F, -3.0F, props));
-  public static final DeferredItem<Item> NETHERBRICK_SHOVEL = ITEMS.registerItem("netherbrick_shovel", props -> new ShovelItem(MaterialRegistry.ToolMats.NETHERBRICK, 1.5F, -3.0F, props));
+  public static final DeferredItem<Item> COPPER_SHOVEL = ITEMS.registerItem("copper_shovel", props -> new Item(props.shovel(MaterialRegistry.ToolMats.COPPER, 1.5F, -3.0F)));
+  public static final DeferredItem<Item> EMERALD_SHOVEL = ITEMS.registerItem("emerald_shovel", props -> new Item(props.shovel(MaterialRegistry.ToolMats.EMERALD, 1.5F, -3.0F)));
+  public static final DeferredItem<Item> CRYSTAL_SHOVEL = ITEMS.registerItem("crystal_shovel", props -> new Item(props.shovel(MaterialRegistry.ToolMats.GEMOBSIDIAN, 1.5F, -3.0F)));
+  public static final DeferredItem<Item> SANDSTONE_SHOVEL = ITEMS.registerItem("sandstone_shovel", props -> new Item(props.shovel(MaterialRegistry.ToolMats.SANDSTONE, 1.5F, -3.0F)));
+  public static final DeferredItem<Item> NETHERBRICK_SHOVEL = ITEMS.registerItem("netherbrick_shovel", props -> new Item(props.shovel(MaterialRegistry.ToolMats.NETHERBRICK, 1.5F, -3.0F)));
   public static final DeferredItem<Item> AMETHYST_SWORD = ITEMS.registerItem("amethyst_sword", props -> new Item(props.sword(MaterialRegistry.ToolMats.AMETHYST, 3F, -2.4F)));
   public static final DeferredItem<Item> COPPER_SWORD = ITEMS.registerItem("copper_sword", props -> new Item(props.sword(MaterialRegistry.ToolMats.COPPER, 3F, -2.4F)));
   public static final DeferredItem<Item> EMERALD_SWORD = ITEMS.registerItem("emerald_sword", props -> new Item(props.sword(MaterialRegistry.ToolMats.EMERALD, 3F, -2.4F)));
@@ -460,10 +458,10 @@ public class ItemRegistry {
 
 
   // -- peat and flowers
-  public static final DeferredItem<Item> FLOWER_CYAN = ITEMS.registerItem("flower_cyan", props -> new BlockItem(BlockRegistry.FLOWER_CYAN.get(), props.useBlockDescriptionPrefix()));
-  public static final DeferredItem<Item> FLOWER_PURPLE = ITEMS.registerItem("flower_purple_tulip", props -> new BlockItem(BlockRegistry.FLOWER_PURPLE_TULIP.get(), props.useBlockDescriptionPrefix()));
-  public static final DeferredItem<Item> FLOWER_BROWN = ITEMS.registerItem("flower_absalon_tulip", props -> new BlockItem(BlockRegistry.FLOWER_ABSALON_TULIP.get(), props.useBlockDescriptionPrefix()));
-  public static final DeferredItem<Item> FLOWER_LIME = ITEMS.registerItem("flower_lime_carnation", props -> new BlockItem(BlockRegistry.FLOWER_LIME_CARNATION.get(), props.useBlockDescriptionPrefix()));
+  public static final DeferredItem<Item> FLOWER_CYAN = ITEMS.registerItem("flower_cyan", props -> new BlockItem(BlockRegistry.FLOWER_CYAN.get(), props.useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW)));
+  public static final DeferredItem<Item> FLOWER_PURPLE = ITEMS.registerItem("flower_purple_tulip", props -> new BlockItem(BlockRegistry.FLOWER_PURPLE_TULIP.get(), props.useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW)));
+  public static final DeferredItem<Item> FLOWER_BROWN = ITEMS.registerItem("flower_absalon_tulip", props -> new BlockItem(BlockRegistry.FLOWER_ABSALON_TULIP.get(), props.useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW)));
+  public static final DeferredItem<Item> FLOWER_LIME = ITEMS.registerItem("flower_lime_carnation", props -> new BlockItem(BlockRegistry.FLOWER_LIME_CARNATION.get(), props.useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW)));
   public static final DeferredItem<Item> SOIL = ITEMS.registerItem("soil", props -> new BlockItem(BlockRegistry.SOIL.get(), props.useBlockDescriptionPrefix()));
   public static final DeferredItem<Item> TERRA_PRETA = ITEMS.registerItem("terra_preta", props -> new BlockItem(BlockRegistry.TERRA_PRETA.get(), props.useBlockDescriptionPrefix()));
   public static final DeferredItem<Item> BIOMASS = ITEMS.registerItem("biomass", props -> new ItemBaseCyclic(props));

@@ -7,17 +7,17 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class AmethystHoeItem extends HoeItem {
+public class AmethystHoeItem extends Item {
 
   public AmethystHoeItem(ToolMaterial t, float db, float attackspeed, Properties prop) {
-    super(t, db, attackspeed, prop);
+    super(prop.hoe(t, db, attackspeed));
   }
 
   @Override

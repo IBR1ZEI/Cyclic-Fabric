@@ -2,7 +2,7 @@ package com.lothrazar.library.render.type;
 
 import java.util.Optional;
 import com.lothrazar.library.FutureLibMod;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
 import net.minecraft.client.renderer.rendertype.RenderSetup;

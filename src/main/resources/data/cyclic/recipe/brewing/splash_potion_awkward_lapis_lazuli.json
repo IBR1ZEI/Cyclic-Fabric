@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:splash_potion",
+    "potion_contents": {
+      "potions": "minecraft:awkward"
+    }
+  },
+  "output": {
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "cyclic:magnetic"
+      }
+    },
+    "id": "minecraft:splash_potion"
+  },
+  "reagent": {
+    "item": "minecraft:lapis_lazuli"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "cyclic:potion_recipe_enabled",
+      "value": "magnetic"
+    }
+  ]
+}

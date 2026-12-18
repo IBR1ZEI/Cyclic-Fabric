@@ -49,13 +49,15 @@ public class ExcavationEnchant {
     }
     LevelAccessor world = event.getLevel();
     Player player = event.getPlayer();
-    if (player.swingingArm == null || world.isClientSide()) {
+    if (world.isClientSide()) {
       return;
     }
+    // 26.3: LivingEntity#swingingArm is gone; the hand of the current swing replaces it (main hand when none)
+    InteractionHand swingingArm = player.getCurrentSwing() != null ? player.getCurrentSwing().hand() : InteractionHand.MAIN_HAND;
     BlockPos pos = event.getPos();
     BlockState eventState = event.getState();
     Block block = eventState.getBlock();
-    ItemStack stackHarvestingWith = player.getItemInHand(player.swingingArm);
+    ItemStack stackHarvestingWith = player.getItemInHand(swingingArm);
     int level = EnchantUtil.getCurrentLevelTool(EnchantUtil.holder(EnchantRegistry.EXCAVATE, player), stackHarvestingWith);
     if (level <= 0) {
       return;
@@ -68,7 +70,7 @@ public class ExcavationEnchant {
       return;
     }
     if (EventHooks.doPlayerHarvestCheck(player, eventState, world, pos)) {
-      int harvested = this.harvestSurrounding((Level) world, player, pos, block, 1, level, player.swingingArm);
+      int harvested = this.harvestSurrounding((Level) world, player, pos, block, 1, level, swingingArm);
       if (harvested > 0) {
         ItemStackUtil.damageItem(player, stackHarvestingWith);
       }
@@ -76,7 +78,7 @@ public class ExcavationEnchant {
   }
 
   private int harvestSurrounding(final Level world, final Player player, final BlockPos posIn, final Block block, int totalBroken, final int level, InteractionHand swingingHand) {
-    if (totalBroken >= this.getHarvestMax(level) || player.getItemInHand(player.swingingArm).isEmpty()) {
+    if (totalBroken >= this.getHarvestMax(level) || player.getItemInHand(swingingHand).isEmpty()) {
       return totalBroken;
     }
     Set<BlockPos> wasHarvested = new HashSet<>();
@@ -87,11 +89,11 @@ public class ExcavationEnchant {
           || !player.mayBuild()
           || !player.hasCorrectToolForDrops(targetState)
           || totalBroken >= this.getHarvestMax(level)
-          || player.getItemInHand(player.swingingArm).isEmpty()) {
+          || player.getItemInHand(swingingHand).isEmpty()) {
         continue;
       }
       if (world instanceof ServerLevel) {
-        Block.dropResources(targetState, world, targetPos, world.getBlockEntity(targetPos), player, player.getItemInHand(player.swingingArm));
+        Block.dropResources(targetState, world, targetPos, world.getBlockEntity(targetPos), player, player.getItemInHand(swingingHand));
       }
 
       // experience is dropped by Block.dropResources (spawnAfterBreak)
@@ -103,7 +105,7 @@ public class ExcavationEnchant {
       return totalBroken;
     }
     for (BlockPos targetPos : theFuture) {
-      if (totalBroken >= this.getHarvestMax(level) || player.getItemInHand(player.swingingArm).isEmpty()) {
+      if (totalBroken >= this.getHarvestMax(level) || player.getItemInHand(swingingHand).isEmpty()) {
         break;
       }
       totalBroken += this.harvestSurrounding(world, player, targetPos, block, totalBroken, level, swingingHand);

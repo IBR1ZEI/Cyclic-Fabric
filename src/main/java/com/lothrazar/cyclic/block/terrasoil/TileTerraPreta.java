@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import com.lothrazar.cyclic.lib.config.ModConfigSpec;
+import net.minecraft.world.level.block.BonemealSource;
 
 public class TileTerraPreta extends TileBlockEntityCyclic {
 
@@ -66,7 +67,7 @@ public class TileTerraPreta extends TileBlockEntityCyclic {
     BlockState bState = world.getBlockState(current);
     if (bState.getBlock() instanceof BonemealableBlock) {
       BonemealableBlock crop = ((BonemealableBlock) bState.getBlock());
-      if (!crop.isValidBonemealTarget(world, current, bState) || !crop.isBonemealSuccess(world, world.getRandom(), current, bState)) {
+      if (!crop.isValidBonemealTarget(world, current, bState, BonemealSource.INTERACTION) || !crop.isBonemealSuccess(world, world.getRandom(), current, bState, BonemealSource.INTERACTION)) {
         return false; //cant grow, or cant bonemeal. no
       }
     }

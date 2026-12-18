@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.item;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.library.data.BlockPosDim;
 import com.lothrazar.library.util.ChatUtil;
 import com.lothrazar.library.util.ItemStackUtil;
@@ -41,7 +42,7 @@ public class OreProspector extends ItemBaseCyclic {
     ItemStack itemstack = player.getItemInHand(handIn);
     if (player.isCrouching()) {
       ItemStackUtil.deleteTag(itemstack);
-      player.swing(handIn);
+      PlayerUtil.swing(player, handIn);
     }
     return InteractionResult.FAIL;
   }
@@ -84,7 +85,7 @@ public class OreProspector extends ItemBaseCyclic {
     }
     heldTag.putInt(ORESIZE, i);
     held.set(DataComponents.CUSTOM_DATA, CustomData.of(heldTag));
-    player.swing(hand);
+    PlayerUtil.swing(player, hand);
     ItemStackUtil.damageItem(player, held);
     if (i > 0) {
       ChatUtil.sendStatusMessage(player, Component.translatable("tool_prospector.found").append(String.valueOf(i)));

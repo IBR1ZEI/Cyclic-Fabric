@@ -6,20 +6,30 @@ import com.lothrazar.cyclic.registry.BlockRegistry;
 import com.lothrazar.cyclic.registry.TileRegistry;
 import com.lothrazar.library.cap.EnergyStorageWrapper;
 import com.lothrazar.library.cap.ItemStackHandlerWrapper;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
+import net.minecraft.world.phys.Vec3;
 import com.lothrazar.cyclic.lib.config.ModConfigSpec;
 import com.lothrazar.cyclic.lib.energy.IEnergyStorage;
 import com.lothrazar.cyclic.lib.items.IItemHandler;
@@ -38,7 +48,8 @@ public class TileGeneratorFuel extends TileBlockEntityCyclic implements MenuProv
 
     @Override
     public boolean isItemValid(int slot, ItemStack stack) {
-      return getLevel().fuelValues().burnDuration(stack) > 0;// ForgeHooks.getBurnTime(stack, RecipeType.SMELTING) > 0;
+      // 26.3: FuelValues is gone; furnace fuel is the COOKING_FUEL component (AbstractFurnaceMenu#isFuel)
+      return stack.has(DataComponents.COOKING_FUEL);
     }
   };
   ItemStackHandler outputSlots = new ItemStackHandler(0);
@@ -88,7 +99,7 @@ public class TileGeneratorFuel extends TileBlockEntityCyclic implements MenuProv
     //pull in new fuel
     ItemStack stack = inputSlots.getStackInSlot(0);
     final int factor = 1;
-    int burnTimeTicks = factor * getLevel().fuelValues().burnDuration(stack); //ForgeHooks.getBurnTime(stack, RecipeType.SMELTING);
+    int burnTimeTicks = factor * getBurnDuration(stack);
     if (burnTimeTicks > 0) {
       // BURN IT
       this.burnTimeMax = burnTimeTicks;
@@ -102,6 +113,21 @@ public class TileGeneratorFuel extends TileBlockEntityCyclic implements MenuProv
       }
       updateComparatorOutputLevel();
     }
+  }
+
+  /** The furnace burn time of the stack, resolved like AbstractFurnaceBlockEntity#getBurnDuration. */
+  private int getBurnDuration(ItemStack stack) {
+    if (!(level instanceof ServerLevel serverLevel)) {
+      return 0;
+    }
+    LootContext context = new LootContext.Builder(new LootParams.Builder(serverLevel)
+        .withParameter(LootContextParams.BLOCK_STATE, this.getBlockState())
+        .withParameter(LootContextParams.BLOCK_ENTITY, this)
+        .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(this.worldPosition))
+        .withParameter(LootContextParams.CONTAINER, this)
+        .create(LootContextParamSets.CONTAINER_PROCESS))
+        .create(Optional.empty());
+    return ResolvableInt.getFromItem(stack, DataComponents.COOKING_FUEL, CookingFuel::burnTime, context, 0);
   }
 
   @Override

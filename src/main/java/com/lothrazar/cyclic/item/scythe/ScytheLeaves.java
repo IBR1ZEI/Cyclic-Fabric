@@ -23,6 +23,7 @@
  ******************************************************************************/
 package com.lothrazar.cyclic.item.scythe;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.item.ItemBaseCyclic;
 import com.lothrazar.library.util.ItemStackUtil;
 import net.minecraft.core.BlockPos;
@@ -52,7 +53,7 @@ public class ScytheLeaves extends ItemBaseCyclic {
     if (context.getLevel().isClientSide()) {
       ClientPacketDistributor.sendToServer(new PacketScythe(pos, ScytheType.LEAVES, radius));
     }
-    context.getPlayer().swing(context.getHand());
+    PlayerUtil.swing(context.getPlayer(), context.getHand());
     ItemStackUtil.damageItem(context.getPlayer(), context.getItemInHand());
     return super.useOn(context);
   }

@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.item.datacard;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.ModCyclic;
 import com.lothrazar.cyclic.item.ItemBaseCyclic;
 import com.lothrazar.library.data.BlockPosDim;
@@ -64,7 +65,7 @@ public class LocationGpsCard extends ItemBaseCyclic {
   public InteractionResult useOn(UseOnContext context) {
     Player player = context.getPlayer();
     InteractionHand hand = context.getHand();
-    player.swing(hand);
+    PlayerUtil.swing(player, hand);
     if (player.level().isClientSide()) {
       return InteractionResult.PASS;
     }

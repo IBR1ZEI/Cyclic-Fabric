@@ -13,6 +13,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -78,7 +79,10 @@ public class HarvestUtil {
           ItemStackUtil.drop(world, posCurrent, blockState.getBlock());
         }
         else {
-          blockState.getBlock().playerDestroy(world, player, posCurrent, blockState, world.getBlockEntity(posCurrent), player.getMainHandItem());
+          // 26.3: Block#playerDestroy takes ServerLevel and ServerPlayer; it only ever dropped items on the server
+          if (world instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
+            blockState.getBlock().playerDestroy(serverLevel, serverPlayer, posCurrent, blockState, world.getBlockEntity(posCurrent), player.getMainHandItem());
+          }
         }
         //sometimes this doesnt work and/or doesnt sync ot client, so force it
         world.destroyBlock(posCurrent, false, player);

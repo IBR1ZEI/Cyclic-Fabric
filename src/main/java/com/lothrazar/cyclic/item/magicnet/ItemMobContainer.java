@@ -13,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ProblemReporter;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -80,7 +81,8 @@ public class ItemMobContainer extends ItemBaseCyclic {
         if (!player.isCreative()) {
           //and replace with empty 
           //if config says drop?
-          player.drop(new ItemStack(ItemRegistry.MOB_CONTAINER_EMPTY.get()), true);
+          // 26.3: drop takes a Prediction; the client already swung for this use, so the server swing goes to others only
+          player.drop(new ItemStack(ItemRegistry.MOB_CONTAINER_EMPTY.get()), true, Prediction.PREDICTED);
         }
         return InteractionResult.SUCCESS;
       }
