@@ -1,6 +1,6 @@
-# Cyclic Fabric
+# Cyclic Fabric [![](https://cf.way2muchnoise.eu/1873337.svg)](https://www.curseforge.com/minecraft/mc-mods/cyclic-fabric) [![](https://cf.way2muchnoise.eu/versions/1873337.svg)](https://www.curseforge.com/minecraft/mc-mods/cyclic-fabric)
 
-A Fabric port of [Cyclic](https://github.com/Lothrazar/Cyclic) by Lothrazar for Minecraft 26.2.
+A Fabric port of [Cyclic](https://github.com/Lothrazar/Cyclic) by Lothrazar for Minecraft 26.2 and 26.1.2.
 
 Cyclic is a large, mixed-content mod: machines, item/fluid/energy cables, tools and scepters, charms, food, enchantments, potions, fluids, decorative blocks and much more. This port brings the content of **Cyclic 1.13.7 for Minecraft 1.20.1** to Fabric, keeping the same item/block ids, recipes, config keys and behaviour wherever the game allows.
 
@@ -12,18 +12,25 @@ This port is not affiliated with or supported by Lothrazar. Please report issues
 
 Beta. The full content compiles and runs, and the core systems (collectors, cables, tanks, GUIs, inventory cake) have been tested in game. Other content has not all been played through yet, so expect bugs and back up your worlds.
 
+## Versions
+
+| Minecraft | Branch | Status | Latest release |
+|---|---|---|---|
+| 26.2 | [`mc/26.2`](https://github.com/IBR1ZEI/Cyclic-Fabric/tree/mc/26.2) | Current | [`v1.13.7+fabric.2.mc26.2`](https://github.com/IBR1ZEI/Cyclic-Fabric/releases/tag/v1.13.7%2Bfabric.2.mc26.2) |
+| 26.1.2 | [`mc/26.1`](https://github.com/IBR1ZEI/Cyclic-Fabric/tree/mc/26.1) | Maintained | [`v1.13.7+fabric.3.mc26.1.2`](https://github.com/IBR1ZEI/Cyclic-Fabric/releases/tag/v1.13.7%2Bfabric.3.mc26.1.2) |
+
+Downloads are on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/cyclic-fabric) and on the [GitHub releases](https://github.com/IBR1ZEI/Cyclic-Fabric/releases) page. What each status means is described under [Supported Minecraft versions](#supported-minecraft-versions).
+
 ## Requirements
 
 | | Version |
 |---|---|
-| Minecraft | 26.2 |
+| Minecraft | one of the versions above |
 | Fabric Loader | 0.20.1 or newer |
-| [Fabric API](https://modrinth.com/mod/fabric-api) | for 26.2 |
+| [Fabric API](https://modrinth.com/mod/fabric-api) | for your Minecraft version |
 | Java | 25 |
 
 Team Reborn Energy is bundled in the jar, so you don't need to install it separately.
-
-For Minecraft 26.1.2, use the `1.13.7+fabric.2.mc26.1.2` release. That version gets bug fixes on the `mc/26.1` branch.
 
 ## Optional integrations
 
@@ -76,22 +83,23 @@ All of it is set in `gradle.properties`, together with `mc_supported` (the Minec
 
 ### Branches and releases
 
-- `main` targets the newest supported Minecraft version. Changes go in through pull requests.
-- `mc/<version>` branches (for example `mc/26.1`) keep older Minecraft versions alive. Fixes are cherry-picked into them, also through pull requests.
+- Every Minecraft version has its own `mc/<version>` branch, for example `mc/26.2` and `mc/26.1`. There is no `main`.
+- The default branch is the newest supported version. When the port moves to a new Minecraft version, its branch is created from the previous one and becomes the default.
+- Changes go in through pull requests to the branch of the version they are for. Fixes for older versions are cherry-picked into their branches, also through pull requests.
 - To release, bump the version in `gradle.properties` on the branch of that Minecraft version, then publish a GitHub release from that branch with the tag `v<version>`, for example `v1.13.7+fabric.2.mc26.1.2`. The publish workflow checks that the tag matches the mod version, attaches the jar and uploads it to CurseForge.
 
 ### Supported Minecraft versions
 
 | Status | Which versions | What they get |
 |---|---|---|
-| Current | the newest version, on `main` | new features, fixes, ports of new Cyclic releases |
+| Current | the newest version, on the default branch | new features, fixes, ports of new Cyclic releases |
 | Maintained | the previous version, on its `mc/<version>` branch | bug fixes only |
 | Frozen | everything older | nothing; the branch and its releases stay available |
 
 - At most two versions are supported at a time: current and maintained.
 - When the port moves to a new Minecraft version, the old current version becomes maintained and the old maintained one is frozen.
 - Maintained versions get fixes for crashes, data loss, broken items or blocks, and security issues. New content, config changes and balance changes stay on current.
-- A fix is made on `main` first, then cherry-picked into the maintained branch, unless the bug exists only there.
+- A fix is made on the current version's branch first, then cherry-picked into the maintained branch, unless the bug exists only there.
 - A version that many modpacks stay on (as 1.20.1 and 1.21.1 did) can be kept as a long-term version instead of being frozen. That is decided when it would be frozen and noted in this section.
 
 ## Credits
