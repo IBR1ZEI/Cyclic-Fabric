@@ -1,6 +1,5 @@
 package com.lothrazar.cyclic.block.melter;
 
-import com.lothrazar.cyclic.util.CapabilityUtil;
 import com.lothrazar.cyclic.util.FluidHelpers;
 import com.lothrazar.library.render.type.FluidTankRenderType;
 import com.lothrazar.library.util.RenderBlockUtils;
@@ -48,7 +47,7 @@ public class RenderMelter implements BlockEntityRenderer<TileMelter, RenderMelte
                                  ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
     BlockEntityRenderer.super.extractRenderState(tankHere, state, partialTicks, cameraPosition, breakProgress);
     state.blockEntity = tankHere;
-    IItemHandler itemHandler = CapabilityUtil.item(tankHere.getLevel(), tankHere.getBlockPos());
+    IItemHandler itemHandler = tankHere.getItemHandler(null);
     if (itemHandler != null) {
       ItemStack stack = itemHandler.getStackInSlot(0);
       if (!stack.isEmpty()) {
@@ -69,7 +68,7 @@ public class RenderMelter implements BlockEntityRenderer<TileMelter, RenderMelte
       state.item.submit(matrixStack, submitNodeCollector, light, OverlayTexture.NO_OVERLAY, 0);
       matrixStack.popPose();
     }
-    IFluidHandler handler = CapabilityUtil.fluid(tankHere.getLevel(), tankHere.getBlockPos());
+    IFluidHandler handler = tankHere.getFluidHandler(null);
     if (handler == null || handler.getFluidInTank(0) == null) {
       return;
     }
