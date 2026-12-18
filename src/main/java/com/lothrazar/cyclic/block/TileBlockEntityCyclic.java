@@ -75,6 +75,11 @@ public abstract class TileBlockEntityCyclic extends BlockEntity implements Conta
   protected int needsRedstone = 1;
   protected int render = 0; // default to do not render
   protected int timer = 0;
+  /**
+   * Strong reference to the fake player from {@link #setupBeforeTrigger}. Fabric caches fake players with weak values
+   * and the tiles only keep a WeakReference, so without this the player can be garbage collected between ticks.
+   */
+  private FakePlayer fakePlayerHolder;
 
   public TileBlockEntityCyclic(BlockEntityType<?> tileEntityTypeIn, BlockPos pos, BlockState state) {
     super(tileEntityTypeIn, pos, state);
@@ -235,6 +240,10 @@ public abstract class TileBlockEntityCyclic extends BlockEntity implements Conta
     WeakReference<FakePlayer> fakePlayer = FakePlayerUtil.initFakePlayer(sw, name, ownerId);
     if (fakePlayer == null) {
       ModCyclic.LOGGER.error("Fake player failed to init " + name);
+      return null;
+    }
+    this.fakePlayerHolder = fakePlayer.get();
+    if (this.fakePlayerHolder == null) {
       return null;
     }
     //fake player facing the same direction as tile. for throwables
