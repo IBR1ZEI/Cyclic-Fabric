@@ -31,6 +31,6 @@ public class ScreenCableFluid extends ScreenBase<ContainerCableFluid> {
   @Override
   public void extractBackground(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
     this.drawBackground(ms, TextureRegistry.INVENTORY);
-    this.drawSlot(ms, imageWidth / 2 - 9, 28, TextureRegistry.SLOT_FILTER_FLUID, 18);
+    this.drawSlot(ms, imageWidth / 2 - 9, 28, TextureRegistry.SLOT_FILTER, 18);
   }
 }
