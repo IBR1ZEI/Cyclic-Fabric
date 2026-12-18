@@ -23,6 +23,7 @@
  ******************************************************************************/
 package com.lothrazar.cyclic.item.elemental;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.item.ItemBaseCyclic;
 import com.lothrazar.library.util.ShapeUtil;
 import net.minecraft.core.BlockPos;
@@ -55,7 +56,7 @@ public class WaterSpreaderItem extends ItemBaseCyclic {
       pos = pos.relative(side);
     }
     spreadWaterFromCenter(context.getLevel(), player, pos);
-    player.swing(context.getHand());
+    PlayerUtil.swing(player, context.getHand());
     return super.useOn(context);
   }
 

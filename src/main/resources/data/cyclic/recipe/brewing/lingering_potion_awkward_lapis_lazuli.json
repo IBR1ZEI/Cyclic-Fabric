@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:lingering_potion",
+    "potion_contents": {
+      "potions": "minecraft:awkward"
+    }
+  },
+  "output": {
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "cyclic:magnetic"
+      }
+    },
+    "id": "minecraft:lingering_potion"
+  },
+  "reagent": {
+    "item": "minecraft:lapis_lazuli"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "cyclic:potion_recipe_enabled",
+      "value": "magnetic"
+    }
+  ]
+}

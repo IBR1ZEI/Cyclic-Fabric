@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:lingering_potion",
+    "potion_contents": {
+      "potions": "cyclic:gravity"
+    }
+  },
+  "output": {
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "cyclic:antigravity"
+      }
+    },
+    "id": "minecraft:lingering_potion"
+  },
+  "reagent": {
+    "item": "minecraft:fermented_spider_eye"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "cyclic:potion_recipe_enabled",
+      "value": "antigravity"
+    }
+  ]
+}

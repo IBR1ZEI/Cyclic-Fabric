@@ -144,7 +144,8 @@ public class ClientRegistryCyclic {
   };
 
   public static final net.minecraft.client.KeyMapping.Category KEY_CATEGORY = net.minecraft.client.KeyMapping.Category.register(net.minecraft.resources.Identifier.fromNamespaceAndPath(ModCyclic.MODID, "category"));
-  public static final net.minecraft.client.KeyMapping CAKE = new net.minecraft.client.KeyMapping("key." + ModCyclic.MODID + ".cake", com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM, org.lwjgl.glfw.GLFW.GLFW_KEY_X, KEY_CATEGORY);
+  // 26.3: SDL replaces GLFW; default keys are InputConstants.KEY_* (SDL scancodes)
+  public static final net.minecraft.client.KeyMapping CAKE = new net.minecraft.client.KeyMapping("key." + ModCyclic.MODID + ".cake", com.mojang.blaze3d.platform.InputConstants.KEY_X, KEY_CATEGORY);
 
   public static void init() {
     net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.registerKeyMapping(CAKE);

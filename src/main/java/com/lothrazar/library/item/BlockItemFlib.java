@@ -14,7 +14,6 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.FuelValues;
 
 public class BlockItemFlib extends BlockItem {
 
@@ -40,9 +39,5 @@ public class BlockItemFlib extends BlockItem {
     }
     tooltip.forEach(tooltipAdder);
     super.appendHoverText(stack, worldIn, display, tooltipAdder, flagIn);
-  }
-
-  public int getBurnTime() {
-    return me.burnTime;
   }
 }

@@ -23,6 +23,7 @@
  ******************************************************************************/
 package com.lothrazar.cyclic.item.elemental;
 
+import com.lothrazar.library.util.PlayerUtil;
 import net.minecraft.world.item.Rarity;
 import com.lothrazar.cyclic.item.ItemBaseCyclic;
 import com.lothrazar.library.util.ItemStackUtil;
@@ -53,14 +54,14 @@ public class GlowingSpark extends ItemBaseCyclic {
     BlockState blockState = context.getLevel().getBlockState(pos);
     if (blockState.is(Blocks.LIGHT)) {
       context.getLevel().setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
-      player.swing(hand);
+      PlayerUtil.swing(player, hand);
       held.grow(1);
       return InteractionResult.SUCCESS;
     }
     else if (blockState.isAir()) {
       context.getLevel().setBlock(pos, Blocks.LIGHT.defaultBlockState(), 3);
       ItemStackUtil.shrink(player, held);
-      player.swing(hand);
+      PlayerUtil.swing(player, hand);
       return InteractionResult.SUCCESS;
     }
     return InteractionResult.PASS;
@@ -68,7 +69,7 @@ public class GlowingSpark extends ItemBaseCyclic {
 
   @Override
   public InteractionResult interactLivingEntity(ItemStack stack, Player playerIn, LivingEntity target, InteractionHand hand) {
-    playerIn.swing(hand);
+    PlayerUtil.swing(playerIn, hand);
     target.setGlowingTag(!target.isCurrentlyGlowing());
     return InteractionResult.SUCCESS;
   }

@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.item.elemental;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.item.ItemBaseCyclic;
 import com.lothrazar.library.util.ItemStackUtil;
 import net.minecraft.util.Mth;
@@ -23,7 +24,7 @@ public class EvokerFangItem extends ItemBaseCyclic {
       return super.useOn(context);
     }
     player.getCooldowns().addCooldown(context.getItemInHand(), COOLDOWN);
-    player.swing(context.getHand());
+    PlayerUtil.swing(player, context.getHand());
     this.summonFangRay(player.blockPosition().getX(), player.blockPosition().getZ(), player, context.getClickLocation().x(), context.getClickLocation().y(), context.getClickLocation().z());
     ItemStackUtil.damageItem(player, context.getItemInHand());
     return super.useOn(context);

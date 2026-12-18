@@ -30,7 +30,6 @@ public class FutureLibMod {
     DataComponentsFlib.DATA_COMPONENT_TYPES.register();
     PlayerCapProvider.init();
     FlibRegistrations.register();
-    com.lothrazar.library.registry.FlibFuel.init();
     PacketRegistry.onRegisterPayloads();
   }
 }

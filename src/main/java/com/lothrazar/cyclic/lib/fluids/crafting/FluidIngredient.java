@@ -6,7 +6,7 @@ import com.lothrazar.cyclic.lib.fluids.FluidStack;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistryCodecs;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -18,7 +18,7 @@ import net.minecraft.world.level.material.Fluid;
  */
 public record FluidIngredient(HolderSet<Fluid> values) implements Predicate<FluidStack> {
 
-  public static final Codec<FluidIngredient> CODEC = RegistryCodecs.homogeneousList(Registries.FLUID).xmap(FluidIngredient::new, FluidIngredient::values);
+  public static final Codec<FluidIngredient> CODEC = RegistryCodecs.holderSet(Registries.FLUID).xmap(FluidIngredient::new, FluidIngredient::values);
   public static final StreamCodec<RegistryFriendlyByteBuf, FluidIngredient> STREAM_CODEC = ByteBufCodecs.holderSet(Registries.FLUID).map(FluidIngredient::new, FluidIngredient::values);
 
   @Override

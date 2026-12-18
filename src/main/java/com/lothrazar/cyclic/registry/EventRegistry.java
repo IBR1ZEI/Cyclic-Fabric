@@ -54,6 +54,5 @@ public class EventRegistry {
     NeoForge.EVENT_BUS.register(new TravellerEnchant());
     NeoForge.EVENT_BUS.register(new VenomEnchant());
     NeoForge.EVENT_BUS.register(new XpEnchant());
-    CompostRegistry.setup();
   }
 }

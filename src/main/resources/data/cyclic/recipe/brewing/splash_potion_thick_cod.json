@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:splash_potion",
+    "potion_contents": {
+      "potions": "minecraft:thick"
+    }
+  },
+  "output": {
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "cyclic:waterwalk"
+      }
+    },
+    "id": "minecraft:splash_potion"
+  },
+  "reagent": {
+    "item": "minecraft:cod"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "cyclic:potion_recipe_enabled",
+      "value": "waterwalk"
+    }
+  ]
+}

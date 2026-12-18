@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.item.datacard;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.item.ItemBaseCyclic;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
@@ -56,7 +57,7 @@ public class EntityDataCard extends ItemBaseCyclic {
 
   @Override
   public InteractionResult interactLivingEntity(ItemStack stack, Player playerIn, LivingEntity target, InteractionHand hand) {
-    playerIn.swing(hand);
+    PlayerUtil.swing(playerIn, hand);
     CompoundTag atag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
     atag.put(ENTITY_DATA, target.getPersistentData());
     if (target instanceof Player) {

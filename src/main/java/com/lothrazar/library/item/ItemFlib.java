@@ -20,7 +20,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.world.phys.Vec3;
 
 public class ItemFlib extends Item {
@@ -32,7 +31,6 @@ public class ItemFlib extends Item {
   public static class Settings {
 
     boolean tooltip = false;
-    int burnTime = 0;
 
     public Settings tooltip() {
       this.tooltip = true;
@@ -41,11 +39,6 @@ public class ItemFlib extends Item {
 
     public Settings noTooltip() {
       this.tooltip = false;
-      return this;
-    }
-
-    public Settings burnTime(int burnTicks) {
-      burnTime = Math.max(0, burnTicks);
       return this;
     }
 
@@ -63,10 +56,6 @@ public class ItemFlib extends Item {
 
   public ItemFlib(Properties prop) {
     this(prop, new Settings());
-  }
-
-  public int getBurnTime() {
-    return me.burnTime;
   }
 
   @Override

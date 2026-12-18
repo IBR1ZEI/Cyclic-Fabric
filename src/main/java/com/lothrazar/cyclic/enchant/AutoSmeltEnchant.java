@@ -43,7 +43,7 @@ public class AutoSmeltEnchant {
     if (!isEnabled() || drops.isEmpty()) {
       return;
     }
-    net.minecraft.world.item.ItemInstance tool = context.getOptionalParameter(LootContextParams.TOOL);
+    net.minecraft.world.item.ItemInstance tool = context.getOptional(LootContextParams.TOOL);
     if (tool == null || !context.hasParameter(LootContextParams.BLOCK_STATE)) {
       return;
     }

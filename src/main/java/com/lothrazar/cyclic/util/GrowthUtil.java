@@ -6,6 +6,7 @@ import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -20,7 +21,7 @@ public class GrowthUtil {
       return false;
     }
     if (bState.getBlock() instanceof BonemealableBlock crop) {
-      if (!crop.isValidBonemealTarget(world, current, bState)) {
+      if (!crop.isValidBonemealTarget(world, current, bState, BonemealSource.INTERACTION)) {
         return false; //cant grow, or cant bonemeal. no
       }
     }
@@ -49,13 +50,13 @@ public class GrowthUtil {
   @SuppressWarnings("deprecation")
   private static void grow(ServerLevel world, BlockPos current, BlockState bState, Block block) {
     if (bState.getBlock() instanceof BonemealableBlock crop) {
-      crop.performBonemeal(world, world.getRandom(), current, bState);
+      crop.performBonemeal(world, world.getRandom(), current, bState, BonemealSource.INTERACTION);
     }
     else {
       // randomTick is protected in 1.21; use tickSelf if available, or bonemeal approach
       // Workaround: use BonemealableBlock interface if block implements it
       if (block instanceof BonemealableBlock bm) {
-        bm.performBonemeal(world, world.getRandom(), current, bState);
+        bm.performBonemeal(world, world.getRandom(), current, bState, BonemealSource.INTERACTION);
       }
     }
   }

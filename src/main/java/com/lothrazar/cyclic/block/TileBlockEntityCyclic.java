@@ -19,6 +19,7 @@ import com.lothrazar.library.util.ItemStackUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
@@ -74,6 +75,11 @@ public abstract class TileBlockEntityCyclic extends BlockEntity implements Conta
   protected int needsRedstone = 1;
   protected int render = 0; // default to do not render
   protected int timer = 0;
+  /**
+   * Strong reference to the fake player from {@link #setupBeforeTrigger}. Fabric caches fake players with weak values
+   * and the tiles only keep a WeakReference, so without this the player can be garbage collected between ticks.
+   */
+  private FakePlayer fakePlayerHolder;
 
   public TileBlockEntityCyclic(BlockEntityType<?> tileEntityTypeIn, BlockPos pos, BlockState state) {
     super(tileEntityTypeIn, pos, state);
@@ -236,6 +242,10 @@ public abstract class TileBlockEntityCyclic extends BlockEntity implements Conta
       ModCyclic.LOGGER.error("Fake player failed to init " + name);
       return null;
     }
+    this.fakePlayerHolder = fakePlayer.get();
+    if (this.fakePlayerHolder == null) {
+      return null;
+    }
     //fake player facing the same direction as tile. for throwables
     fakePlayer.get().setPos(this.getBlockPos().getX(), this.getBlockPos().getY(), this.getBlockPos().getZ()); //seems to help interact() mob drops like milk
     fakePlayer.get().setYRot(EntityUtil.getYawFromFacing(this.getCurrentFacing()));
@@ -355,7 +365,7 @@ public abstract class TileBlockEntityCyclic extends BlockEntity implements Conta
         ItemStack fromHopper = inventorySelf.extractItem(0, 1, true);
         if (!fromHopper.isEmpty()
             && compostContainer.canPlaceItem(i, fromHopper)
-            && ComposterBlock.COMPOSTABLES.containsKey(fromHopper.getItem())) {
+            && fromHopper.has(DataComponents.COMPOSTABLE)) {
           //yes isvalid and allowed
           compostContainer.setItem(i, fromHopper);
           compostContainer.setChanged();

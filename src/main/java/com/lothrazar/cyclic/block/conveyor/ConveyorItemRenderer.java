@@ -52,7 +52,7 @@ public class ConveyorItemRenderer<T extends Entity & ItemSupplier> extends Entit
       // bob/spin logic so they remain still on the belt.
     }
     else {
-      ms.mulPose(Axis.XP.rotationDegrees(-90.0F));
+      ms.rotate(Axis.XP.rotationDegrees(-90.0F));
     }
     state.item.submit(ms, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
     ms.popPose();
@@ -60,7 +60,7 @@ public class ConveyorItemRenderer<T extends Entity & ItemSupplier> extends Entit
   }
 
   @Override
-  public boolean shouldRender(ConveyorItemEntity livingEntityIn, Frustum camera, double camX, double camY, double camZ) {
+  public boolean shouldRender(ConveyorItemEntity livingEntityIn, Frustum camera, double camX, double camY, double camZ, float partialTicks) {
     return true;
   }
 }

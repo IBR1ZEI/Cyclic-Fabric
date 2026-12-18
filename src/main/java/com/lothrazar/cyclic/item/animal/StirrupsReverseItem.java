@@ -23,6 +23,7 @@
  ******************************************************************************/
 package com.lothrazar.cyclic.item.animal;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.item.ItemBaseCyclic;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -40,7 +41,7 @@ public class StirrupsReverseItem extends ItemBaseCyclic {
   @Override
   public InteractionResult interactLivingEntity(ItemStack stack, Player playerIn, LivingEntity target, InteractionHand hand) {
     if (playerIn.hasPassenger(target)) {
-      playerIn.swing(hand);
+      PlayerUtil.swing(playerIn, hand);
       target.removeVehicle();
       return InteractionResult.SUCCESS;
     }
@@ -48,7 +49,7 @@ public class StirrupsReverseItem extends ItemBaseCyclic {
       //already carrying something: dont allow picking up a second entity
       return InteractionResult.PASS;
     }
-    playerIn.swing(hand);
+    PlayerUtil.swing(playerIn, hand);
     return target.startRiding(playerIn, true, true) ? InteractionResult.SUCCESS : super.interactLivingEntity(stack, playerIn, target, hand);
   }
 
@@ -58,7 +59,7 @@ public class StirrupsReverseItem extends ItemBaseCyclic {
     //re-clicked to drop it; right-clicking with no entity target releases it instead
     if (!playerIn.getPassengers().isEmpty()) {
       playerIn.ejectPassengers();
-      playerIn.swing(hand);
+      PlayerUtil.swing(playerIn, hand);
       return InteractionResult.SUCCESS;
     }
     return super.use(level, playerIn, hand);

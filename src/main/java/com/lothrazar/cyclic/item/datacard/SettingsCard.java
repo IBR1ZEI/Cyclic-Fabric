@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.item.datacard;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.ModCyclic;
 import com.lothrazar.cyclic.block.TileBlockEntityCyclic;
 import com.lothrazar.cyclic.item.ItemBaseCyclic;
@@ -55,7 +56,7 @@ public class SettingsCard extends ItemBaseCyclic {
     BlockPos pos = context.getClickedPos();
     //    Direction side = context.getFace();
     ItemStack held = player.getItemInHand(hand);
-    player.swing(hand);
+    PlayerUtil.swing(player, hand);
     BlockEntity tile = player.level().getBlockEntity(pos);
     //am i doing a READ or a WRITE
     if (player.level().getBlockState(pos).getBlock() == Blocks.BEDROCK) {

@@ -9,6 +9,7 @@ import com.lothrazar.library.util.SoundUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -30,6 +31,7 @@ import com.lothrazar.cyclic.lib.fluids.capability.IFluidHandler;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.server.level.ServerLevel;
 
 public class BlockExpPylon extends BlockCyclic {
 
@@ -75,7 +77,8 @@ public class BlockExpPylon extends BlockCyclic {
             //success we gotcha
             held.shrink(1);
             handler.drain(drainMeFluid, IFluidHandler.FluidAction.EXECUTE);
-            player.drop(new ItemStack(Items.EXPERIENCE_BOTTLE), true);
+            // 26.3: drop takes a Prediction; the client already swung for this use, so the server swing goes to others only
+            player.drop(new ItemStack(Items.EXPERIENCE_BOTTLE), true, Prediction.PREDICTED);
             if (player instanceof ServerPlayer sp) {
               SoundUtil.playSoundFromServer(sp, SoundEvents.BOTTLE_FILL, 1F, 1F);
             }
@@ -121,7 +124,7 @@ public class BlockExpPylon extends BlockCyclic {
   }
 
   @Override
-  public void playerDestroy(Level world, Player player, BlockPos pos, BlockState state, BlockEntity ent, ItemStack stackTool) {
+  public void playerDestroy(ServerLevel world, ServerPlayer player, BlockPos pos, BlockState state, BlockEntity ent, ItemStack stackTool) {
     super.playerDestroy(world, player, pos, state, ent, stackTool);
     ItemStack tankStack = new ItemStack(this);
     if (ent != null) {

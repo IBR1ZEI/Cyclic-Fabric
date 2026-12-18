@@ -55,13 +55,22 @@ public class ShieldMaterialSpecialRenderer implements SpecialModelRenderer<DataC
     DyeColor baseColor = components != null ? components.get(DataComponents.BASE_COLOR) : null;
     boolean hasPatterns = !patterns.layers().isEmpty() || baseColor != null;
     SpriteId spriteToUse = hasPatterns ? this.base : this.baseNoPattern;
-    submitNodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, lightCoords, overlayCoords, -1, spriteToUse, this.sprites, outlineColor, null);
+    // 26.3 (as vanilla ShieldSpecialRenderer): RenderTypes#entityGlint is gone. Without patterns the glint is part of
+    // the base model's render type (entitySolidGlint); with patterns it is drawn over them with patternedShieldGlint.
+    // The crumbling overlay argument was removed from submitModel and submitPatterns.
+    if (hasFoil && !hasPatterns) {
+      submitNodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, RenderTypes.entitySolidGlint(spriteToUse.atlasLocation()), lightCoords, overlayCoords, -1,
+          this.sprites.get(spriteToUse), outlineColor);
+    }
+    else {
+      submitNodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, lightCoords, overlayCoords, -1, spriteToUse, this.sprites, outlineColor);
+    }
     if (hasPatterns) {
       BannerRenderer.submitPatterns(this.sprites, poseStack, submitNodeCollector, lightCoords, overlayCoords, this.model, Unit.INSTANCE, false,
-          Objects.requireNonNullElse(baseColor, DyeColor.WHITE), patterns, null);
-    }
-    if (hasFoil) {
-      submitNodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, RenderTypes.entityGlint(), lightCoords, overlayCoords, -1, this.sprites.get(spriteToUse), 0, null);
+          Objects.requireNonNullElse(baseColor, DyeColor.WHITE), patterns);
+      if (hasFoil) {
+        submitNodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, RenderTypes.patternedShieldGlint(), lightCoords, overlayCoords, -1, this.sprites.get(spriteToUse), 0);
+      }
     }
   }
 

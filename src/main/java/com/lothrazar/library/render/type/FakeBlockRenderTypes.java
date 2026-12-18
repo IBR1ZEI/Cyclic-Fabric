@@ -2,13 +2,13 @@ package com.lothrazar.library.render.type;
 
 import java.util.Optional;
 import com.lothrazar.library.FutureLibMod;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.CompareOp;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
@@ -38,6 +38,8 @@ public class FakeBlockRenderTypes {
       .withFragmentShader("core/text")
       .withCull(false)
       .withDepthStencilState(Optional.empty())
+      // 26.3: snippets no longer carry a color target; TEXT_SNIPPET and LINES_SNIPPET gave TRANSLUCENT in 26.2
+      .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
       .build();
 
   public static final RenderType LASER_MAIN_BEAM = RenderType.create("flib:mininglasermainbeam",
@@ -102,6 +104,8 @@ public class FakeBlockRenderTypes {
   private static final RenderPipeline NO_DEPTH_LINES_PIPELINE = RenderPipeline.builder(RenderPipelines.LINES_SNIPPET)
       .withLocation(Identifier.fromNamespaceAndPath(FutureLibMod.MODID, "pipeline/tomb_lines"))
       .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, true))
+      // 26.3: snippets no longer carry a color target; TEXT_SNIPPET and LINES_SNIPPET gave TRANSLUCENT in 26.2
+      .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
       .build();
 
   /**

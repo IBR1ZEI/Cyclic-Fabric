@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.block.endershelf;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.block.BlockCyclic;
 import com.lothrazar.cyclic.block.enderctrl.EnderShelfHelper;
 import com.lothrazar.cyclic.block.enderctrl.TileEnderCtrl;
@@ -36,6 +37,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.server.level.ServerPlayer;
 
 public class BlockEnderShelf extends BlockCyclic implements com.lothrazar.cyclic.lib.util.EnchantPowerBonus.Provider {
 
@@ -76,7 +78,7 @@ public class BlockEnderShelf extends BlockCyclic implements com.lothrazar.cyclic
     if (heldItem.is(DataTags.WRENCH)) {
       //wrench tag
       shelf.toggleShowText();
-      player.swing(InteractionHand.MAIN_HAND);
+      PlayerUtil.swing(player, InteractionHand.MAIN_HAND);
       return InteractionResult.PASS;
     }
     Direction face = hit.getDirection();
@@ -92,7 +94,7 @@ public class BlockEnderShelf extends BlockCyclic implements com.lothrazar.cyclic
           if (!world.isClientSide()) {
             ItemStack remaining = shelf.inventory.insertItem(slot, heldItem, false);
             player.setItemInHand(InteractionHand.MAIN_HAND, remaining);
-            player.swing(InteractionHand.MAIN_HAND);
+            PlayerUtil.swing(player, InteractionHand.MAIN_HAND);
             return InteractionResult.SUCCESS;
           }
         }
@@ -100,7 +102,7 @@ public class BlockEnderShelf extends BlockCyclic implements com.lothrazar.cyclic
       else if (heldItem.isEmpty()) {
         ItemStack retrievedBook = shelf.inventory.extractItem(slot, 1, false);
         player.setItemInHand(InteractionHand.MAIN_HAND, retrievedBook);
-        player.swing(InteractionHand.MAIN_HAND);
+        PlayerUtil.swing(player, InteractionHand.MAIN_HAND);
         return InteractionResult.SUCCESS;
       }
     }
@@ -145,7 +147,7 @@ public class BlockEnderShelf extends BlockCyclic implements com.lothrazar.cyclic
   }
 
   @Override
-  public void playerDestroy(Level world, Player player, BlockPos pos, BlockState state, BlockEntity tileentity, ItemStack stackToolUsed) {
+  public void playerDestroy(ServerLevel world, ServerPlayer player, BlockPos pos, BlockState state, BlockEntity tileentity, ItemStack stackToolUsed) {
     super.playerDestroy(world, player, pos, state, tileentity, stackToolUsed);
     ItemStack newStack = new ItemStack(this);
     if (tileentity instanceof TileEnderShelf) {

@@ -30,9 +30,15 @@ public class SoundVolumeControlled implements SoundInstance {
     return sound.getIdentifier();
   }
 
+  // 26.3: SoundInstance#resolve -> getOrResolve, and getSoundEvent was added
   @Override
-  public WeighedSoundEvents resolve(SoundManager handler) {
-    return sound.resolve(handler);
+  public WeighedSoundEvents getOrResolve(SoundManager handler) {
+    return sound.getOrResolve(handler);
+  }
+
+  @Override
+  public WeighedSoundEvents getSoundEvent() {
+    return sound.getSoundEvent();
   }
 
   @Override

@@ -23,6 +23,7 @@
  ******************************************************************************/
 package com.lothrazar.cyclic.item.animal;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.item.ItemBaseCyclic;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -38,7 +39,7 @@ public class StirrupsItem extends ItemBaseCyclic {
 
   @Override
   public InteractionResult interactLivingEntity(ItemStack stack, Player playerIn, LivingEntity target, InteractionHand hand) {
-    playerIn.swing(hand);
+    PlayerUtil.swing(playerIn, hand);
     //    if (target.isPassenger(playerIn)) {
     //      target.dismount();
     //      playerIn.dismount();

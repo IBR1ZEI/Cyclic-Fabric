@@ -2,7 +2,9 @@ package com.lothrazar.library.render.type;
 
 import java.util.Optional;
 import com.lothrazar.library.FutureLibMod;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
@@ -34,6 +36,8 @@ public class LaserRenderType {
       .withFragmentShader("core/text")
       .withCull(false)
       .withDepthStencilState(Optional.empty())
+      // 26.3: snippets no longer carry a color target; TEXT_SNIPPET and LINES_SNIPPET gave TRANSLUCENT in 26.2
+      .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
       .build();
 
   public static final RenderType LASER_MAIN_BEAM = RenderType.create("flib:main_beam",

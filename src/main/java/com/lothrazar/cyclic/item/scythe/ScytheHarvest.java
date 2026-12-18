@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.item.scythe;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.item.ItemBaseCyclic;
 import com.lothrazar.cyclic.net.PacketHarvesting;
 import com.lothrazar.library.util.ItemStackUtil;
@@ -38,7 +39,7 @@ public class ScytheHarvest extends ItemBaseCyclic {
       int radius = (context.getPlayer().isCrouching()) ? RADIUS.get() / 2 : RADIUS.get();
       ClientPacketDistributor.sendToServer(new PacketHarvesting(pos, radius));
     }
-    player.swing(context.getHand());
+    PlayerUtil.swing(player, context.getHand());
     ItemStackUtil.damageItem(player, context.getItemInHand());
     return super.useOn(context);
   }

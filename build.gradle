@@ -56,6 +56,12 @@ tasks.named("runGameTest") {
 		systemProperty "fabric-api.gametest.filter", filter
 	}
 }
+// A bigger window than the 854x480 default, for the dev client and the client game test screenshots.
+["runClient", "runClientGameTest"].each { name ->
+	tasks.named(name) {
+		args "--width", "1600", "--height", "900"
+	}
+}
 tasks.named("runClientGameTest") {
 	def filter = project.findProperty("clientTests")
 	if (filter) {
@@ -79,7 +85,7 @@ dependencies {
 	compileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}"
 	compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:${project.rei_version}"
 	compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
-	compileOnly("dev.architectury:architectury-fabric:21.0.2") { transitive = false }
+	compileOnly("dev.architectury:architectury-fabric:22.0.3") { transitive = false }
 	if (project.findProperty("rei_runtime") == "true") {
 		// REI and JEI both show recipes; run REI only when asked: gradlew runClient -Prei_runtime=true
 		localRuntime "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"

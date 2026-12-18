@@ -26,7 +26,6 @@ public class TextureRegistry {
   public static final Identifier SLOT_BUCKET = Identifier.fromNamespaceAndPath(ModCyclic.MODID, "textures/gui/slot_bucket.png");
   public static final Identifier SLOT_GPS = Identifier.fromNamespaceAndPath(ModCyclic.MODID, "textures/gui/slot_gps.png");
   public static final Identifier SLOT_FILTER = Identifier.fromNamespaceAndPath(ModCyclic.MODID, "textures/gui/slot_filter.png");
-  public static final Identifier SLOT_FILTER_FLUID = Identifier.fromNamespaceAndPath(ModCyclic.MODID, "textures/gui/slot_filter_fluid.png");
   public static final Identifier SLOT_SHAPE = Identifier.fromNamespaceAndPath(ModCyclic.MODID, "textures/gui/slot_shape.png");
   public static final Identifier WIDGETS = Identifier.fromNamespaceAndPath(ModCyclic.MODID, "textures/gui/enderio-publicdomain-widgetsv2.png");
   public static final Identifier INVENTORY_SIDEBAR = Identifier.fromNamespaceAndPath(ModCyclic.MODID, "textures/gui/inventory_sidebar.png");

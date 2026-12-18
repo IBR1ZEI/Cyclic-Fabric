@@ -14,6 +14,7 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
@@ -269,8 +270,9 @@ public class RegistrySweepGameTest {
 
       @Override
       @SuppressWarnings({ "unchecked", "rawtypes" })
-      public <T> Optional<RegistryOps.RegistryInfo<T>> lookup(ResourceKey<? extends Registry<? extends T>> key) {
-        return (Optional) registries.lookup(key).map(r -> RegistryOps.RegistryInfo.fromRegistryLookup((HolderLookup.RegistryLookup) r));
+      public <T> Optional<HolderGetter<T>> lookup(ResourceKey<? extends Registry<? extends T>> key) {
+        // 26.3: RegistryInfoLookup returns the HolderGetter directly (RegistryOps.RegistryInfo is gone)
+        return (Optional) registries.lookup(key);
       }
     };
   }

@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.item.elemental;
 
+import com.lothrazar.library.util.PlayerUtil;
 import com.lothrazar.cyclic.item.ItemBaseCyclic;
 import com.lothrazar.cyclic.registry.SoundRegistry;
 import com.lothrazar.library.util.ItemStackUtil;
@@ -109,7 +110,7 @@ public class AntimatterEvaporatorWandItem extends ItemBaseCyclic {
     }
     if (countSuccess > 0) {
       Player player = context.getPlayer();
-      player.swing(context.getHand());
+      PlayerUtil.swing(player, context.getHand());
       ItemStackUtil.damageItem(player, itemstack);
       if (world.isClientSide()) {
         SoundUtil.playSound(world, pos, SoundRegistry.PSCHEW_FIRE.get());

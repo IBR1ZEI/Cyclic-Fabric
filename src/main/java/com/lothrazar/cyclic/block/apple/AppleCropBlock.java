@@ -21,6 +21,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import com.lothrazar.cyclic.lib.event.NeoForge;
 import com.lothrazar.cyclic.lib.event.level.block.CropGrowEvent;
+import net.minecraft.world.level.block.BonemealSource;
 
 
 public class AppleCropBlock extends BlockCyclic implements BonemealableBlock {
@@ -54,7 +55,7 @@ public class AppleCropBlock extends BlockCyclic implements BonemealableBlock {
   }
 
   @Override
-  public boolean isBonemealSuccess(Level worldIn, RandomSource rand, BlockPos pos, BlockState state) {
+  public boolean isBonemealSuccess(Level worldIn, RandomSource rand, BlockPos pos, BlockState state, BonemealSource source) {
     return canBonemeal; //false if its a super-apple
   }
 
@@ -88,7 +89,7 @@ public class AppleCropBlock extends BlockCyclic implements BonemealableBlock {
 
 
   @Override
-  public boolean isValidBonemealTarget(LevelReader worldIn, BlockPos pos, BlockState state) {
+  public boolean isValidBonemealTarget(LevelReader worldIn, BlockPos pos, BlockState state, BonemealSource source) {
     return state.getValue(AGE) < MAX_AGE;
   }
 
@@ -98,7 +99,7 @@ public class AppleCropBlock extends BlockCyclic implements BonemealableBlock {
   }
 
   @Override
-  public void performBonemeal(ServerLevel worldIn, RandomSource rand, BlockPos pos, BlockState state) {
+  public void performBonemeal(ServerLevel worldIn, RandomSource rand, BlockPos pos, BlockState state, BonemealSource source) {
     worldIn.setBlock(pos, state.setValue(AGE, Integer.valueOf(state.getValue(AGE) + 1)), 2);
   }
 }
