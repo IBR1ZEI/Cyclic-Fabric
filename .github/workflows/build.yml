@@ -1,11 +1,11 @@
 name: Build and test
 
-# Pull requests are built on every push to them; version branches again after a merge. Pushes to other
-# branches (and release tags) are not built on their own: open a pull request to build them.
+# Only pull requests are built, on every push to them; merges into the version branches are not built again.
+# Run it by hand on the default branch to refresh the Gradle cache, which only default branch runs write
+# (for example after moving to a new Minecraft version).
 on:
-  push:
-    branches: ['mc/**']
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: build-${{ github.ref }}
