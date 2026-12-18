@@ -1,6 +1,8 @@
 package com.lothrazar.library.render.type;
 
 import com.lothrazar.library.FutureLibMod;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
@@ -28,6 +30,8 @@ public class FluidTankRenderType {
       .withLocation(Identifier.fromNamespaceAndPath(FutureLibMod.MODID, "pipeline/fluidtank_resizable"))
       .withVertexShader("core/text")
       .withFragmentShader("core/text")
+      // 26.3: snippets no longer carry a color target; TEXT_SNIPPET and LINES_SNIPPET gave TRANSLUCENT in 26.2
+      .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
       .build();
 
   public static final RenderType RESIZABLE = RenderType.create(FutureLibMod.MODID + ":resizable_cuboid",

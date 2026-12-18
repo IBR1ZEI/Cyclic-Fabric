@@ -38,6 +38,8 @@ public class FakeBlockRenderTypes {
       .withFragmentShader("core/text")
       .withCull(false)
       .withDepthStencilState(Optional.empty())
+      // 26.3: snippets no longer carry a color target; TEXT_SNIPPET and LINES_SNIPPET gave TRANSLUCENT in 26.2
+      .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
       .build();
 
   public static final RenderType LASER_MAIN_BEAM = RenderType.create("flib:mininglasermainbeam",
@@ -102,6 +104,8 @@ public class FakeBlockRenderTypes {
   private static final RenderPipeline NO_DEPTH_LINES_PIPELINE = RenderPipeline.builder(RenderPipelines.LINES_SNIPPET)
       .withLocation(Identifier.fromNamespaceAndPath(FutureLibMod.MODID, "pipeline/tomb_lines"))
       .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, true))
+      // 26.3: snippets no longer carry a color target; TEXT_SNIPPET and LINES_SNIPPET gave TRANSLUCENT in 26.2
+      .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
       .build();
 
   /**
