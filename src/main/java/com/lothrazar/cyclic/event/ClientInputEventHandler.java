@@ -12,6 +12,7 @@ import com.lothrazar.cyclic.registry.ItemRegistry;
 import com.lothrazar.library.core.IHasClickToggle;
 import com.lothrazar.library.packet.PacketItemToggle;
 import com.lothrazar.library.util.SoundUtil;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -62,7 +63,7 @@ public class ClientInputEventHandler {
   public void onMouseButtonReleased(ScreenEvent.MouseButtonReleased.Pre event) {
     Minecraft mc = Minecraft.getInstance();
     Screen screen = mc.gui.screen();
-    boolean rightClickDown = event.getButton() == 1;
+    boolean rightClickDown = event.getButton() == InputConstants.MOUSE_BUTTON_RIGHT; // 26.3: SDL buttons, right is 3 (was 1)
     if (screen instanceof AbstractContainerScreen<?> gui && !(screen instanceof CreativeModeInventoryScreen)) {
       if (gui.hoveredSlot != null) {
         Slot slotHit = gui.hoveredSlot;
@@ -98,7 +99,7 @@ public class ClientInputEventHandler {
       return;
     }
     AbstractContainerScreen<?> gui = (AbstractContainerScreen<?>) event.getScreen();
-    boolean rightClickDown = event.getButton() == 1;
+    boolean rightClickDown = event.getButton() == InputConstants.MOUSE_BUTTON_RIGHT; // 26.3: SDL buttons, right is 3 (was 1)
     try {
       if (rightClickDown && gui.hoveredSlot != null) {
         Slot slotHit = gui.hoveredSlot;
