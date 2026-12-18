@@ -1,6 +1,6 @@
-# Cyclic Fabric
+# Cyclic Fabric [![](https://cf.way2muchnoise.eu/1873337.svg)](https://www.curseforge.com/minecraft/mc-mods/cyclic-fabric) [![](https://cf.way2muchnoise.eu/versions/1873337.svg)](https://www.curseforge.com/minecraft/mc-mods/cyclic-fabric)
 
-A Fabric port of [Cyclic](https://github.com/Lothrazar/Cyclic) by Lothrazar for Minecraft 26.2.
+A Fabric port of [Cyclic](https://github.com/Lothrazar/Cyclic) by Lothrazar for Minecraft 26.2 and 26.1.2.
 
 Cyclic is a large, mixed-content mod: machines, item/fluid/energy cables, tools and scepters, charms, food, enchantments, potions, fluids, decorative blocks and much more. This port brings the content of **Cyclic 1.13.7 for Minecraft 1.20.1** to Fabric, keeping the same item/block ids, recipes, config keys and behaviour wherever the game allows.
 
@@ -12,18 +12,25 @@ This port is not affiliated with or supported by Lothrazar. Please report issues
 
 Beta. The full content compiles and runs, and the core systems (collectors, cables, tanks, GUIs, inventory cake) have been tested in game. Other content has not all been played through yet, so expect bugs and back up your worlds.
 
+## Versions
+
+| Minecraft | Branch | Status | Latest release |
+|---|---|---|---|
+| 26.2 | [`mc/26.2`](https://github.com/IBR1ZEI/Cyclic-Fabric/tree/mc/26.2) | Current | [`v1.13.7+fabric.2.mc26.2`](https://github.com/IBR1ZEI/Cyclic-Fabric/releases/tag/v1.13.7%2Bfabric.2.mc26.2) |
+| 26.1.2 | [`mc/26.1`](https://github.com/IBR1ZEI/Cyclic-Fabric/tree/mc/26.1) | Maintained | [`v1.13.7+fabric.3.mc26.1.2`](https://github.com/IBR1ZEI/Cyclic-Fabric/releases/tag/v1.13.7%2Bfabric.3.mc26.1.2) |
+
+Downloads are on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/cyclic-fabric) and on the [GitHub releases](https://github.com/IBR1ZEI/Cyclic-Fabric/releases) page. What each status means is described under [Supported Minecraft versions](#supported-minecraft-versions).
+
 ## Requirements
 
 | | Version |
 |---|---|
-| Minecraft | 26.2 |
+| Minecraft | one of the versions above |
 | Fabric Loader | 0.20.1 or newer |
-| [Fabric API](https://modrinth.com/mod/fabric-api) | for 26.2 |
+| [Fabric API](https://modrinth.com/mod/fabric-api) | for your Minecraft version |
 | Java | 25 |
 
 Team Reborn Energy is bundled in the jar, so you don't need to install it separately.
-
-For Minecraft 26.1.2, use the `1.13.7+fabric.2.mc26.1.2` release. That version gets bug fixes on the `mc/26.1` branch.
 
 ## Optional integrations
 
