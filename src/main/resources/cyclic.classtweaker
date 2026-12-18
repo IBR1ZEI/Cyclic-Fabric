@@ -8,8 +8,7 @@ accessible	field	net/minecraft/server/network/ServerGamePacketListenerImpl	above
 accessible	method	net/minecraft/world/entity/animal/equine/AbstractHorse	eating	()V
 accessible	field	net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase	destroySpeed	F
 mutable	field	net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase	destroySpeed	F
-accessible	field	net/minecraft/world/level/block/state/BlockBehaviour	soundType	Lnet/minecraft/world/level/block/SoundType;
-accessible	field	net/minecraft/client/gui/screens/inventory/AbstractContainerScreen	hoveredSlot	Lnet/minecraft/world/inventory/Slot;
+accessible	method	net/minecraft/client/gui/screens/inventory/AbstractContainerScreen	getHoveredSlot	()Lnet/minecraft/client/gui/components/inventory/SlotWidget;
 accessible	method	net/minecraft/core/cauldron/CauldronInteraction$Dispatcher	put	(Lnet/minecraft/world/item/Item;Lnet/minecraft/core/cauldron/CauldronInteraction;)V
 accessible	method	net/minecraft/world/level/block/Block	popExperience	(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;I)V
 accessible	field	net/minecraft/world/item/crafting/RecipeManager	recipes	Lnet/minecraft/world/item/crafting/RecipeMap;

@@ -3,7 +3,6 @@ package com.lothrazar.cyclic.test.client;
 import java.util.ArrayList;
 import java.util.List;
 import com.lothrazar.cyclic.test.client.compat.JeiCheck;
-import com.lothrazar.cyclic.test.client.compat.ReiCheck;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
@@ -36,7 +35,22 @@ public class RecipeViewerClientGameTest implements FabricClientGameTest {
         JeiCheck.run(context, problems);
       }
       else {
-        ReiCheck.run(context, problems);
+        // by name: ReiCheck is only compiled when the build has REI (rei_version set)
+        try {
+          Class.forName("com.lothrazar.cyclic.test.client.compat.ReiCheck")
+              .getMethod("run", ClientGameTestContext.class, List.class)
+              .invoke(null, context, problems);
+        }
+        catch (java.lang.reflect.InvocationTargetException e) {
+          switch (e.getCause()) {
+            case RuntimeException runtime -> throw runtime;
+            case Error error -> throw error;
+            default -> throw new AssertionError("REI check failed", e.getCause());
+          }
+        }
+        catch (ReflectiveOperationException e) {
+          throw new AssertionError("REI check failed to run", e);
+        }
       }
     }
     if (!problems.isEmpty()) {
