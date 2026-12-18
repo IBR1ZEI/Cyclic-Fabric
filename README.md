@@ -76,22 +76,23 @@ All of it is set in `gradle.properties`, together with `mc_supported` (the Minec
 
 ### Branches and releases
 
-- `main` targets the newest supported Minecraft version. Changes go in through pull requests.
-- `mc/<version>` branches (for example `mc/26.1`) keep older Minecraft versions alive. Fixes are cherry-picked into them, also through pull requests.
+- Every Minecraft version has its own `mc/<version>` branch, for example `mc/26.2` and `mc/26.1`. There is no `main`.
+- The default branch is the newest supported version. When the port moves to a new Minecraft version, its branch is created from the previous one and becomes the default.
+- Changes go in through pull requests to the branch of the version they are for. Fixes for older versions are cherry-picked into their branches, also through pull requests.
 - To release, bump the version in `gradle.properties` on the branch of that Minecraft version, then publish a GitHub release from that branch with the tag `v<version>`, for example `v1.13.7+fabric.2.mc26.1.2`. The publish workflow checks that the tag matches the mod version, attaches the jar and uploads it to CurseForge.
 
 ### Supported Minecraft versions
 
 | Status | Which versions | What they get |
 |---|---|---|
-| Current | the newest version, on `main` | new features, fixes, ports of new Cyclic releases |
+| Current | the newest version, on the default branch | new features, fixes, ports of new Cyclic releases |
 | Maintained | the previous version, on its `mc/<version>` branch | bug fixes only |
 | Frozen | everything older | nothing; the branch and its releases stay available |
 
 - At most two versions are supported at a time: current and maintained.
 - When the port moves to a new Minecraft version, the old current version becomes maintained and the old maintained one is frozen.
 - Maintained versions get fixes for crashes, data loss, broken items or blocks, and security issues. New content, config changes and balance changes stay on current.
-- A fix is made on `main` first, then cherry-picked into the maintained branch, unless the bug exists only there.
+- A fix is made on the current version's branch first, then cherry-picked into the maintained branch, unless the bug exists only there.
 - A version that many modpacks stay on (as 1.20.1 and 1.21.1 did) can be kept as a long-term version instead of being frozen. That is decided when it would be frozen and noted in this section.
 
 ## Credits
