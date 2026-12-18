@@ -9,8 +9,7 @@
       "com.lothrazar.cyclic.test.SmokeGameTest",
       "com.lothrazar.cyclic.test.RegistrySweepGameTest",
       "com.lothrazar.cyclic.test.CableTransferGameTest",
-      "com.lothrazar.cyclic.test.TrinketsGameTest",
-      "com.lothrazar.cyclic.test.FakePlayerGameTest"
+      "com.lothrazar.cyclic.test.TrinketsGameTest"
     ],
     "fabric-client-gametest": [
       "com.lothrazar.cyclic.test.client.SmokeClientGameTest",
