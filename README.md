@@ -84,7 +84,7 @@ All of it is set in `gradle.properties`, together with `mc_supported` (the Minec
 
 ### Branches and releases
 
-- Every Minecraft version has its own `mc/<version>` branch, for example `mc/26.2` and `mc/26.1`. There is no `main`.
+- Every Minecraft version has its own `mc/<version>` branch, for example `mc/26.3` and `mc/26.2`. There is no `main`.
 - The default branch is the newest supported version. When the port moves to a new Minecraft version, its branch is created from the previous one and becomes the default.
 - Changes go in through pull requests to the branch of the version they are for. Fixes for older versions are cherry-picked into their branches, also through pull requests.
 - To release, bump the version in `gradle.properties` on the branch of that Minecraft version, then publish a GitHub release from that branch with the tag `v<version>`, for example `v1.13.7+fabric.2.mc26.1.2`. The publish workflow checks that the tag matches the mod version, attaches the jar and uploads it to CurseForge.
