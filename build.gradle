@@ -56,9 +56,11 @@ tasks.named("runGameTest") {
 		systemProperty "fabric-api.gametest.filter", filter
 	}
 }
-// A bigger dev window than the 854x480 default. Only runClient: client game tests keep the default size.
-tasks.named("runClient") {
-	args "--width", "1600", "--height", "900"
+// A bigger window than the 854x480 default, for the dev client and the client game test screenshots.
+["runClient", "runClientGameTest"].each { name ->
+	tasks.named(name) {
+		args "--width", "1600", "--height", "900"
+	}
 }
 tasks.named("runClientGameTest") {
 	def filter = project.findProperty("clientTests")
