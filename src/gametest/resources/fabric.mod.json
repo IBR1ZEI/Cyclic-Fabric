@@ -10,7 +10,9 @@
       "com.lothrazar.cyclic.test.RegistrySweepGameTest",
       "com.lothrazar.cyclic.test.CableTransferGameTest",
       "com.lothrazar.cyclic.test.TrinketsGameTest",
-      "com.lothrazar.cyclic.test.FakePlayerGameTest"
+      "com.lothrazar.cyclic.test.FakePlayerGameTest",
+      "com.lothrazar.cyclic.test.FluidGameTest",
+      "com.lothrazar.cyclic.test.CommandGameTest"
     ],
     "fabric-client-gametest": [
       "com.lothrazar.cyclic.test.client.SmokeClientGameTest",

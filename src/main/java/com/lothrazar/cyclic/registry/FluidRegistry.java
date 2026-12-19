@@ -7,6 +7,7 @@ import com.lothrazar.cyclic.fluid.FluidMagmaHolder;
 import com.lothrazar.cyclic.fluid.FluidSlimeHolder;
 import com.lothrazar.cyclic.fluid.FluidWaxHolder;
 import com.lothrazar.cyclic.fluid.FluidXpJuiceHolder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -14,6 +15,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.level.material.Fluid;
 import com.lothrazar.cyclic.lib.fluids.FluidType;
+import com.lothrazar.cyclic.lib.registries.DeferredHolder;
 import com.lothrazar.cyclic.lib.registries.DeferredRegister;
 
 public class FluidRegistry {
@@ -27,6 +29,20 @@ public class FluidRegistry {
   public static final int TEMP_LAVA = 1300;
   public static final int DENSITY_LAVA = 3000;
   public static final int VISCOSITY_LAVA = 3000;
+
+  /** Before 26.4 each fluid had a second entry for its flowing states */
+  private static final String OLD_FLOWING_SUFFIX = "_flowing";
+
+  /**
+   * Worlds saved before 26.4 hold scheduled ticks of the old flowing fluids. Minecraft drops every scheduled fluid tick
+   * of a chunk, water included, if it does not know one of the ids, so the old ids lead to the fluids that replaced them.
+   */
+  public static void registerFluids() {
+    FLUID.register();
+    for (DeferredHolder<Fluid, ? extends Fluid> fluid : FLUID.getEntries()) {
+      BuiltInRegistries.FLUID.addAlias(fluid.getId().withSuffix(OLD_FLOWING_SUFFIX), fluid.getId());
+    }
+  }
 
   /**
    * 26.4 vanilla fluid properties for Cyclic fluids that act as water for entities and the camera (in 26.3 they did
