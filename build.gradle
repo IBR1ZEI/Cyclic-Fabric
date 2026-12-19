@@ -42,6 +42,13 @@ repositories {
 	}
 }
 
+// REI compat is optional: with rei_version empty (no REI build for this Minecraft version yet) compat/rei, the REI
+// test check and the REI entrypoints in fabric.mod.json are left out of the build.
+def reiEnabled = !project.rei_version.trim().isEmpty()
+if (!reiEnabled) {
+	sourceSets.main.java.exclude "com/lothrazar/cyclic/compat/rei/**"
+}
+
 loom {
 	accessWidenerPath = file("src/main/resources/cyclic.classtweaker")
 	mods {
@@ -59,6 +66,9 @@ fabricApi {
 		modId = "cyclic-tests"
 		eula = true // accepts the Minecraft EULA for the test run directories
 	}
+}
+if (!reiEnabled) {
+	sourceSets.gametest.java.exclude "com/lothrazar/cyclic/test/client/compat/ReiCheck.java"
 }
 
 // Run a subset of the game tests instead of all of them:
@@ -96,16 +106,20 @@ dependencies {
 	// Patchouli is data-only (book.json + entries, the recipe has a load condition). It has no 26.3 build yet
 	// (Modrinth latest is 26.1-94-beta), so it is not run in dev; put this back when one is released:
 	// localRuntime "maven.modrinth:patchouli:${project.patchouli_version}"
-	compileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}"
-	compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:${project.rei_version}"
-	compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
-	compileOnly("dev.architectury:architectury-fabric:22.0.3") { transitive = false }
-	if (project.findProperty("rei_runtime") == "true") {
+	if (reiEnabled) {
+		compileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}"
+		compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:${project.rei_version}"
+		compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
+		compileOnly("dev.architectury:architectury-fabric:22.0.3") { transitive = false }
+	}
+	if (reiEnabled && project.findProperty("rei_runtime") == "true") {
 		// REI and JEI both show recipes; run REI only when asked: gradlew runClient -Prei_runtime=true
 		localRuntime "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
 	}
 	else {
 		localRuntime "mezz.jei:jei-${project.jei_mc_version}-fabric:${project.jei_version}"
+		// JEI asks for 0.7.3, which only runs on 26.4 itself; newer builds accept 26.4.x
+		localRuntime "net.mezzdev.config:mezz_config-${project.jei_mc_version}-fabric:${project.mezz_config_version}"
 	}
 }
 
@@ -114,8 +128,19 @@ processResources {
 	def mcDependency = project.mc_dependency
 	inputs.property "version", version
 	inputs.property "mcDependency", mcDependency
+	inputs.property "reiEnabled", reiEnabled
 	filesMatching("fabric.mod.json") {
 		expand "version": version, "mc_dependency": mcDependency
+	}
+	if (!reiEnabled) {
+		// drop the REI entrypoints, their classes are not built
+		def destination = destinationDir
+		doLast {
+			def file = new File(destination, "fabric.mod.json")
+			def json = new groovy.json.JsonSlurper().parse(file)
+			json.entrypoints.keySet().removeAll(["rei_common", "rei_client"])
+			file.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json)), "UTF-8")
+		}
 	}
 }
 
@@ -151,6 +176,9 @@ publishMods {
 		client = true
 		server = true
 		requires("fabric-api")
-		optional("jei", "roughly-enough-items", "patchouli")
+		optional("jei", "patchouli")
+		if (reiEnabled) {
+			optional("roughly-enough-items")
+		}
 	}
 }

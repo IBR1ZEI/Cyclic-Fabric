@@ -18,7 +18,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -40,7 +40,7 @@ public class BlockMagnetPanel extends BlockCyclic implements SimpleWaterloggedBl
   protected static final VoxelShape AABB = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 0.5D, 15.0D);
 
   public BlockMagnetPanel(Properties properties) {
-    super(properties.strength(1.8F).sound(SoundType.METAL).noOcclusion().noCollision());
+    super(properties.strength(1.8F).sound(BlockSoundSets.METAL).noOcclusion().noCollision());
     registerDefaultState(defaultBlockState().setValue(WATERLOGGED, false).setValue(LIT, true));
   }
 
@@ -98,13 +98,13 @@ public class BlockMagnetPanel extends BlockCyclic implements SimpleWaterloggedBl
   @Override
   public BlockState getStateForPlacement(BlockPlaceContext context) {
     return super.getStateForPlacement(context)
-        .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
+        .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).isSourceOfType(Fluids.WATER));
   }
 
   @Override
   @SuppressWarnings("deprecation")
   public FluidState getFluidState(BlockState state) {
-    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
   }
 
   @Override

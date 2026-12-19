@@ -53,12 +53,14 @@ public class ScreenShapedata extends ScreenBase<ContainerShapedata> {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
-    super.extractRenderState(ms, mouseX, mouseY, partialTicks);
+  public void extractRenderState(GuiGraphicsExtractor ms) {
+    super.extractRenderState(ms);
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor ms, int mouseX, int mouseY) {
+  protected void extractLabels(GuiGraphicsExtractor ms) {
+    int mouseX = ms.mouseX();
+    int mouseY = ms.mouseY();
     this.drawButtonTooltips(ms, mouseX, mouseY);
 
     btnRender.onValueUpdate(menu.tile);
@@ -69,7 +71,7 @@ public class ScreenShapedata extends ScreenBase<ContainerShapedata> {
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
+  public void extractBackground(GuiGraphicsExtractor ms) {
     this.drawBackground(ms, TextureRegistry.INVENTORY);
     this.drawSlot(ms, 8, 28 + 18, TextureRegistry.SLOT_GPS, 18);
     this.drawSlot(ms, 8 + 18, 28, TextureRegistry.SLOT_GPS, 18);

@@ -34,8 +34,7 @@ public class FluidBiomassHolder {
               .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
               .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
 
-  public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> STILL = FluidRegistry.FLUID.register(ID, () -> new BaseFlowingFluid.Source(makeProperties()));
-  public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> FLOWING = FluidRegistry.FLUID.register(ID + "_flowing", () -> new BaseFlowingFluid.Flowing(makeProperties()));
+  public static final DeferredHolder<Fluid, BaseFlowingFluid> STILL = FluidRegistry.FLUID.register(ID, () -> new BaseFlowingFluid(makeProperties()));
 
   public static final DeferredBlock<GenericFluidBlock> BLOCK = BlockRegistry.BLOCKS.registerBlock(ID + "_block",
       props -> new GenericFluidBlock(STILL, props.liquid().replaceable().noCollision().strength(100.0F).noLootTable(),
@@ -49,8 +48,7 @@ public class FluidBiomassHolder {
       props -> new BucketItemFlib(STILL.get(), props));
 
   private static BaseFlowingFluid.Properties makeProperties() {
-    return new BaseFlowingFluid.Properties(TYPE, STILL, FLOWING)
-        .bucket(() -> BUCKET.get())
+    return new BaseFlowingFluid.Properties(TYPE, FluidRegistry.waterLikeProperties(ID))
         .block(() -> BLOCK.get());
   }
 }

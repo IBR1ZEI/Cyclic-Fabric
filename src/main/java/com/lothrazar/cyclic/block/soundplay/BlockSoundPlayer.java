@@ -4,7 +4,7 @@ import com.lothrazar.cyclic.block.BlockCyclic;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -18,7 +18,7 @@ public class BlockSoundPlayer extends BlockCyclic {
   public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
   public BlockSoundPlayer(Properties properties) {
-    super(properties.strength(1F).sound(SoundType.SCAFFOLDING));
+    super(properties.strength(1F).sound(BlockSoundSets.SCAFFOLDING));
     this.setHasGui();
   }
 

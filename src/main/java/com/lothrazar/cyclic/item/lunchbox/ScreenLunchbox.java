@@ -25,12 +25,12 @@ public class ScreenLunchbox extends ScreenBase<ContainerLunchbox> {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
-    super.extractRenderState(ms, mouseX, mouseY, partialTicks);
+  public void extractRenderState(GuiGraphicsExtractor ms) {
+    super.extractRenderState(ms);
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor ms, int x, int y, float partialTicks) {
+  public void extractBackground(GuiGraphicsExtractor ms) {
     this.drawBackground(ms, TextureRegistry.INVENTORY);
     for (int colPos = 0; colPos < ItemLunchbox.SLOTS; colPos++) {
       this.drawSlot(ms, 25 + colPos * Const.SQ, 35);

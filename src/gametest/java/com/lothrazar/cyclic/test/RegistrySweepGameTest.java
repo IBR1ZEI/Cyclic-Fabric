@@ -14,9 +14,7 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -104,7 +102,7 @@ public class RegistrySweepGameTest {
           if (level.getServer().reloadableRegistries().getLootTable(lootKey.get()) == LootTable.EMPTY) {
             throw new AssertionError("missing loot table " + lootKey.get().identifier());
           }
-          Block.getDrops(level.getBlockState(pos), level, pos, level.getBlockEntity(pos));
+          Block.getDrops(level.getBlockState(pos), level, pos, level.getBlockEntity(pos), null, ItemStack.EMPTY);
         }
       });
       level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
@@ -228,7 +226,6 @@ public class RegistrySweepGameTest {
     MinecraftServer server = helper.getLevel().getServer();
     RegistryAccess registries = server.registryAccess();
     RegistryOps<JsonElement> ops = registries.createSerializationContext(JsonOps.INSTANCE);
-    RegistryOps.RegistryInfoLookup lookup = infoLookup(registries);
     Map<Identifier, Resource> files = server.getResourceManager().listResources("recipe",
         file -> file.getNamespace().equals(MODID) && file.getPath().endsWith(".json"));
     List<String> errors = new ArrayList<>();
@@ -245,7 +242,7 @@ public class RegistrySweepGameTest {
         JsonElement conditions = json.getAsJsonObject().get(ResourceConditions.CONDITIONS_KEY);
         if (conditions != null) {
           List<ResourceCondition> list = ResourceCondition.LIST_CODEC.parse(ops, conditions).getOrThrow();
-          shouldLoad[0] = list.stream().allMatch(c -> c.test(lookup));
+          shouldLoad[0] = list.stream().allMatch(c -> c.test(registries));
         }
         boolean loaded = server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, recipeId)).isPresent();
         if (shouldLoad[0] && !loaded) {
@@ -263,18 +260,6 @@ public class RegistrySweepGameTest {
       errors.add("no recipe files found in data/cyclic/recipe");
     }
     finish(helper, "recipes (" + files.size() + " files)", expected, errors);
-  }
-
-  private static RegistryOps.RegistryInfoLookup infoLookup(HolderLookup.Provider registries) {
-    return new RegistryOps.RegistryInfoLookup() {
-
-      @Override
-      @SuppressWarnings({ "unchecked", "rawtypes" })
-      public <T> Optional<HolderGetter<T>> lookup(ResourceKey<? extends Registry<? extends T>> key) {
-        // 26.3: RegistryInfoLookup returns the HolderGetter directly (RegistryOps.RegistryInfo is gone)
-        return (Optional) registries.lookup(key);
-      }
-    };
   }
 
   private interface Check {

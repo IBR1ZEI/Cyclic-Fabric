@@ -5,7 +5,6 @@ import com.lothrazar.cyclic.fluid.block.SlimeFluidBlock;
 import com.lothrazar.cyclic.registry.BlockRegistry;
 import com.lothrazar.cyclic.registry.FluidRegistry;
 import com.lothrazar.cyclic.registry.ItemRegistry;
-import com.lothrazar.library.fluid.ConfigurableFlowingFluid;
 import com.lothrazar.library.item.BucketItemFlib;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -32,10 +31,7 @@ public class FluidSlimeHolder {
               .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
               .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
 
-  public static final DeferredHolder<Fluid, ConfigurableFlowingFluid.Source> STILL = FluidRegistry.FLUID.register(ID,
-      () -> new ConfigurableFlowingFluid.Source(makeProperties(), 1, 6));
-  public static final DeferredHolder<Fluid, ConfigurableFlowingFluid.Flowing> FLOWING = FluidRegistry.FLUID.register(ID + "_flowing",
-      () -> new ConfigurableFlowingFluid.Flowing(makeProperties(), 1, 2));
+  public static final DeferredHolder<Fluid, BaseFlowingFluid> STILL = FluidRegistry.FLUID.register(ID, () -> new BaseFlowingFluid(makeProperties()));
 
   public static final DeferredBlock<SlimeFluidBlock> BLOCK = BlockRegistry.BLOCKS.registerBlock(ID + "_block",
       props -> new SlimeFluidBlock(STILL, props.liquid().strength(100.0F).noLootTable().bounceRestitution(1.0F)));
@@ -44,8 +40,8 @@ public class FluidSlimeHolder {
       props -> new BucketItemFlib(STILL.get(), props));
 
   private static BaseFlowingFluid.Properties makeProperties() {
-    return new BaseFlowingFluid.Properties(TYPE, STILL, FLOWING)
-        .bucket(() -> BUCKET.get())
+    return new BaseFlowingFluid.Properties(TYPE, FluidRegistry.noEntityPhysicsProperties(ID))
+        .spread(1, 6, 1, 2)
         .block(() -> BLOCK.get())
         .tickRate(30); //slow - same tick rate as lava
   }

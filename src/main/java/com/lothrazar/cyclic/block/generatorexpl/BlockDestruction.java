@@ -38,13 +38,13 @@ public class BlockDestruction extends BlockCyclic implements SimpleWaterloggedBl
   @Override
   public BlockState getStateForPlacement(BlockPlaceContext context) {
     return super.getStateForPlacement(context)
-        .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
+        .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).isSourceOfType(Fluids.WATER));
   }
 
   @Override
   @SuppressWarnings("deprecation")
   public FluidState getFluidState(BlockState state) {
-    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
   }
 
   @Override

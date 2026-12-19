@@ -30,10 +30,9 @@ public class BlockUtil {
    */
   @SuppressWarnings("deprecation")
   public static Block.Properties wrap(Block.Properties propIn, Block blockIn, Identifier id) {
-    return propIn
-        .setId(ResourceKey.create(Registries.BLOCK, id))
-        .sound(blockIn.soundType)
-        .strength(blockIn.defaultBlockState().destroySpeed); // TODO: maybe  blockIn.defaultDestroyTime()
+    propIn.setId(ResourceKey.create(Registries.BLOCK, id));
+    blockIn.defaultBlockState().getSounds().ifPresentOrElse(propIn::sound, propIn::noSound);
+    return propIn.strength(blockIn.defaultBlockState().destroySpeed); // TODO: maybe  blockIn.defaultDestroyTime()
 
   }
 

@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.item.equipment;
 
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import java.util.List;
 import java.util.Optional;
 import com.lothrazar.cyclic.ModCyclic;
@@ -14,7 +15,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.component.BlocksAttacks;
-import net.minecraft.core.dispenser.EquipmentDispenseItemBehavior;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
@@ -27,7 +27,6 @@ import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DispenserBlock;
 import com.lothrazar.cyclic.lib.config.ModConfigSpec;
 
 
@@ -53,6 +52,7 @@ public class ShieldCyclicItem extends ItemBaseCyclic {
    */
   public ShieldCyclicItem(Properties properties, ShieldType type) {
     super(applyRepairMaterial(properties, type).equippableUnswappable(EquipmentSlot.OFFHAND)
+        .dispensed(DispenseBehaviorIds.EQUIPMENT)
         // 26.1: blocking is driven by this component; values copied from vanilla Items.SHIELD
         .delayedComponent(DataComponents.BLOCKS_ATTACKS, context -> new BlocksAttacks(0.25F, 1.0F,
             List.of(new BlocksAttacks.DamageReduction(90.0F, Optional.empty(), 0.0F, 1.0F)),
@@ -61,7 +61,6 @@ public class ShieldCyclicItem extends ItemBaseCyclic {
             Optional.of(SoundEvents.SHIELD_BLOCK), Optional.of(SoundEvents.SHIELD_BREAK)))
         .component(DataComponents.BREAK_SOUND, SoundEvents.SHIELD_BREAK));
     this.type = type;
-    DispenserBlock.registerBehavior(this, EquipmentDispenseItemBehavior.INSTANCE);
   }
 
   //isValidRepairItem is gone - repair matching is now configured on Item.Properties via .repairable(...)

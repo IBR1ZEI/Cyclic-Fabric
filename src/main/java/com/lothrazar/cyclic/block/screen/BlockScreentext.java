@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -18,7 +18,7 @@ import net.minecraft.world.level.material.FluidState;
 public class BlockScreentext extends BlockCyclic {
 
   public BlockScreentext(Properties properties) {
-    super(properties.strength(1.8F).sound(SoundType.ANVIL).noOcclusion());
+    super(properties.strength(1.8F).sound(BlockSoundSets.ANVIL).noOcclusion());
     this.setHasGui();
   }
 

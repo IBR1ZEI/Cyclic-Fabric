@@ -1,14 +1,9 @@
 package com.lothrazar.library.render.type;
 
 import com.lothrazar.library.FutureLibMod;
-import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.resources.Identifier;
 import com.lothrazar.cyclic.lib.client.event.RegisterRenderPipelinesEvent;
 
 /**
@@ -24,23 +19,15 @@ import com.lothrazar.cyclic.lib.client.event.RegisterRenderPipelinesEvent;
  */
 public class FluidTankRenderType {
 
-  // 26.2: vanilla's world text pipeline is WORLD_TEXT_SNIPPET + core/text (core/rendertype_text was renamed);
-  // samplers are declared by the snippet's bind group layouts (SAMPLER0, SAMPLER2), not withSampler.
-  private static final RenderPipeline RESIZABLE_PIPELINE = RenderPipeline.builder(RenderPipelines.WORLD_TEXT_SNIPPET)
-      .withLocation(Identifier.fromNamespaceAndPath(FutureLibMod.MODID, "pipeline/fluidtank_resizable"))
-      .withVertexShader("core/text")
-      .withFragmentShader("core/text")
-      // 26.3: snippets no longer carry a color target; TEXT_SNIPPET and LINES_SNIPPET gave TRANSLUCENT in 26.2
-      .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-      .build();
+  private static final TransparentPipeline RESIZABLE_PIPELINE = TransparentPipeline.depthTested("fluidtank_resizable", TransparentPipeline::worldText, BlendFunction.TRANSLUCENT);
 
   public static final RenderType RESIZABLE = RenderType.create(FutureLibMod.MODID + ":resizable_cuboid",
-      RenderSetup.builder(RESIZABLE_PIPELINE)
+      RESIZABLE_PIPELINE.setup()
           .withTexture("Sampler0", TextureAtlas.LOCATION_BLOCKS)
           .useLightmap()
           .createRenderSetup());
 
   public static void registerPipelines(RegisterRenderPipelinesEvent event) {
-    event.registerPipeline(RESIZABLE_PIPELINE);
+    RESIZABLE_PIPELINE.register(event);
   }
 }

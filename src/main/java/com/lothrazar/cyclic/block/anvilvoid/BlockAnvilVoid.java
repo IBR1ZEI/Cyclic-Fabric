@@ -12,7 +12,7 @@ import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -27,7 +27,7 @@ public class BlockAnvilVoid extends BlockCyclic {
 
   //copy from anvilblock 
   public BlockAnvilVoid(Properties properties) {
-    super(properties.strength(1.8F).sound(SoundType.ANVIL));
+    super(properties.strength(1.8F).sound(BlockSoundSets.ANVIL));
     this.setHasGui();
   }
 

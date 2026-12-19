@@ -89,19 +89,21 @@ public class ScreenLaser extends ScreenBase<ContainerLaser> {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
-    super.extractRenderState(ms, mouseX, mouseY, partialTicks);
+  public void extractRenderState(GuiGraphicsExtractor ms) {
+    super.extractRenderState(ms);
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor ms, int mouseX, int mouseY) {
+  protected void extractLabels(GuiGraphicsExtractor ms) {
+    int mouseX = ms.mouseX();
+    int mouseY = ms.mouseY();
     this.drawButtonTooltips(ms, mouseX, mouseY);
     this.drawName(ms, title.getString());
     btnRedstone.onValueUpdate(menu.tile);
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
+  public void extractBackground(GuiGraphicsExtractor ms) {
     this.drawBackground(ms, TextureRegistry.INVENTORY_LARGE_PLAIN);
     this.drawSlot(ms, 151, 7, TextureRegistry.SLOT_GPS, 18);
     btnX.setMessage(ChatUtil.ilang("button.offsetblock.name" +

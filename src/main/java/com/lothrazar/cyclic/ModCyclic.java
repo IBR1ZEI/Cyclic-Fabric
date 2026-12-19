@@ -50,7 +50,7 @@ public class ModCyclic implements ModInitializer {
     NeoForge.EVENT_BUS.register(new CommandRegistry());
     SoundRegistry.SOUND_EVENTS.register();
     FluidRegistry.FLUID_TYPES.register();
-    FluidRegistry.FLUID.register();
+    FluidRegistry.registerFluids();
     BlockRegistry.BLOCKS.register();
     ItemRegistry.ITEMS.register();
     TileRegistry.TILES.register();

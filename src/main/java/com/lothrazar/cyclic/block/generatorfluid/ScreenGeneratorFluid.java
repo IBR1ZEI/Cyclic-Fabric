@@ -51,8 +51,10 @@ public class ScreenGeneratorFluid extends ScreenBase<ContainerGeneratorFluid> {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor gg, int mouseX, int mouseY, float partialTicks) {
-    super.extractRenderState(gg, mouseX, mouseY, partialTicks);
+  public void extractRenderState(GuiGraphicsExtractor gg) {
+    int mouseX = gg.mouseX();
+    int mouseY = gg.mouseY();
+    super.extractRenderState(gg);
     energy.renderHoveredToolTip(gg, mouseX, mouseY, menu.tile.getEnergy());
     progress.renderHoveredToolTip(gg, mouseX, mouseY, menu.tile.getField(TileGeneratorFluid.Fields.TIMER.ordinal()));
     btnRedstone.onValueUpdate(menu.tile);
@@ -73,7 +75,9 @@ public class ScreenGeneratorFluid extends ScreenBase<ContainerGeneratorFluid> {
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor ms, int mouseX, int mouseY) {
+  protected void extractLabels(GuiGraphicsExtractor ms) {
+    int mouseX = ms.mouseX();
+    int mouseY = ms.mouseY();
     this.drawButtonTooltips(ms, mouseX, mouseY);
     this.drawName(ms, this.title.getString());
     int fld = TileGeneratorFluid.Fields.FLOWING.ordinal();
@@ -82,7 +86,7 @@ public class ScreenGeneratorFluid extends ScreenBase<ContainerGeneratorFluid> {
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor gg, int mouseX, int mouseY, float partialTicks) {
+  public void extractBackground(GuiGraphicsExtractor gg) {
     this.drawBackground(gg, TextureRegistry.INVENTORY);
     energy.draw(gg, menu.tile.getEnergy());
     progress.max = menu.tile.getField(TileGeneratorFluid.Fields.BURNMAX.ordinal());

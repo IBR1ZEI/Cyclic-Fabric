@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 public class BlockWaxedRedstone extends BlockCyclic {
 
   public BlockWaxedRedstone(Properties properties) {
-    super(properties.strength(4.0F, 5.0F).sound(SoundType.METAL).isRedstoneConductor(BlockCyclic::never));
+    super(properties.strength(4.0F, 5.0F).sound(BlockSoundSets.METAL).isRedstoneConductor(BlockCyclic::never));
   }
 
   @Override

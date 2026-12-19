@@ -16,7 +16,12 @@ public class SlotItemHandler extends Slot {
   private final int slotIndex;
 
   public SlotItemHandler(IItemHandler itemHandler, int index, int xPosition, int yPosition) {
-    super(EMPTY_INVENTORY, index, xPosition, yPosition);
+    this(itemHandler, index, xPosition, yPosition, Slot.Section.CONTAINER);
+  }
+
+  /** 26.4: the section groups slots for keyboard navigation and narration */
+  public SlotItemHandler(IItemHandler itemHandler, int index, int xPosition, int yPosition, Slot.Section section) {
+    super(EMPTY_INVENTORY, index, xPosition, yPosition, section);
     this.itemHandler = itemHandler;
     this.slotIndex = index;
   }

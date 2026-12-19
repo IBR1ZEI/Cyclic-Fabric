@@ -12,7 +12,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -27,7 +27,7 @@ public class BlockCrate extends BlockCyclic {
   private static final String NBTCRATE = "crate";
 
   public BlockCrate(Properties properties) {
-    super(properties.strength(1.1F, 3600000.0F).sound(SoundType.STONE));
+    super(properties.strength(1.1F, 3600000.0F).sound(BlockSoundSets.STONE));
     this.setHasGui();
   }
 

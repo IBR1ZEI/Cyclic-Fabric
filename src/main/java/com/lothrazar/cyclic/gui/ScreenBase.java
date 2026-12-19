@@ -11,7 +11,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -33,15 +33,15 @@ public abstract class ScreenBase<T extends AbstractContainerMenu> extends Abstra
   protected void drawBackground(GuiGraphicsExtractor ms, Identifier gui) {
     int relX = (this.width - this.imageWidth) / 2;
     int relY = (this.height - this.imageHeight) / 2;
-    ms.blit(RenderPipelines.GUI_TEXTURED, gui, relX, relY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+    ms.blit(GuiPipeline.TEXTURED, gui, relX, relY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
   }
 
   @Override
   public boolean keyPressed(KeyEvent event) {
     for (GuiEventListener btn : this.children()) {
       Minecraft mc = Minecraft.getInstance();
-      int mouseX = (int) (mc.mouseHandler.xpos() * mc.getWindow().getGuiScaledWidth() / mc.getWindow().getScreenWidth());
-      int mouseY = (int) (mc.mouseHandler.ypos() * mc.getWindow().getGuiScaledHeight() / mc.getWindow().getScreenHeight());
+      int mouseX = (int) mc.mouseHandler.getScaledXPos(mc.getWindow());
+      int mouseY = (int) mc.mouseHandler.getScaledYPos(mc.getWindow());
       if (btn instanceof GuiSliderInteger && btn.isMouseOver(mouseX, mouseY)) {
         return btn.keyPressed(event);
       }
@@ -64,7 +64,7 @@ public abstract class ScreenBase<T extends AbstractContainerMenu> extends Abstra
   }
 
   protected void drawSlot(GuiGraphicsExtractor ms, int x, int y, Identifier texture, int size) {
-    ms.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos + x, topPos + y, 0, 0, size, size, size, size);
+    ms.blit(GuiPipeline.TEXTURED, texture, leftPos + x, topPos + y, 0, 0, size, size, size, size);
   }
 
   protected void drawSlot(GuiGraphicsExtractor ms, int x, int y) {

@@ -59,13 +59,17 @@ public class ScreenHarvester extends ScreenBase<ContainerHarvester> {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
-    super.extractRenderState(ms, mouseX, mouseY, partialTicks);
+  public void extractRenderState(GuiGraphicsExtractor ms) {
+    int mouseX = ms.mouseX();
+    int mouseY = ms.mouseY();
+    super.extractRenderState(ms);
     energy.renderHoveredToolTip(ms, mouseX, mouseY, menu.tile.getEnergy());
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor ms, int mouseX, int mouseY) {
+  protected void extractLabels(GuiGraphicsExtractor ms) {
+    int mouseX = ms.mouseX();
+    int mouseY = ms.mouseY();
     btnRedstone.onValueUpdate(menu.tile);
     btnRender.onValueUpdate(menu.tile);
     btnDirection.onValueUpdate(menu.tile);
@@ -73,11 +77,11 @@ public class ScreenHarvester extends ScreenBase<ContainerHarvester> {
     size.setTooltip("cyclic.screen.size" + menu.tile.getField(size.getField()));
     this.drawButtonTooltips(ms, mouseX, mouseY);
     this.drawName(ms, title.getString());
-    btnDirection.visible = !menu.tile.getBlockStateVertical();
+    btnDirection.setVisible(!menu.tile.getBlockStateVertical());
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor ms, int mouseX, int mouseY, float partialTicks) {
+  public void extractBackground(GuiGraphicsExtractor ms) {
     this.drawBackground(ms, TextureRegistry.INVENTORY);
     energy.draw(ms, menu.tile.getEnergy());
   }

@@ -6,7 +6,7 @@ import java.util.List;
 import com.lothrazar.library.FutureLibMod;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -39,9 +39,9 @@ public class EnergyBar {
     }
     int relX = guiLeft + x;
     int relY = guiTop + y;
-    gg.blit(RenderPipelines.GUI_TEXTURED, ENERGY_BAR, relX, relY, 16, 0, width, getHeight(), 32, getHeight());
+    gg.blit(GuiPipeline.TEXTURED, ENERGY_BAR, relX, relY, 16, 0, width, getHeight(), 32, getHeight());
     final float pct = Math.min(energ / capacity, 1.0F);
-    gg.blit(RenderPipelines.GUI_TEXTURED, ENERGY_BAR, relX, relY, 0, 0, width, getHeight() - (int) (getHeight() * pct), 32, getHeight());
+    gg.blit(GuiPipeline.TEXTURED, ENERGY_BAR, relX, relY, 0, 0, width, getHeight() - (int) (getHeight() * pct), 32, getHeight());
   }
 
   public void renderHoveredToolTip(GuiGraphicsExtractor ms, int mouseX, int mouseY, int energ) {

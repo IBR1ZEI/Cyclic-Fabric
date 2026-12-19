@@ -1,17 +1,12 @@
 package com.lothrazar.library.render.type;
 
-import java.util.Optional;
 import com.lothrazar.library.FutureLibMod;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
-import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.DepthStencilState;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import com.mojang.renderpearl.api.pipeline.CompareOp;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.Identifier;
@@ -30,65 +25,46 @@ public class FakeBlockRenderTypes {
 
   public static final Identifier BEAM = Identifier.fromNamespaceAndPath(FutureLibMod.MODID, "textures/effect/beam.png");
 
-  // 26.2: vanilla's world text pipeline is WORLD_TEXT_SNIPPET + core/text (core/rendertype_text was renamed);
-  // samplers are declared by the snippet's bind group layouts (SAMPLER0, SAMPLER2), not withSampler.
-  private static final RenderPipeline BEAM_PIPELINE = RenderPipeline.builder(RenderPipelines.WORLD_TEXT_SNIPPET)
-      .withLocation(Identifier.fromNamespaceAndPath(FutureLibMod.MODID, "pipeline/fakeblock_beam"))
-      .withVertexShader("core/text")
-      .withFragmentShader("core/text")
-      .withCull(false)
-      .withDepthStencilState(Optional.empty())
-      // 26.3: snippets no longer carry a color target; TEXT_SNIPPET and LINES_SNIPPET gave TRANSLUCENT in 26.2
-      .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-      .build();
+  private static final TransparentPipeline BEAM_PIPELINE = TransparentPipeline.noDepth("fakeblock_beam", () -> TransparentPipeline.worldText().withCull(false), BlendFunction.TRANSLUCENT);
 
   public static final RenderType LASER_MAIN_BEAM = RenderType.create("flib:mininglasermainbeam",
-      RenderSetup.builder(BEAM_PIPELINE)
+      BEAM_PIPELINE.setup()
           .withTexture("Sampler0", BEAM)
           .useLightmap() // 26.2: core/text samples the lightmap, so its bind group must be filled
           .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
           .createRenderSetup());
 
-  private static final RenderPipeline FAKE_BLOCK_PIPELINE = RenderPipeline.builder(RenderPipelines.WORLD_TEXT_SNIPPET)
-      .withLocation(Identifier.fromNamespaceAndPath(FutureLibMod.MODID, "pipeline/fakeblock"))
-      .withVertexShader("core/text")
-      .withFragmentShader("core/text")
-      .withColorTargetState(new ColorTargetState(BlendFunction.ADDITIVE))
-      .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, true))
-      .build();
+  private static final TransparentPipeline FAKE_BLOCK_PIPELINE = TransparentPipeline.alwaysPass("fakeblock", TransparentPipeline::worldText, BlendFunction.ADDITIVE);
 
   /**
    * used by TESR that render blocks with textures Shape builder, ghostsoundmuffler, render light camo.
    */
   public static final RenderType FAKE_BLOCK = RenderType.create("flib:fakeblock",
-      RenderSetup.builder(FAKE_BLOCK_PIPELINE)
+      FAKE_BLOCK_PIPELINE.setup()
           .withTexture("Sampler0", TextureAtlas.LOCATION_BLOCKS)
           .useLightmap() // 26.2: core/text samples the lightmap, so its bind group must be filled
           .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
           .createRenderSetup());
 
-  private static final RenderPipeline SOLID_COLOUR_PIPELINE = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
-      .withLocation(Identifier.fromNamespaceAndPath(FutureLibMod.MODID, "pipeline/solid_colour"))
-      .withVertexShader("core/position_color")
-      .withFragmentShader("core/position_color")
-      .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
-      .withPrimitiveTopology(PrimitiveTopology.QUADS)
-      .withColorTargetState(new ColorTargetState(BlendFunction.ADDITIVE))
-      .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, true))
-      // Unlike this file's other pipelines (BEAM/FAKE_BLOCK/LASER all disable culling), this one
-      // never set an explicit cull state. renderCube()'s 6 hand-authored quad faces are only
-      // correctly wound for some of the 6 faces, so with default backface culling active, half the
-      // cube gets culled depending on view angle - showing as disconnected slabs instead of one
-      // solid box. Disabling culling here is the low-risk fix instead of re-winding every face.
-      .withCull(false)
-      .build();
+  private static final TransparentPipeline SOLID_COLOUR_PIPELINE = TransparentPipeline.alwaysPass("solid_colour", FakeBlockRenderTypes::solidColour, BlendFunction.ADDITIVE);
+
+  // No culling: renderCube()'s 6 hand-authored quad faces are only correctly wound for some of them, so backface
+  // culling would show disconnected slabs instead of one solid box.
+  private static RenderPipeline.Builder solidColour() {
+    return RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
+        .withVertexShader("core/position_color")
+        .withFragmentShader("core/position_color")
+        .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+        .withPrimitiveTopology(PrimitiveTopology.QUADS)
+        .withCull(false);
+  }
 
   /**
    * used by EventRender -> RenderWorldLastEvent by most held items that pick locations, such as cyclic:location_data
    * 26.1 port note: do NOT use setOutputTarget(ITEM_ENTITY_TARGET)
    */
   public static final RenderType TRANSPARENT_COLOUR = RenderType.create("flib:transparentcolour",
-      RenderSetup.builder(SOLID_COLOUR_PIPELINE)
+      SOLID_COLOUR_PIPELINE.setup()
           .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
           .createRenderSetup());
 
@@ -96,30 +72,25 @@ public class FakeBlockRenderTypes {
    * used by most blocks that select blocks such as cyclic:forester, cyclic:harvester, cyclic:miner in TESRs
    */
   public static final RenderType SOLID_COLOUR = RenderType.create("flib:solidcolour",
-      RenderSetup.builder(SOLID_COLOUR_PIPELINE)
+      SOLID_COLOUR_PIPELINE.setup()
           .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
           .createRenderSetup());
 
-  // Like RenderPipelines.LINES_SNIPPET, but with depth testing disabled so the outline is always visible.
-  private static final RenderPipeline NO_DEPTH_LINES_PIPELINE = RenderPipeline.builder(RenderPipelines.LINES_SNIPPET)
-      .withLocation(Identifier.fromNamespaceAndPath(FutureLibMod.MODID, "pipeline/tomb_lines"))
-      .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, true))
-      // 26.3: snippets no longer carry a color target; TEXT_SNIPPET and LINES_SNIPPET gave TRANSLUCENT in 26.2
-      .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-      .build();
+  // Like the vanilla lines pipeline, but with depth testing disabled so the outline is always visible.
+  private static final TransparentPipeline NO_DEPTH_LINES_PIPELINE = TransparentPipeline.alwaysPass("tomb_lines", TransparentPipeline::lines, BlendFunction.TRANSLUCENT);
 
   /**
    * Used by cyclic:prospector
    */
   public static final RenderType TOMB_LINES = RenderType.create("flib:tomb_lines",
-      RenderSetup.builder(NO_DEPTH_LINES_PIPELINE)
+      NO_DEPTH_LINES_PIPELINE.setup()
           .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
           .createRenderSetup());
 
   public static void registerPipelines(RegisterRenderPipelinesEvent event) {
-    event.registerPipeline(BEAM_PIPELINE);
-    event.registerPipeline(FAKE_BLOCK_PIPELINE);
-    event.registerPipeline(SOLID_COLOUR_PIPELINE);
-    event.registerPipeline(NO_DEPTH_LINES_PIPELINE);
+    BEAM_PIPELINE.register(event);
+    FAKE_BLOCK_PIPELINE.register(event);
+    SOLID_COLOUR_PIPELINE.register(event);
+    NO_DEPTH_LINES_PIPELINE.register(event);
   }
 }

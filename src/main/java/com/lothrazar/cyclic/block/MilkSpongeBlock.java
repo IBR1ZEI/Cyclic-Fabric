@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.List;
@@ -14,7 +14,7 @@ import java.util.List;
 public class MilkSpongeBlock extends BlockCyclic {
 
   public MilkSpongeBlock(Properties properties) {
-    super(properties.randomTicks().strength(0.7F).sound(SoundType.GRASS));
+    super(properties.randomTicks().strength(0.7F).sound(BlockSoundSets.GRASS));
   }
 
   @Override

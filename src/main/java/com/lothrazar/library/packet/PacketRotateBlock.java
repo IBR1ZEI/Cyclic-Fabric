@@ -61,9 +61,8 @@ public class PacketRotateBlock extends PacketFlib implements CustomPacketPayload
       if (succ) {
         ItemStack itemStackHeld = player.getItemInHand(msg.hand);
         ItemStackUtil.damageItem(player, itemStackHeld);
-        if (level.getBlockState(msg.pos).getSoundType() != null) {
-          SoundUtil.playSoundFromServer(player, level.getBlockState(msg.pos).getSoundType().getPlaceSound(), 1F, 1F);
-        }
+        level.getBlockState(msg.pos).getSounds(level).placeSound()
+            .ifPresent(sound -> SoundUtil.playSoundFromServer(player, sound.value(), 1F, 1F));
       }
     });
   }

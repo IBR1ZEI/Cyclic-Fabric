@@ -10,12 +10,15 @@
       "com.lothrazar.cyclic.test.RegistrySweepGameTest",
       "com.lothrazar.cyclic.test.CableTransferGameTest",
       "com.lothrazar.cyclic.test.TrinketsGameTest",
-      "com.lothrazar.cyclic.test.FakePlayerGameTest"
+      "com.lothrazar.cyclic.test.FakePlayerGameTest",
+      "com.lothrazar.cyclic.test.FluidGameTest",
+      "com.lothrazar.cyclic.test.CommandGameTest"
     ],
     "fabric-client-gametest": [
       "com.lothrazar.cyclic.test.client.SmokeClientGameTest",
       "com.lothrazar.cyclic.test.client.ScreensClientGameTest",
       "com.lothrazar.cyclic.test.client.WorldRenderClientGameTest",
+      "com.lothrazar.cyclic.test.client.RenderTypesClientGameTest",
       "com.lothrazar.cyclic.test.client.RecipeViewerClientGameTest",
       "com.lothrazar.cyclic.test.client.MouseButtonsClientGameTest",
       "com.lothrazar.cyclic.test.client.TexturesClientGameTest"

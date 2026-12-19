@@ -58,7 +58,7 @@ public class IceWand extends ItemBaseCyclic {
     }
     if (spreadWaterFromCenter(context.getLevel(), pos.relative(side))) {
       //but the real sound
-      SoundUtil.playSound(player, Blocks.PACKED_ICE.defaultBlockState().getSoundType().getBreakSound());
+      Blocks.PACKED_ICE.defaultBlockState().getSounds(context.getLevel()).breakSound().ifPresent(sound -> SoundUtil.playSound(player, sound.value()));
       ItemStackUtil.damageItem(player, context.getItemInHand());
     }
     return super.useOn(context);

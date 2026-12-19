@@ -18,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -36,7 +36,7 @@ import net.minecraft.server.level.ServerLevel;
 public class BlockExpPylon extends BlockCyclic {
 
   public BlockExpPylon(Properties properties) {
-    super(properties.strength(1.8F).sound(SoundType.GLASS).noOcclusion());
+    super(properties.strength(1.8F).sound(BlockSoundSets.GLASS).noOcclusion());
     this.setHasGui();
     this.setHasFluidInteract();
   }

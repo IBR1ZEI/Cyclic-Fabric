@@ -63,7 +63,7 @@ public class BlockstatesUtil {
 
   public static int colFromState(BlockState state) {
     DyeColor colour = state.getValue(BlockFlib.COLOUR);
-    int col = colour.getMapColor().col | 0xFF000000;
+    int col = net.minecraft.world.level.material.MapColor.DYE_TO_DEFAULT_COLOR.pick(colour).col | 0xFF000000;
     return col;
   }
 }

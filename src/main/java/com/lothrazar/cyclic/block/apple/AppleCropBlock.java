@@ -11,7 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -41,7 +41,7 @@ public class AppleCropBlock extends BlockCyclic implements BonemealableBlock {
   boolean canBonemeal = true;
 
   public AppleCropBlock(Block.Properties builder, boolean canBonemeal) {
-    super(builder.noCollision().randomTicks().instabreak().sound(SoundType.CROP));
+    super(builder.noCollision().randomTicks().instabreak().sound(BlockSoundSets.CROP));
     this.canBonemeal = canBonemeal;
   }
 

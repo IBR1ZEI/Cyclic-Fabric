@@ -27,7 +27,7 @@ public class BlockScaffolding extends BlockCyclic {
   private boolean doesAutobreak = true;
 
   public BlockScaffolding(Properties properties, boolean autobreak) {
-    super(properties.strength(0.1F).randomTicks().noOcclusion().sound(SoundRegistry.scaffold()));
+    super(properties.strength(0.1F).randomTicks().noOcclusion().sound(SoundRegistry.SCAFFOLD));
     this.doesAutobreak = autobreak;
   }
 

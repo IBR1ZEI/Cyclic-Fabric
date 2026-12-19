@@ -18,6 +18,10 @@ public class DataTags {
   public static final TagKey<Fluid> BIOMASS = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.FLUID, Identifier.parse("c:biomass"));
   public static final TagKey<Fluid> MAGMA = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.FLUID, Identifier.parse("c:magma"));
   public static final TagKey<Fluid> SLIME = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.FLUID, Identifier.parse("c:slime"));
+  /** fluids entities treat as water (EntityFluidInteractionMixin) */
+  public static final TagKey<Fluid> ENTITY_WATER_PHYSICS = TagKey.create(Registries.FLUID, Identifier.parse("cyclic:entity_water_physics"));
+  /** fluids entities do not interact with (EntityFluidInteractionMixin) */
+  public static final TagKey<Fluid> NO_ENTITY_PHYSICS = TagKey.create(Registries.FLUID, Identifier.parse("cyclic:no_entity_physics"));
   public static final TagKey<Block> WITH_MATTOCK = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, Identifier.parse("minecraft:mineable/mattock"));
   public static final TagKey<Block> GLASS_DARK = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, Identifier.parse("c:glass/dark"));
   public static final TagKey<Block> PLANTS = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, Identifier.parse("c:plants"));

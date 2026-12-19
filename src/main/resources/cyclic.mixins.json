@@ -6,6 +6,7 @@
     "EntityPersistentDataMixin",
     "FarmlandBlockMixin",
     "LivingEntitySwimMixin",
+    "EntityFluidInteractionMixin",
     "EnchantmentMenuMixin",
     "ServerLevelTickMixin",
     "LivingEntityEventsMixin",

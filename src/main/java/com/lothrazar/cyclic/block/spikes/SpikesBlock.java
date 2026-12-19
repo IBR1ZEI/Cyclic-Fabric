@@ -158,7 +158,7 @@ public class SpikesBlock extends BlockCyclic implements SimpleWaterloggedBlock {
     BlockPos pos = context.getClickedPos();
     Direction facing = context.getClickedFace();
     boolean isSolid = worldIn.getBlockState(pos.relative(facing.getOpposite())).canOcclude();
-    BlockState state = this.defaultBlockState().setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
+    BlockState state = this.defaultBlockState().setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).isSourceOfType(Fluids.WATER));
     if (isSolid) {
       return state.setValue(BlockStateProperties.FACING, facing).setValue(ACTIVATED, false);
     }
@@ -170,7 +170,7 @@ public class SpikesBlock extends BlockCyclic implements SimpleWaterloggedBlock {
   @Override
   @SuppressWarnings("deprecation")
   public FluidState getFluidState(BlockState state) {
-    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
   }
 
   @Override

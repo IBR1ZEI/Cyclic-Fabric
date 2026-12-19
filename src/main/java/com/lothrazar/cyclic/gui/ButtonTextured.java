@@ -3,7 +3,7 @@ package com.lothrazar.cyclic.gui;
 import com.lothrazar.cyclic.registry.TextureRegistry;
 import com.lothrazar.library.core.IHasTooltip;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import com.lothrazar.cyclic.lib.client.ExtendedButton;
 
@@ -36,10 +36,10 @@ public class ButtonTextured extends ExtendedButton implements IHasTooltip {
   }
 
   @Override
-  public void extractContents(GuiGraphicsExtractor gg, int mouseX, int mouseY, float partial) {
-    super.extractContents(gg, mouseX, mouseY, partial);
+  public void extractContents(GuiGraphicsExtractor gg) {
+    super.extractContents(gg);
     if (textureId != null) {
-      gg.blit(RenderPipelines.GUI_TEXTURED, TextureRegistry.WIDGETS,
+      gg.blit(GuiPipeline.TEXTURED, TextureRegistry.WIDGETS,
           this.getX() + textureId.getOffsetX(), this.getY() + textureId.getOffsetY(),
           textureId.getX() + xOffset, textureId.getY() + yOffset,
           textureId.getWidth() - yOffset, textureId.getHeight() - yOffset, 256, 256);

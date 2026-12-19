@@ -87,7 +87,7 @@ public abstract class CharmBase extends ItemBaseToggle {
       MobEffectInstance eff = new MobEffectInstance(MobEffects.SLOW_FALLING, slowfallSeconds * Const.TICKS_PER_SEC, Const.Potions.I);
       living.addEffect(eff);
       ItemStackUtil.damageItem(living, stack);
-      SoundUtil.playSound(living, SoundEvents.LADDER_FALL);
+      SoundUtil.playSound(living, SoundEvents.LADDER.fallSound().orElseThrow().value());
     }
   }
 

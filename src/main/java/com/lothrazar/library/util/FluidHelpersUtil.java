@@ -10,6 +10,6 @@ public class FluidHelpersUtil {
    */
   @SuppressWarnings("deprecation")
   public static boolean matches(Fluid fluid, TagKey<Fluid> ft) {
-    return (ft != null && fluid != null && fluid.is(ft));
+    return (ft != null && fluid != null && fluid.builtInRegistryHolder().is(ft));
   }
 }

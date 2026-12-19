@@ -43,7 +43,7 @@ public class RenderForester implements BlockEntityRenderer<TileForester, RenderF
       RenderBlockUtils.submitOutline(submitNodeCollector, matrixStack, te.getBlockPos(), te.getShapeHollow(), 0.9F, ClientConfigCyclic.getColor(te));
     }
     else if (PreviewOutlineType.WIREFRAME.ordinal() == previewType) {
-      RenderBlockUtils.submitBoxes(submitNodeCollector, matrixStack, te.getBlockPos(), te.getShape());
+      RenderBlockUtils.submitBoxes(submitNodeCollector, matrixStack, te.getBlockPos(), te.getShapeHollow());
     }
   }
 

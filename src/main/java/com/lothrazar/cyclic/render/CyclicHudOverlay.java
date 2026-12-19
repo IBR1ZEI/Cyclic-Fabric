@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class CyclicHudOverlay {
 
-  public static final HudElement LAYER = (gg, deltaTracker) -> {
+  public static final HudElement LAYER = gg -> {
     Minecraft mc = Minecraft.getInstance();
     LocalPlayer player = mc.player;
     if (player == null || mc.gui.hud.isHidden()) {

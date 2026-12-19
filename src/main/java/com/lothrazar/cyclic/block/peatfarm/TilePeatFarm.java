@@ -217,8 +217,7 @@ public class TilePeatFarm extends TileBlockEntityCyclic implements MenuProvider 
         level.destroyBlock(target, true);
       }
       if ((level.isEmptyBlock(target)
-          || level.getFluidState(target).getType() == Fluids.WATER
-          || level.getFluidState(target).getType() == Fluids.FLOWING_WATER)
+          || level.getFluidState(target).is(Fluids.WATER))
           && level.setBlockAndUpdate(target, state)) {
         itemStack.shrink(1);
         return true;
