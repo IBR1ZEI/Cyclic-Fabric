@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -87,12 +88,13 @@ public abstract class LivingEntityEventsMixin {
     }
   }
 
-  @WrapOperation(method = "applyItemBlocking", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/component/BlocksAttacks;resolveBlockedDamage(Lnet/minecraft/world/damagesource/DamageSource;FD)F"))
-  private float cyclic$shieldBlock(net.minecraft.world.item.component.BlocksAttacks blocks, DamageSource source, float damage, double angle, Operation<Float> original) {
-    float blocked = original.call(blocks, source, damage, angle);
+  // 26.4: ordinal 0 only asks if a hit without damage (a snowball) is blocked; the event never covered those hits
+  @WrapOperation(method = "applyItemBlocking", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/component/BlocksAttacks;resolveBlockedDamage(Lnet/minecraft/world/damagesource/DamageSource;FD)Ljava/util/Optional;", ordinal = 1))
+  private Optional<Float> cyclic$shieldBlock(net.minecraft.world.item.component.BlocksAttacks blocks, DamageSource source, float damage, double angle, Operation<Optional<Float>> original) {
+    float blocked = original.call(blocks, source, damage, angle).orElse(0F);
     LivingShieldBlockEvent event = NeoForge.EVENT_BUS.post(new LivingShieldBlockEvent(cyclic$self(), source, blocked, blocked > 0));
     cyclic$shieldTakesDamage = event.getBlocked() && event.shieldTakesDamage();
-    return event.getBlocked() ? event.getBlockedDamage() : 0F;
+    return event.getBlocked() && event.getBlockedDamage() > 0 ? Optional.of(event.getBlockedDamage()) : Optional.empty();
   }
 
   @Unique

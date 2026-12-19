@@ -23,6 +23,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.PermissionProviderCheck;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.ObjectiveArgument;
 import net.minecraft.commands.arguments.ResourceArgument;
@@ -85,9 +86,7 @@ public class CommandRegistry {
             // cyclic home save @p
             // cyclic home set @p x y z
             .then(Commands.literal(CyclicCommands.HOME.toString())
-                .requires((p) -> {
-                  return (COMMANDHOME.get() ? CommandPermissionLevels.LEVEL_GAMEMASTERS : CommandPermissionLevels.LEVEL_ALL).check(p.permissions());
-                })
+                .requires(opOnlyIf(COMMANDHOME))
                 .then(Commands.literal(FORK_TP)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
                         .executes(x -> {
@@ -113,9 +112,7 @@ public class CommandRegistry {
                         }))))
             //cyclic gethome   !! this is player only, not command block
             .then(Commands.literal(CyclicCommands.GETHOME.toString())
-                .requires((p) -> {
-                  return (COMMANDGETHOME.get() ? CommandPermissionLevels.LEVEL_GAMEMASTERS : CommandPermissionLevels.LEVEL_ALL).check(p.permissions());
-                })
+                .requires(opOnlyIf(COMMANDGETHOME))
                 .executes(x -> {
                   return CommandGetHome.execute(x);
                 }))
@@ -123,9 +120,7 @@ public class CommandRegistry {
             // cyclic health random @p -2 2
             // cyclic health factor @p 0.8
             .then(Commands.literal(CyclicCommands.HEALTH.toString())
-                .requires((p) -> {
-                  return (COMMANDHEALTH.get() ? CommandPermissionLevels.LEVEL_GAMEMASTERS : CommandPermissionLevels.LEVEL_ALL).check(p.permissions());
-                })
+                .requires(opOnlyIf(COMMANDHEALTH))
                 .then(Commands.literal(FORK_SET)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
                         .then(Commands.argument(ARG_VALUE, FloatArgument.floatArg(0, 100F))
@@ -155,9 +150,7 @@ public class CommandRegistry {
             // cyclic hearts random @p -2 2
             // cyclic hearts factor @p 0.8
             .then(Commands.literal(CyclicCommands.HEARTS.toString())
-                .requires((p) -> {
-                  return (COMMANDHEALTH.get() ? CommandPermissionLevels.LEVEL_GAMEMASTERS : CommandPermissionLevels.LEVEL_ALL).check(p.permissions());
-                })
+                .requires(opOnlyIf(COMMANDHEALTH))
                 .then(Commands.literal(FORK_SET)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
                         .then(Commands.argument(ARG_VALUE, IntegerArgument.integer())
@@ -187,9 +180,7 @@ public class CommandRegistry {
             //cyclic scoreboard add @p 5 <objective>
             //cyclic scoreboard test @p <objective>
             .then(Commands.literal(CyclicCommands.SCOREBOARD.toString())
-                .requires((p) -> {
-                  return (CommandPermissionLevels.LEVEL_GAMEMASTERS).check(p.permissions());
-                })
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal(FORK_RANDOM)
                     .then(Commands.argument(ARG_TARGETS, ScoreHolderArgument.scoreHolders())
                         .then(Commands.argument(ARG_MIN, IntegerArgument.integer())
@@ -233,9 +224,7 @@ public class CommandRegistry {
             // /cyclic attributes minecraft:reach_distance random @p 3 8
             // /cyclic attributes minecraft:reach_distance reset @p
             .then(Commands.literal(CyclicCommands.ATTRIBUTE.toString()) //same as hearts but subcommand again instead of just number
-                .requires((p) -> {
-                  return (CommandPermissionLevels.LEVEL_GAMEMASTERS).check(p.permissions());
-                })
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.argument(ARG_ATTR, ResourceArgument.resource(Registries.ATTRIBUTE))
                     .then(Commands.literal(FORK_ADD)
                         .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
@@ -263,9 +252,7 @@ public class CommandRegistry {
                             })))))
             // cyclic gamemode @p 1
             .then(Commands.literal(CyclicCommands.GAMEMODE.toString())
-                .requires((p) -> {
-                  return (CommandPermissionLevels.LEVEL_GAMEMASTERS).check(p.permissions());
-                })
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
                     .then(Commands.argument(ARG_VALUE, IntegerArgument.integer(0, 3))
                         .executes(x -> {
@@ -275,9 +262,7 @@ public class CommandRegistry {
             //  cyclic gravity random @p
             //  cyclic gravity toggle @p
             .then(Commands.literal(CyclicCommands.GRAVITY.toString())
-                .requires((p) -> {
-                  return (CommandPermissionLevels.LEVEL_GAMEMASTERS).check(p.permissions());
-                })
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal(FORK_SET)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
                         .then(Commands.argument(ARG_VALUE, BooleanArgument.bool())
@@ -298,9 +283,7 @@ public class CommandRegistry {
             //       /cyclic glowing set @p false
             //       /cyclic glowing toggle @p
             .then(Commands.literal(CyclicCommands.GLOWING.toString())
-                .requires((p) -> {
-                  return (CommandPermissionLevels.LEVEL_GAMEMASTERS).check(p.permissions());
-                })
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal(FORK_SET)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
                         .then(Commands.argument(ARG_VALUE, BooleanArgument.bool())
@@ -322,9 +305,7 @@ public class CommandRegistry {
             //   /cyclic hunger random @p -4 9
             //   /cyclic hunger factor @p 0.5
             .then(Commands.literal(CyclicCommands.HUNGER.toString())
-                .requires((p) -> {
-                  return (COMMANDHUNGER.get() ? CommandPermissionLevels.LEVEL_GAMEMASTERS : CommandPermissionLevels.LEVEL_ALL).check(p.permissions());
-                })
+                .requires(opOnlyIf(COMMANDHUNGER))
                 .then(Commands.literal(FORK_FACTOR)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
                         .then(Commands.argument(ARG_VALUE, DoubleArgument.doubleArg(0, 10))
@@ -351,9 +332,7 @@ public class CommandRegistry {
                                   return CommandHunger.executeRandom(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_MIN), IntegerArgument.getInteger(x, ARG_MAX));
                                 }))))))
             .then(Commands.literal(CyclicCommands.DEV.toString())
-                .requires((p) -> {
-                  return (COMMANDDEV.get() ? CommandPermissionLevels.LEVEL_GAMEMASTERS : CommandPermissionLevels.LEVEL_ALL).check(p.permissions());
-                })
+                .requires(opOnlyIf(COMMANDDEV))
                 .then(Commands.literal("nbt")
                     .executes(x -> {
                       return CommandNbt.executePrintNbt(x);
@@ -371,9 +350,7 @@ public class CommandRegistry {
                                   IntegerArgument.getInteger(x, ARG_MAX));
                             })))))
             .then(Commands.literal(CyclicCommands.PING.toString())
-                .requires((p) -> {
-                  return (COMMANDPING.get() ? CommandPermissionLevels.LEVEL_GAMEMASTERS : CommandPermissionLevels.LEVEL_ALL).check(p.permissions());
-                })
+                .requires(opOnlyIf(COMMANDPING))
                 .then(Commands.literal("nether")
                     .executes(x -> {
                       return CommandNetherping.exeNether(x);
@@ -383,9 +360,7 @@ public class CommandRegistry {
                       return CommandNetherping.execute(x);
                     })))
             .then(Commands.literal(CyclicCommands.TODO.toString())
-                .requires((p) -> {
-                  return (CommandPermissionLevels.LEVEL_ALL).check(p.permissions());
-                })
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ALL))
                 .then(Commands.literal(FORK_ADD)
                     .then(Commands.argument("arguments", StringArgument.greedyString())
                         .executes(x -> {
@@ -402,6 +377,14 @@ public class CommandRegistry {
                     })))
         //new commands here
     );
+  }
+
+  /**
+   * 26.4: command requirements must be serializable, so the config is read when the commands are registered.
+   * A changed value applies after /reload or a restart.
+   */
+  private static PermissionProviderCheck<CommandSourceStack> opOnlyIf(BooleanValue config) {
+    return Commands.hasPermission(config.get() ? CommandPermissionLevels.LEVEL_GAMEMASTERS : CommandPermissionLevels.LEVEL_ALL);
   }
 
   private static int returnIntRng(int min, int max) {

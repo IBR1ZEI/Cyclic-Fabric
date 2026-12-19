@@ -118,6 +118,8 @@ dependencies {
 	}
 	else {
 		localRuntime "mezz.jei:jei-${project.jei_mc_version}-fabric:${project.jei_version}"
+		// JEI asks for 0.7.3, which only runs on 26.4 itself; newer builds accept 26.4.x
+		localRuntime "net.mezzdev.config:mezz_config-${project.jei_mc_version}-fabric:${project.mezz_config_version}"
 	}
 }
 

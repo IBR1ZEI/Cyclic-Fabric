@@ -8,6 +8,7 @@ import com.mojang.blaze3d.platform.Window;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.server.MinecraftServer;
@@ -58,8 +59,8 @@ public class MouseButtonsClientGameTest implements FabricClientGameTest {
       context.getInput().setCursorPos(target[0], target[1]);
       context.waitTicks(1);
       int hovered = context.computeOnClient(mc -> {
-        Slot slot = ((AbstractContainerScreen<?>) mc.gui.screen()).hoveredSlot;
-        return slot == null ? -1 : slot.index;
+        SlotWidget widget = ((AbstractContainerScreen<?>) mc.gui.screen()).getHoveredSlot();
+        return widget == null ? -1 : widget.slot().index;
       });
       assertTrue(hovered == menuSlot, "cursor is over slot " + hovered + ", expected " + menuSlot);
 
