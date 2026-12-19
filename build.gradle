@@ -103,7 +103,7 @@ dependencies {
 	// optional compat: compile against the APIs, run with the mods in dev
 	compileOnly "eu.pb4:trinkets:${project.trinkets_version}"
 	localRuntime "eu.pb4:trinkets:${project.trinkets_version}"
-	// Patchouli is data-only (book.json + entries, the recipe has a load condition). It has no 26.3 build yet
+	// Patchouli is data-only (book.json + entries, the recipe has a load condition). It has no 26.4 build yet
 	// (Modrinth latest is 26.1-94-beta), so it is not run in dev; put this back when one is released:
 	// localRuntime "maven.modrinth:patchouli:${project.patchouli_version}"
 	if (reiEnabled) {
