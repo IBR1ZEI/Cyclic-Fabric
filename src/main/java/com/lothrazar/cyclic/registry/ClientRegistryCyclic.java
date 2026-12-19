@@ -11,6 +11,7 @@ import com.lothrazar.cyclic.block.beaconpotion.RenderBeaconPotion;
 import com.lothrazar.cyclic.block.beaconpotion.ScreenPotion;
 import com.lothrazar.cyclic.block.beaconredstone.RenderBeaconRedstone;
 import com.lothrazar.cyclic.block.breaker.ScreenBreaker;
+import com.lothrazar.cyclic.block.cable.TileCableBase;
 import com.lothrazar.cyclic.block.cable.fluid.ScreenCableFluid;
 import com.lothrazar.cyclic.block.cable.item.ScreenCableItem;
 import com.lothrazar.cyclic.block.clock.ScreenClock;
@@ -231,10 +232,10 @@ public class ClientRegistryCyclic {
     BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.BEACON.get(), RenderBeaconPotion::new);
     BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.BEACON_SPONGE.get(), RenderBeaconAnti::new);
     BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.BEACON_REDSTONE.get(), RenderBeaconRedstone::new);
-    BlockEntityRendererProvider<com.lothrazar.cyclic.block.cable.TileCableBase, RenderCableFacade.State> cableRenderer = RenderCableFacade::new;
-    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.ENERGY_PIPE.get(), cableRenderer);
-    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.ITEM_PIPE.get(), cableRenderer);
-    BlockEntityRenderers.register(BLOCK_ENTITY_RENDERERS, TileRegistry.FLUID_PIPE.get(), cableRenderer);
+    // each type needs its own provider object, a client registry rejects the same value twice
+    BlockEntityRenderers.<TileCableBase, RenderCableFacade.State>register(BLOCK_ENTITY_RENDERERS, TileRegistry.ENERGY_PIPE.get(), RenderCableFacade::new);
+    BlockEntityRenderers.<TileCableBase, RenderCableFacade.State>register(BLOCK_ENTITY_RENDERERS, TileRegistry.ITEM_PIPE.get(), RenderCableFacade::new);
+    BlockEntityRenderers.<TileCableBase, RenderCableFacade.State>register(BLOCK_ENTITY_RENDERERS, TileRegistry.FLUID_PIPE.get(), RenderCableFacade::new);
   }
 
   private static void registerEntityRenderers() {

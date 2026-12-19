@@ -16,6 +16,7 @@
       "com.lothrazar.cyclic.test.client.SmokeClientGameTest",
       "com.lothrazar.cyclic.test.client.ScreensClientGameTest",
       "com.lothrazar.cyclic.test.client.WorldRenderClientGameTest",
+      "com.lothrazar.cyclic.test.client.RenderTypesClientGameTest",
       "com.lothrazar.cyclic.test.client.RecipeViewerClientGameTest",
       "com.lothrazar.cyclic.test.client.MouseButtonsClientGameTest",
       "com.lothrazar.cyclic.test.client.TexturesClientGameTest"

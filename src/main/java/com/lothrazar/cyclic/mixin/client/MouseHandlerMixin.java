@@ -19,10 +19,10 @@ public abstract class MouseHandlerMixin {
   private Minecraft minecraft;
 
   @Shadow
-  public abstract double xpos();
+  private double xpos;
 
   @Shadow
-  public abstract double ypos();
+  private double ypos;
 
   @Inject(method = "onScroll", at = @At("HEAD"), cancellable = true)
   private void cyclic$onScroll(long handle, double xoffset, double yoffset, CallbackInfo ci) {
@@ -33,7 +33,7 @@ public abstract class MouseHandlerMixin {
     double sensitivity = minecraft.options.mouseWheelSensitivity().get();
     double dx = (discreteScroll ? Math.signum(xoffset) : xoffset) * sensitivity;
     double dy = (discreteScroll ? Math.signum(yoffset) : yoffset) * sensitivity;
-    if (NeoForge.EVENT_BUS.post(new InputEvent.MouseScrollingEvent(dx, dy, xpos(), ypos())).isCanceled()) {
+    if (NeoForge.EVENT_BUS.post(new InputEvent.MouseScrollingEvent(dx, dy, xpos, ypos)).isCanceled()) {
       ci.cancel();
     }
   }
