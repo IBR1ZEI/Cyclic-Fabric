@@ -20,7 +20,7 @@ public class AmethystShovelItem extends Item {
   @Override
   public boolean mineBlock(ItemStack s, Level w, BlockState state, BlockPos pos, LivingEntity entity) {
     if (w instanceof ServerLevel) {
-      SoundUtil.playSoundFromServer((ServerLevel) w, pos, SoundEvents.AMETHYST_CLUSTER_BREAK);
+      SoundUtil.playSoundFromServer((ServerLevel) w, pos, SoundEvents.AMETHYST_CLUSTER.breakSound().orElseThrow().value());
     }
     return super.mineBlock(s, w, state, pos, entity);
   }

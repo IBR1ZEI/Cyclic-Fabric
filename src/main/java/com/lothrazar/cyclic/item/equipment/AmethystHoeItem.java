@@ -23,7 +23,7 @@ public class AmethystHoeItem extends Item {
   @Override
   public InteractionResult useOn(UseOnContext cont) {
     if (cont.getPlayer() instanceof ServerPlayer) {
-      SoundUtil.playSound(cont.getPlayer(), SoundEvents.AMETHYST_CLUSTER_BREAK);
+      SoundUtil.playSound(cont.getPlayer(), SoundEvents.AMETHYST_CLUSTER.breakSound().orElseThrow().value());
     }
     return super.useOn(cont);
   }
@@ -31,7 +31,7 @@ public class AmethystHoeItem extends Item {
   @Override
   public boolean mineBlock(ItemStack s, Level w, BlockState state, BlockPos pos, LivingEntity entity) {
     if (w instanceof ServerLevel) {
-      SoundUtil.playSoundFromServer((ServerLevel) w, pos, SoundEvents.AMETHYST_CLUSTER_BREAK);
+      SoundUtil.playSoundFromServer((ServerLevel) w, pos, SoundEvents.AMETHYST_CLUSTER.breakSound().orElseThrow().value());
     }
     return super.mineBlock(s, w, state, pos, entity);
   }

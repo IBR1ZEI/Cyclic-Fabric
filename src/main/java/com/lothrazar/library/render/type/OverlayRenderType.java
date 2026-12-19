@@ -1,12 +1,6 @@
 package com.lothrazar.library.render.type;
 
-import java.util.Optional;
-import com.lothrazar.library.FutureLibMod;
-import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
 import com.lothrazar.cyclic.lib.client.event.RegisterRenderPipelinesEvent;
@@ -35,28 +29,18 @@ import com.lothrazar.cyclic.lib.client.event.RegisterRenderPipelinesEvent;
  */
 public class OverlayRenderType {
 
-  // 26.2: vanilla's world text pipeline is WORLD_TEXT_SNIPPET + core/text (core/rendertype_text was renamed);
-  // samplers are declared by the snippet's bind group layouts (SAMPLER0, SAMPLER2), not withSampler.
-  private static final RenderPipeline OVERLAY_PIPELINE = RenderPipeline.builder(RenderPipelines.WORLD_TEXT_SNIPPET)
-      .withLocation(Identifier.fromNamespaceAndPath(FutureLibMod.MODID, "pipeline/overlay"))
-      .withVertexShader("core/text")
-      .withFragmentShader("core/text")
-      .withCull(false)
-      .withDepthStencilState(Optional.empty())
-      // 26.3: snippets no longer carry a color target; TEXT_SNIPPET and LINES_SNIPPET gave TRANSLUCENT in 26.2
-      .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-      .build();
+  private static final TransparentPipeline OVERLAY_PIPELINE = TransparentPipeline.noDepth("overlay", () -> TransparentPipeline.worldText().withCull(false), BlendFunction.TRANSLUCENT);
 
   public static RenderType overlayRenderer(String id, Identifier resourceLocation) {
     // 26.3: OutputTarget is gone; this drew to MAIN_TARGET, where everything draws now.
     return RenderType.create(id,
-        RenderSetup.builder(OVERLAY_PIPELINE)
+        OVERLAY_PIPELINE.setup()
             .withTexture("Sampler0", resourceLocation)
             .useLightmap() // 26.2: core/text samples the lightmap, so its bind group must be filled
             .createRenderSetup());
   }
 
   public static void registerPipelines(RegisterRenderPipelinesEvent event) {
-    event.registerPipeline(OVERLAY_PIPELINE);
+    OVERLAY_PIPELINE.register(event);
   }
 }

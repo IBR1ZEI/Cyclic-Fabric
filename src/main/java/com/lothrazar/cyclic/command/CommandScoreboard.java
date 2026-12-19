@@ -13,7 +13,7 @@ import java.util.Collection;
 
 public class CommandScoreboard {
 
-  public static int scoreboardRngTest(CommandContext<CommandSourceStack> x, Collection<ScoreHolder> scoreHolderTargets, Objective objective) {
+  public static int scoreboardRngTest(CommandContext<CommandSourceStack> x, Collection<? extends ScoreHolder> scoreHolderTargets, Objective objective) {
     Scoreboard scoreboard = x.getSource().getServer().getScoreboard();
     int i = 0;
     for (ScoreHolder holder : scoreHolderTargets) {
@@ -24,7 +24,7 @@ public class CommandScoreboard {
     return i;
   }
 
-  public static int scoreboardAdd(CommandContext<CommandSourceStack> x, Collection<ScoreHolder> scoreHolderTargets, Objective objective, int integer) {
+  public static int scoreboardAdd(CommandContext<CommandSourceStack> x, Collection<? extends ScoreHolder> scoreHolderTargets, Objective objective, int integer) {
     Scoreboard scoreboard = x.getSource().getServer().getScoreboard();
     int i = 0;
     for (ScoreHolder holder : scoreHolderTargets) {
@@ -36,7 +36,7 @@ public class CommandScoreboard {
   }
 
   // orandom for darkosto
-  public static int scoreboardObjectiveRng(CommandContext<CommandSourceStack> x, Collection<ScoreHolder> scoreHolderTargets, Objective objective, Objective omin, Objective omax) {
+  public static int scoreboardObjectiveRng(CommandContext<CommandSourceStack> x, Collection<? extends ScoreHolder> scoreHolderTargets, Objective objective, Objective omin, Objective omax) {
     Scoreboard scoreboard = x.getSource().getServer().getScoreboard();
     int i = 0;
     for (ScoreHolder holder : scoreHolderTargets) {
@@ -56,7 +56,7 @@ public class CommandScoreboard {
     return i;
   }
 
-  public static int scoreboardRng(CommandContext<CommandSourceStack> x, Collection<ScoreHolder> scoreHolderTargets, Objective objective, int min, int max) {
+  public static int scoreboardRng(CommandContext<CommandSourceStack> x, Collection<? extends ScoreHolder> scoreHolderTargets, Objective objective, int min, int max) {
     Scoreboard scoreboard = x.getSource().getServer().getScoreboard();
     int i = 0;
     for (ScoreHolder holder : scoreHolderTargets) {

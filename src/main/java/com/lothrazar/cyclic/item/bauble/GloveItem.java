@@ -44,7 +44,7 @@ public class GloveItem extends ItemBaseToggle {
         }
         ItemStackUtil.damageItem(player, stack);
         if (worldIn.getGameTime() % Const.TICKS_PER_SEC == 0) {
-          SoundUtil.playSound(player, SoundEvents.LADDER_STEP);
+          SoundUtil.playSound(player, SoundEvents.LADDER.stepSound().orElseThrow().value());
         }
       }
     }

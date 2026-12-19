@@ -82,9 +82,9 @@ public abstract class ContainerFlib extends AbstractContainerMenu {
     }
   }
 
-  private int addSlotRange(Inventory handler, int index, int x, int y, int amount, int dx) {
+  private int addSlotRange(Inventory handler, int index, int x, int y, int amount, int dx, Slot.Section section) {
     for (int i = 0; i < amount; i++) {
-      addSlot(new Slot(handler, index, x, y));
+      addSlot(new Slot(handler, index, x, y, section));
       x += dx;
       index++;
     }
@@ -93,7 +93,7 @@ public abstract class ContainerFlib extends AbstractContainerMenu {
 
   private int addSlotBox(Inventory handler, int index, int x, int y, int horAmount, int dx, int verAmount, int dy) {
     for (int j = 0; j < verAmount; j++) {
-      index = addSlotRange(handler, index, x, y, horAmount, dx);
+      index = addSlotRange(handler, index, x, y, horAmount, dx, Slot.Section.INVENTORY);
       y += dy;
     }
     return index;
@@ -104,7 +104,7 @@ public abstract class ContainerFlib extends AbstractContainerMenu {
     addSlotBox(playerInventory, 9, leftCol, topRow, 9, 18, 3, 18);
     // Hotbar
     topRow += 58;
-    addSlotRange(playerInventory, 0, leftCol, topRow, 9, 18);
+    addSlotRange(playerInventory, 0, leftCol, topRow, 9, 18, Slot.Section.HOTBAR);
   }
 
   public ItemStack findBag(Item item) {

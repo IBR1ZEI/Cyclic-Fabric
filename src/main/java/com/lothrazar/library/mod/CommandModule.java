@@ -10,20 +10,20 @@ import com.lothrazar.library.util.AttributesUtil;
 import com.lothrazar.library.util.ChatUtil;
 import com.lothrazar.library.util.EntityUtil;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.FloatArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.DoubleArgument;
+import net.minecraft.commands.arguments.FloatArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.DimensionArgument;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.ObjectiveArgument;
 import net.minecraft.commands.arguments.ResourceArgument;
-import net.minecraft.commands.arguments.ResourceKeyArgument;
 import net.minecraft.commands.arguments.ScoreHolderArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -75,14 +75,14 @@ public class CommandModule extends EventFlib {
     CommandDispatcher<CommandSourceStack> r = event.getDispatcher();
     r.register(LiteralArgumentBuilder.<CommandSourceStack> literal(FutureLibMod.MODID)
         .then(Commands.literal(SubCommands.HELP.toString())
-            .requires(Commands.hasPermission(Commands.LEVEL_ALL))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ALL))
             .executes(x -> {
               return CommandModule.executeHelp(x);
             }))
         // cyclic gamemode @p 1
         //                /flib tpx minecraft:the_end 0 99 0 @p
         .then(Commands.literal(SubCommands.DEBUG.toString())
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(Commands.literal("itemheld")
                 .then(Commands.literal("nbt")
                     .executes(x -> {
@@ -100,171 +100,171 @@ public class CommandModule extends EventFlib {
                         })))))
         //
         .then(Commands.literal(SubCommands.TPX.toString())
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(Commands.argument("dim", DimensionArgument.dimension())
-                .then(Commands.argument("x", IntegerArgumentType.integer())
-                    .then(Commands.argument("y", IntegerArgumentType.integer())
-                        .then(Commands.argument("z", IntegerArgumentType.integer())
+                .then(Commands.argument("x", IntegerArgument.integer())
+                    .then(Commands.argument("y", IntegerArgument.integer())
+                        .then(Commands.argument("z", IntegerArgument.integer())
                             .then(Commands.argument("p", EntityArgument.players())
                                 .executes(x -> {
                                   CommandModule.tpx(x, DimensionArgument.getDimension(x, "dim"),
-                                      new BlockPos(IntegerArgumentType.getInteger(x, "x"), IntegerArgumentType.getInteger(x, "y"), IntegerArgumentType.getInteger(x, "z")), EntityArgument.getPlayers(x, "p"));
+                                      new BlockPos(IntegerArgument.getInteger(x, "x"), IntegerArgument.getInteger(x, "y"), IntegerArgument.getInteger(x, "z")), EntityArgument.getPlayers(x, "p"));
                                   return 0; // CommandHome.executeTp(x, EntityArgument.getPlayers(x, ARG_PLAYER));
                                 })))))))
         // flib health add @p -1
         // flib health random @p -2 2
         // flib health factor @p 0.8
         .then(Commands.literal(SubCommands.HEALTH.toString())
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(Commands.literal(FORK_SET)
                 .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                    .then(Commands.argument(ARG_VALUE, FloatArgumentType.floatArg(0, 100F))
+                    .then(Commands.argument(ARG_VALUE, FloatArgument.floatArg(0, 100F))
                         .executes(x -> {
-                          return CommandHealth.executeSet(x, EntityArgument.getPlayers(x, ARG_PLAYER), FloatArgumentType.getFloat(x, ARG_VALUE));
+                          return CommandHealth.executeSet(x, EntityArgument.getPlayers(x, ARG_PLAYER), FloatArgument.getFloat(x, ARG_VALUE));
                         }))))
             .then(Commands.literal(FORK_ADD)
                 .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                    .then(Commands.argument(ARG_VALUE, IntegerArgumentType.integer())
+                    .then(Commands.argument(ARG_VALUE, IntegerArgument.integer())
                         .executes(x -> {
-                          return CommandHealth.executeAdd(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_VALUE));
+                          return CommandHealth.executeAdd(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_VALUE));
                         }))))
             .then(Commands.literal(FORK_FACTOR)
                 .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                    .then(Commands.argument(ARG_VALUE, DoubleArgumentType.doubleArg(0, 10))
+                    .then(Commands.argument(ARG_VALUE, DoubleArgument.doubleArg(0, 10))
                         .executes(x -> {
-                          return CommandHealth.executeFactor(x, EntityArgument.getPlayers(x, ARG_PLAYER), DoubleArgumentType.getDouble(x, ARG_VALUE));
+                          return CommandHealth.executeFactor(x, EntityArgument.getPlayers(x, ARG_PLAYER), DoubleArgument.getDouble(x, ARG_VALUE));
                         }))))
             .then(Commands.literal(FORK_RANDOM)
                 .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                    .then(Commands.argument(ARG_MIN, IntegerArgumentType.integer(-20, 20))
-                        .then(Commands.argument(ARG_MAX, IntegerArgumentType.integer(-20, 20))
+                    .then(Commands.argument(ARG_MIN, IntegerArgument.integer(-20, 20))
+                        .then(Commands.argument(ARG_MAX, IntegerArgument.integer(-20, 20))
                             .executes(x -> {
-                              return CommandHealth.addRandom(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_MIN), IntegerArgumentType.getInteger(x, ARG_MAX));
+                              return CommandHealth.addRandom(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_MIN), IntegerArgument.getInteger(x, ARG_MAX));
                             }))))))
         //   /flib hunger add @p -4
         //   /flib hunger set @p -4
         //   /flib hunger random @p -4 9
         //   /flib hunger factor @p 0.5
         .then(Commands.literal(SubCommands.HUNGER.toString())
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(Commands.literal(FORK_FACTOR)
                 .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                    .then(Commands.argument(ARG_VALUE, DoubleArgumentType.doubleArg(0, 10))
+                    .then(Commands.argument(ARG_VALUE, DoubleArgument.doubleArg(0, 10))
                         .executes(x -> {
-                          return CommandHunger.executeFactor(x, EntityArgument.getPlayers(x, ARG_PLAYER), DoubleArgumentType.getDouble(x, ARG_VALUE));
+                          return CommandHunger.executeFactor(x, EntityArgument.getPlayers(x, ARG_PLAYER), DoubleArgument.getDouble(x, ARG_VALUE));
                         }))))
             .then(Commands.literal(FORK_ADD)
                 .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                    .then(Commands.argument(ARG_VALUE, IntegerArgumentType.integer(-20, 20))
+                    .then(Commands.argument(ARG_VALUE, IntegerArgument.integer(-20, 20))
                         .executes(x -> {
-                          return CommandHunger.executeAdd(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_VALUE));
+                          return CommandHunger.executeAdd(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_VALUE));
                         }))))
             .then(Commands.literal(FORK_SET)
                 .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                    .then(Commands.argument(ARG_VALUE, IntegerArgumentType.integer(0, 20))
+                    .then(Commands.argument(ARG_VALUE, IntegerArgument.integer(0, 20))
                         .executes(x -> {
-                          return CommandHunger.executeSet(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_VALUE));
+                          return CommandHunger.executeSet(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_VALUE));
                         }))))
             .then(Commands.literal(FORK_RANDOM)
                 .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                    .then(Commands.argument(ARG_MIN, IntegerArgumentType.integer(-20, 20))
-                        .then(Commands.argument(ARG_MAX, IntegerArgumentType.integer(-20, 20))
+                    .then(Commands.argument(ARG_MIN, IntegerArgument.integer(-20, 20))
+                        .then(Commands.argument(ARG_MAX, IntegerArgument.integer(-20, 20))
                             .executes(x -> {
-                              return CommandHunger.executeRandom(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_MIN), IntegerArgumentType.getInteger(x, ARG_MAX));
+                              return CommandHunger.executeRandom(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_MIN), IntegerArgument.getInteger(x, ARG_MAX));
                             }))))))
         // flib hearts add @p -1
         // flib hearts random @p -2 2
         // flib hearts factor @p 0.8
         .then(Commands.literal(SubCommands.HEARTS.toString())
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(Commands.literal(FORK_SET)
                 .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                    .then(Commands.argument(ARG_VALUE, IntegerArgumentType.integer())
+                    .then(Commands.argument(ARG_VALUE, IntegerArgument.integer())
                         .executes(x -> {
-                          return AttributesUtil.setHearts(EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_VALUE));
+                          return AttributesUtil.setHearts(EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_VALUE));
                         }))))
             .then(Commands.literal(FORK_ADD)
                 .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                    .then(Commands.argument(ARG_VALUE, IntegerArgumentType.integer())
+                    .then(Commands.argument(ARG_VALUE, IntegerArgument.integer())
                         .executes(x -> {
-                          return AttributesUtil.add(Attributes.MAX_HEALTH, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_VALUE));
+                          return AttributesUtil.add(Attributes.MAX_HEALTH, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_VALUE));
                         }))))
             .then(Commands.literal(FORK_FACTOR)
                 .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                    .then(Commands.argument(ARG_VALUE, DoubleArgumentType.doubleArg(0, 10))
+                    .then(Commands.argument(ARG_VALUE, DoubleArgument.doubleArg(0, 10))
                         .executes(x -> {
-                          return AttributesUtil.multiply(Attributes.MAX_HEALTH, EntityArgument.getPlayers(x, ARG_PLAYER), DoubleArgumentType.getDouble(x, ARG_VALUE));
+                          return AttributesUtil.multiply(Attributes.MAX_HEALTH, EntityArgument.getPlayers(x, ARG_PLAYER), DoubleArgument.getDouble(x, ARG_VALUE));
                         }))))
             .then(Commands.literal(FORK_RANDOM)
                 .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                    .then(Commands.argument(ARG_MIN, IntegerArgumentType.integer(-100, 100))
-                        .then(Commands.argument(ARG_MAX, IntegerArgumentType.integer(-100, 100))
+                    .then(Commands.argument(ARG_MIN, IntegerArgument.integer(-100, 100))
+                        .then(Commands.argument(ARG_MAX, IntegerArgument.integer(-100, 100))
                             .executes(x -> {
-                              return AttributesUtil.addRandom(Attributes.MAX_HEALTH, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_MIN), IntegerArgumentType.getInteger(x, ARG_MAX));
+                              return AttributesUtil.addRandom(Attributes.MAX_HEALTH, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_MIN), IntegerArgument.getInteger(x, ARG_MAX));
                             }))))))
         //flib scoreboard random @p 4 9 <objective>
         //flib scoreboard add @p 5 <objective>
         //flib scoreboard test @p <objective>
         .then(Commands.literal(SubCommands.SCOREBOARD.toString())
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(Commands.literal(FORK_RANDOM)
                 .then(Commands.argument(ARG_TARGETS, ScoreHolderArgument.scoreHolders())
-                    .then(Commands.argument(ARG_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ARG_MAX, IntegerArgumentType.integer())
-                            .then(Commands.argument(ARG_OBJECTIVE, StringArgumentType.greedyString())
+                    .then(Commands.argument(ARG_MIN, IntegerArgument.integer())
+                        .then(Commands.argument(ARG_MAX, IntegerArgument.integer())
+                            .then(Commands.argument(ARG_OBJECTIVE, StringArgument.greedyString())
                                 .executes(x -> { // TODO: fix ScoreHolder instead of x as string
-                                  return CommandScoreboard.scoreboardRng(x, ScoreHolderArgument.getNamesWithDefaultWildcard(x, ARG_TARGETS),
+                                  return CommandScoreboard.scoreboardRng(x, ScoreHolderArgument.getNames(x, ARG_TARGETS, ScoreHolderArgument.TRACKED_PLAYERS_WILDCARD),
                                       ObjectiveArgument.getObjective(x, ARG_OBJECTIVE),
-                                      IntegerArgumentType.getInteger(x, ARG_MIN),
-                                      IntegerArgumentType.getInteger(x, ARG_MAX));
+                                      IntegerArgument.getInteger(x, ARG_MIN),
+                                      IntegerArgument.getInteger(x, ARG_MAX));
                                 }))))))
             .then(Commands.literal(FORK_ADD)
                 .then(Commands.argument(ARG_TARGETS, ScoreHolderArgument.scoreHolders())
-                    .then(Commands.argument(ARG_VALUE, IntegerArgumentType.integer())
+                    .then(Commands.argument(ARG_VALUE, IntegerArgument.integer())
                         .then(Commands.argument(ARG_OBJECTIVE, ObjectiveArgument.objective())
                             .executes(x -> {
-                              return CommandScoreboard.scoreboardAdd(x, ScoreHolderArgument.getNamesWithDefaultWildcard(x, ARG_TARGETS),
-                                  ObjectiveArgument.getObjective(x, ARG_OBJECTIVE), IntegerArgumentType.getInteger(x, ARG_VALUE));
+                              return CommandScoreboard.scoreboardAdd(x, ScoreHolderArgument.getNames(x, ARG_TARGETS, ScoreHolderArgument.TRACKED_PLAYERS_WILDCARD),
+                                  ObjectiveArgument.getObjective(x, ARG_OBJECTIVE), IntegerArgument.getInteger(x, ARG_VALUE));
                             })))))
             .then(Commands.literal("test")
                 .then(Commands.argument(ARG_TARGETS, ScoreHolderArgument.scoreHolders())
                     .then(Commands.argument(ARG_OBJECTIVE, ObjectiveArgument.objective())
                         .executes(x -> {
-                          return CommandScoreboard.scoreboardRngTest(x, ScoreHolderArgument.getNamesWithDefaultWildcard(x, ARG_TARGETS),
+                          return CommandScoreboard.scoreboardRngTest(x, ScoreHolderArgument.getNames(x, ARG_TARGETS, ScoreHolderArgument.TRACKED_PLAYERS_WILDCARD),
                               ObjectiveArgument.getObjective(x, ARG_OBJECTIVE));
                         })))))
         // cyclic gamemode @p 1
         .then(Commands.literal(SubCommands.GAMEMODE.toString())
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                .then(Commands.argument(ARG_VALUE, IntegerArgumentType.integer(0, 3))
+                .then(Commands.argument(ARG_VALUE, IntegerArgument.integer(0, 3))
                     .executes(x -> {
-                      return executeGamemode(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_VALUE));
+                      return executeGamemode(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_VALUE));
                     }))))
         // /cyclic attributes minecraft:reach_distance add @p 3
         // /cyclic attributes minecraft:reach_distance random @p 3 8
         // /cyclic attributes minecraft:reach_distance reset @p
         .then(Commands.literal(SubCommands.ATTRIBUTE.toString()) //same as hearts but subcommand again instead of just number
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-            .then(Commands.argument(ARG_ATTR, ResourceKeyArgument.key(Registries.ATTRIBUTE))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+            .then(Commands.argument(ARG_ATTR, ResourceArgument.resource(Registries.ATTRIBUTE))
                 .then(Commands.literal(FORK_ADD)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument(ARG_VALUE, IntegerArgumentType.integer(-10000, 10000))
+                        .then(Commands.argument(ARG_VALUE, IntegerArgument.integer(-10000, 10000))
                             .executes(x -> {
-                              return AttributesUtil.add(ResourceArgument.getAttribute(x, ARG_ATTR), EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_VALUE));
+                              return AttributesUtil.add(ResourceArgument.getAttribute(x, ARG_ATTR), EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_VALUE));
                             }))))
                 .then(Commands.literal(FORK_RANDOM)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument(ARG_MIN, IntegerArgumentType.integer(-10000, 10000))
-                            .then(Commands.argument(ARG_MAX, IntegerArgumentType.integer(-10000, 10000))
+                        .then(Commands.argument(ARG_MIN, IntegerArgument.integer(-10000, 10000))
+                            .then(Commands.argument(ARG_MAX, IntegerArgument.integer(-10000, 10000))
                                 .executes(x -> {
-                                  return AttributesUtil.addRandom(ResourceArgument.getAttribute(x, ARG_ATTR), EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_MIN), IntegerArgumentType.getInteger(x, ARG_MAX));
+                                  return AttributesUtil.addRandom(ResourceArgument.getAttribute(x, ARG_ATTR), EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_MIN), IntegerArgument.getInteger(x, ARG_MAX));
                                 })))))
                 .then(Commands.literal(FORK_FACTOR)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument(ARG_VALUE, DoubleArgumentType.doubleArg(0, 100))
+                        .then(Commands.argument(ARG_VALUE, DoubleArgument.doubleArg(0, 100))
                             .executes(x -> {
-                              return AttributesUtil.multiply(ResourceArgument.getAttribute(x, ARG_ATTR), EntityArgument.getPlayers(x, ARG_PLAYER), DoubleArgumentType.getDouble(x, ARG_VALUE));
+                              return AttributesUtil.multiply(ResourceArgument.getAttribute(x, ARG_ATTR), EntityArgument.getPlayers(x, ARG_PLAYER), DoubleArgument.getDouble(x, ARG_VALUE));
                             }))))
                 .then(Commands.literal(FORK_RESET)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
@@ -348,7 +348,7 @@ public class CommandModule extends EventFlib {
 
   public static class CommandScoreboard {
 
-    public static int scoreboardRngTest(CommandContext<CommandSourceStack> x, Collection<ScoreHolder> scoreHolderTargets, Objective objective) {
+    public static int scoreboardRngTest(CommandContext<CommandSourceStack> x, Collection<? extends ScoreHolder> scoreHolderTargets, Objective objective) {
       Scoreboard scoreboard = x.getSource().getServer().getScoreboard();
       int i = 0;
       for (ScoreHolder s : scoreHolderTargets) {
@@ -358,7 +358,7 @@ public class CommandModule extends EventFlib {
       return i;
     }
 
-    public static int scoreboardAdd(CommandContext<CommandSourceStack> x, Collection<ScoreHolder> scoreHolderTargets, Objective objective, int integer) {
+    public static int scoreboardAdd(CommandContext<CommandSourceStack> x, Collection<? extends ScoreHolder> scoreHolderTargets, Objective objective, int integer) {
       Scoreboard scoreboard = x.getSource().getServer().getScoreboard();
       int i = 0;
       for (ScoreHolder s : scoreHolderTargets) {
@@ -369,7 +369,7 @@ public class CommandModule extends EventFlib {
       return i;
     }
 
-    public static int scoreboardRng(CommandContext<CommandSourceStack> x, Collection<ScoreHolder> scoreHolderTargets, Objective objective, int min, int max) {
+    public static int scoreboardRng(CommandContext<CommandSourceStack> x, Collection<? extends ScoreHolder> scoreHolderTargets, Objective objective, int min, int max) {
       Scoreboard scoreboard = x.getSource().getServer().getScoreboard();
       int i = 0;
       for (ScoreHolder s : scoreHolderTargets) {  // TODO: s used to be a string

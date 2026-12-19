@@ -52,17 +52,17 @@ public class ContainerWorkbench extends AbstractCraftingMenu implements IContain
         this.craftSlots.setItem(index, tile.inventory.getStackInSlot(index));
         this.addSlot(new Slot(this.craftSlots, index,
             GRID_START_X + colPos * Const.SQ,
-            GRID_START_Y + rowPos * Const.SQ));
+            GRID_START_Y + rowPos * Const.SQ, Slot.Section.INPUT));
         index++;
       }
     }
     for (int k = 0; k < 3; ++k) {
       for (int i1 = 0; i1 < 9; ++i1) {
-        this.addSlot(new Slot(playerInventory, i1 + k * 9 + 9, 8 + i1 * 18, 84 + k * 18));
+        this.addSlot(new Slot(playerInventory, i1 + k * 9 + 9, 8 + i1 * 18, 84 + k * 18, Slot.Section.INVENTORY));
       }
     }
     for (int l = 0; l < 9; ++l) {
-      this.addSlot(new Slot(playerInventory, l, 8 + l * 18, 142));
+      this.addSlot(new Slot(playerInventory, l, 8 + l * 18, 142, Slot.Section.HOTBAR));
     }
     doneOpening = true;
     //if i have a valid recipe, and i close and re-open, reset the output slot

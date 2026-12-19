@@ -11,7 +11,7 @@ import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -37,7 +37,7 @@ public class BlockAnvilAuto extends BlockCyclic {
   public static final VoxelShape Z_AXIS_AABB = Shapes.or(PART_BASE, PART_LOWER_Z, PART_MID_Z, PART_UPPER_Z);
 
   public BlockAnvilAuto(Properties properties) {
-    super(properties.strength(1.8F).sound(SoundType.ANVIL));
+    super(properties.strength(1.8F).sound(BlockSoundSets.ANVIL));
     this.setHasGui();
   }
 

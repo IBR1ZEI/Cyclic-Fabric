@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -21,7 +21,7 @@ import java.util.List;
 public class BlockShearing extends BlockCyclic {
 
   public BlockShearing(Properties properties) {
-    super(properties.strength(1.1F).randomTicks().noOcclusion().sound(SoundType.CHAIN));
+    super(properties.strength(1.1F).randomTicks().noOcclusion().sound(BlockSoundSets.CHAIN));
   }
 
   public boolean shouldDisplayFluidOverlay(BlockState state, BlockAndLightGetter world, BlockPos pos, FluidState fluidState) {

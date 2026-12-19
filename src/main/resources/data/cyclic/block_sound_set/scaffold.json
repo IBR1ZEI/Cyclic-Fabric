@@ -1,0 +1,7 @@
+{
+  "break_sound": "cyclic:block_scaffolding_0",
+  "step_sound": "cyclic:block_scaffolding_1",
+  "place_sound": "cyclic:block_scaffolding_0",
+  "hit_sound": "cyclic:block_scaffolding_1",
+  "fall_sound": "cyclic:block_scaffolding_1"
+}

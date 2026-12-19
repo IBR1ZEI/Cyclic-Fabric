@@ -14,18 +14,18 @@ import com.lothrazar.cyclic.command.CommandScoreboard;
 import com.lothrazar.cyclic.command.CommandTask;
 import com.lothrazar.library.util.AttributesUtil;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.FloatArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.DoubleArgument;
+import net.minecraft.commands.arguments.FloatArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.ObjectiveArgument;
 import net.minecraft.commands.arguments.ResourceArgument;
-import net.minecraft.commands.arguments.ResourceKeyArgument;
 import net.minecraft.commands.arguments.ScoreHolderArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -86,7 +86,7 @@ public class CommandRegistry {
             // cyclic home set @p x y z
             .then(Commands.literal(CyclicCommands.HOME.toString())
                 .requires((p) -> {
-                  return (COMMANDHOME.get() ? Commands.LEVEL_GAMEMASTERS : Commands.LEVEL_ALL).check(p.permissions());
+                  return (COMMANDHOME.get() ? CommandPermissionLevels.LEVEL_GAMEMASTERS : CommandPermissionLevels.LEVEL_ALL).check(p.permissions());
                 })
                 .then(Commands.literal(FORK_TP)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
@@ -100,11 +100,11 @@ public class CommandRegistry {
                         })))
                 .then(Commands.literal(FORK_SET)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument("x", IntegerArgumentType.integer())
-                            .then(Commands.argument("y", IntegerArgumentType.integer())
-                                .then(Commands.argument("z", IntegerArgumentType.integer())
+                        .then(Commands.argument("x", IntegerArgument.integer())
+                            .then(Commands.argument("y", IntegerArgument.integer())
+                                .then(Commands.argument("z", IntegerArgument.integer())
                                     .executes(x -> {
-                                      return CommandHome.executeSetHome(x, EntityArgument.getPlayers(x, ARG_PLAYER), new BlockPos(IntegerArgumentType.getInteger(x, "x"), IntegerArgumentType.getInteger(x, "y"), IntegerArgumentType.getInteger(x, "z")));
+                                      return CommandHome.executeSetHome(x, EntityArgument.getPlayers(x, ARG_PLAYER), new BlockPos(IntegerArgument.getInteger(x, "x"), IntegerArgument.getInteger(x, "y"), IntegerArgument.getInteger(x, "z")));
                                     }))))))
                 .then(Commands.literal(FORK_SAVE)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
@@ -114,7 +114,7 @@ public class CommandRegistry {
             //cyclic gethome   !! this is player only, not command block
             .then(Commands.literal(CyclicCommands.GETHOME.toString())
                 .requires((p) -> {
-                  return (COMMANDGETHOME.get() ? Commands.LEVEL_GAMEMASTERS : Commands.LEVEL_ALL).check(p.permissions());
+                  return (COMMANDGETHOME.get() ? CommandPermissionLevels.LEVEL_GAMEMASTERS : CommandPermissionLevels.LEVEL_ALL).check(p.permissions());
                 })
                 .executes(x -> {
                   return CommandGetHome.execute(x);
@@ -124,109 +124,109 @@ public class CommandRegistry {
             // cyclic health factor @p 0.8
             .then(Commands.literal(CyclicCommands.HEALTH.toString())
                 .requires((p) -> {
-                  return (COMMANDHEALTH.get() ? Commands.LEVEL_GAMEMASTERS : Commands.LEVEL_ALL).check(p.permissions());
+                  return (COMMANDHEALTH.get() ? CommandPermissionLevels.LEVEL_GAMEMASTERS : CommandPermissionLevels.LEVEL_ALL).check(p.permissions());
                 })
                 .then(Commands.literal(FORK_SET)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument(ARG_VALUE, FloatArgumentType.floatArg(0, 100F))
+                        .then(Commands.argument(ARG_VALUE, FloatArgument.floatArg(0, 100F))
                             .executes(x -> {
-                              return CommandHealth.executeSet(x, EntityArgument.getPlayers(x, ARG_PLAYER), FloatArgumentType.getFloat(x, ARG_VALUE));
+                              return CommandHealth.executeSet(x, EntityArgument.getPlayers(x, ARG_PLAYER), FloatArgument.getFloat(x, ARG_VALUE));
                             }))))
                 .then(Commands.literal(FORK_ADD)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument(ARG_VALUE, IntegerArgumentType.integer())
+                        .then(Commands.argument(ARG_VALUE, IntegerArgument.integer())
                             .executes(x -> {
-                              return CommandHealth.executeAdd(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_VALUE));
+                              return CommandHealth.executeAdd(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_VALUE));
                             }))))
                 .then(Commands.literal(FORK_FACTOR)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument(ARG_VALUE, DoubleArgumentType.doubleArg(0, 10))
+                        .then(Commands.argument(ARG_VALUE, DoubleArgument.doubleArg(0, 10))
                             .executes(x -> {
-                              return CommandHealth.executeFactor(x, EntityArgument.getPlayers(x, ARG_PLAYER), DoubleArgumentType.getDouble(x, ARG_VALUE));
+                              return CommandHealth.executeFactor(x, EntityArgument.getPlayers(x, ARG_PLAYER), DoubleArgument.getDouble(x, ARG_VALUE));
                             }))))
                 .then(Commands.literal(FORK_RANDOM)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument(ARG_MIN, IntegerArgumentType.integer(-20, 20))
-                            .then(Commands.argument(ARG_MAX, IntegerArgumentType.integer(-20, 20))
+                        .then(Commands.argument(ARG_MIN, IntegerArgument.integer(-20, 20))
+                            .then(Commands.argument(ARG_MAX, IntegerArgument.integer(-20, 20))
                                 .executes(x -> {
-                                  return CommandHealth.addRandom(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_MIN), IntegerArgumentType.getInteger(x, ARG_MAX));
+                                  return CommandHealth.addRandom(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_MIN), IntegerArgument.getInteger(x, ARG_MAX));
                                 }))))))
             // cyclic hearts add @p -1
             // cyclic hearts random @p -2 2
             // cyclic hearts factor @p 0.8
             .then(Commands.literal(CyclicCommands.HEARTS.toString())
                 .requires((p) -> {
-                  return (COMMANDHEALTH.get() ? Commands.LEVEL_GAMEMASTERS : Commands.LEVEL_ALL).check(p.permissions());
+                  return (COMMANDHEALTH.get() ? CommandPermissionLevels.LEVEL_GAMEMASTERS : CommandPermissionLevels.LEVEL_ALL).check(p.permissions());
                 })
                 .then(Commands.literal(FORK_SET)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument(ARG_VALUE, IntegerArgumentType.integer())
+                        .then(Commands.argument(ARG_VALUE, IntegerArgument.integer())
                             .executes(x -> {
-                              return AttributesUtil.setHearts(EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_VALUE));
+                              return AttributesUtil.setHearts(EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_VALUE));
                             }))))
                 .then(Commands.literal(FORK_ADD)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument(ARG_VALUE, IntegerArgumentType.integer())
+                        .then(Commands.argument(ARG_VALUE, IntegerArgument.integer())
                             .executes(x -> {
-                              return AttributesUtil.add(Attributes.MAX_HEALTH, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_VALUE));
+                              return AttributesUtil.add(Attributes.MAX_HEALTH, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_VALUE));
                             }))))
                 .then(Commands.literal(FORK_FACTOR)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument(ARG_VALUE, DoubleArgumentType.doubleArg(0, 10))
+                        .then(Commands.argument(ARG_VALUE, DoubleArgument.doubleArg(0, 10))
                             .executes(x -> {
-                              return AttributesUtil.multiply(Attributes.MAX_HEALTH, EntityArgument.getPlayers(x, ARG_PLAYER), DoubleArgumentType.getDouble(x, ARG_VALUE));
+                              return AttributesUtil.multiply(Attributes.MAX_HEALTH, EntityArgument.getPlayers(x, ARG_PLAYER), DoubleArgument.getDouble(x, ARG_VALUE));
                             }))))
                 .then(Commands.literal(FORK_RANDOM)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument(ARG_MIN, IntegerArgumentType.integer(-100, 100))
-                            .then(Commands.argument(ARG_MAX, IntegerArgumentType.integer(-100, 100))
+                        .then(Commands.argument(ARG_MIN, IntegerArgument.integer(-100, 100))
+                            .then(Commands.argument(ARG_MAX, IntegerArgument.integer(-100, 100))
                                 .executes(x -> {
-                                  return AttributesUtil.addRandom(Attributes.MAX_HEALTH, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_MIN), IntegerArgumentType.getInteger(x, ARG_MAX));
+                                  return AttributesUtil.addRandom(Attributes.MAX_HEALTH, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_MIN), IntegerArgument.getInteger(x, ARG_MAX));
                                 }))))))
             //cyclic scoreboard random @p 4 9 <objective>
             //cyclic scoreboard add @p 5 <objective>
             //cyclic scoreboard test @p <objective>
             .then(Commands.literal(CyclicCommands.SCOREBOARD.toString())
                 .requires((p) -> {
-                  return (Commands.LEVEL_GAMEMASTERS).check(p.permissions());
+                  return (CommandPermissionLevels.LEVEL_GAMEMASTERS).check(p.permissions());
                 })
                 .then(Commands.literal(FORK_RANDOM)
                     .then(Commands.argument(ARG_TARGETS, ScoreHolderArgument.scoreHolders())
-                        .then(Commands.argument(ARG_MIN, IntegerArgumentType.integer())
-                            .then(Commands.argument(ARG_MAX, IntegerArgumentType.integer())
-                                .then(Commands.argument(ARG_OBJECTIVE, StringArgumentType.greedyString())
+                        .then(Commands.argument(ARG_MIN, IntegerArgument.integer())
+                            .then(Commands.argument(ARG_MAX, IntegerArgument.integer())
+                                .then(Commands.argument(ARG_OBJECTIVE, StringArgument.greedyString())
                                     .executes(x -> {
-                                      return CommandScoreboard.scoreboardRng(x, ScoreHolderArgument.getNamesWithDefaultWildcard(x, ARG_TARGETS),
+                                      return CommandScoreboard.scoreboardRng(x, ScoreHolderArgument.getNames(x, ARG_TARGETS, ScoreHolderArgument.TRACKED_PLAYERS_WILDCARD),
                                           ObjectiveArgument.getObjective(x, ARG_OBJECTIVE),
-                                          IntegerArgumentType.getInteger(x, ARG_MIN),
-                                          IntegerArgumentType.getInteger(x, ARG_MAX));
+                                          IntegerArgument.getInteger(x, ARG_MIN),
+                                          IntegerArgument.getInteger(x, ARG_MAX));
                                     }))))))
                 //test:
                 // scoreboard
                 .then(Commands.literal("orandom")
                     .then(Commands.argument(ARG_TARGETS, ScoreHolderArgument.scoreHolders())
-                        .then(Commands.argument("omin", StringArgumentType.string())
-                            .then(Commands.argument("omax", StringArgumentType.string())
-                                .then(Commands.argument(ARG_OBJECTIVE, StringArgumentType.string())
+                        .then(Commands.argument("omin", StringArgument.string())
+                            .then(Commands.argument("omax", StringArgument.string())
+                                .then(Commands.argument(ARG_OBJECTIVE, StringArgument.string())
                                     .executes(x -> {
-                                      return CommandScoreboard.scoreboardObjectiveRng(x, ScoreHolderArgument.getNamesWithDefaultWildcard(x, ARG_TARGETS),
+                                      return CommandScoreboard.scoreboardObjectiveRng(x, ScoreHolderArgument.getNames(x, ARG_TARGETS, ScoreHolderArgument.TRACKED_PLAYERS_WILDCARD),
                                           ObjectiveArgument.getObjective(x, ARG_OBJECTIVE),
                                           ObjectiveArgument.getObjective(x, "omin"),
                                           ObjectiveArgument.getObjective(x, "omax"));
                                     }))))))
                 .then(Commands.literal(FORK_ADD)
                     .then(Commands.argument(ARG_TARGETS, ScoreHolderArgument.scoreHolders())
-                        .then(Commands.argument(ARG_VALUE, IntegerArgumentType.integer())
+                        .then(Commands.argument(ARG_VALUE, IntegerArgument.integer())
                             .then(Commands.argument(ARG_OBJECTIVE, ObjectiveArgument.objective())
                                 .executes(x -> {
-                                  return CommandScoreboard.scoreboardAdd(x, ScoreHolderArgument.getNamesWithDefaultWildcard(x, ARG_TARGETS),
-                                      ObjectiveArgument.getObjective(x, ARG_OBJECTIVE), IntegerArgumentType.getInteger(x, ARG_VALUE));
+                                  return CommandScoreboard.scoreboardAdd(x, ScoreHolderArgument.getNames(x, ARG_TARGETS, ScoreHolderArgument.TRACKED_PLAYERS_WILDCARD),
+                                      ObjectiveArgument.getObjective(x, ARG_OBJECTIVE), IntegerArgument.getInteger(x, ARG_VALUE));
                                 })))))
                 .then(Commands.literal("test")
                     .then(Commands.argument(ARG_TARGETS, ScoreHolderArgument.scoreHolders())
                         .then(Commands.argument(ARG_OBJECTIVE, ObjectiveArgument.objective())
                             .executes(x -> {
-                              return CommandScoreboard.scoreboardRngTest(x, ScoreHolderArgument.getNamesWithDefaultWildcard(x, ARG_TARGETS),
+                              return CommandScoreboard.scoreboardRngTest(x, ScoreHolderArgument.getNames(x, ARG_TARGETS, ScoreHolderArgument.TRACKED_PLAYERS_WILDCARD),
                                   ObjectiveArgument.getObjective(x, ARG_OBJECTIVE));
                             })))))
             // /cyclic attributes minecraft:reach_distance add @p 3
@@ -234,27 +234,27 @@ public class CommandRegistry {
             // /cyclic attributes minecraft:reach_distance reset @p
             .then(Commands.literal(CyclicCommands.ATTRIBUTE.toString()) //same as hearts but subcommand again instead of just number
                 .requires((p) -> {
-                  return (Commands.LEVEL_GAMEMASTERS).check(p.permissions());
+                  return (CommandPermissionLevels.LEVEL_GAMEMASTERS).check(p.permissions());
                 })
-                .then(Commands.argument(ARG_ATTR, ResourceKeyArgument.key(Registries.ATTRIBUTE))
+                .then(Commands.argument(ARG_ATTR, ResourceArgument.resource(Registries.ATTRIBUTE))
                     .then(Commands.literal(FORK_ADD)
                         .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                            .then(Commands.argument(ARG_VALUE, IntegerArgumentType.integer(-10000, 10000))
+                            .then(Commands.argument(ARG_VALUE, IntegerArgument.integer(-10000, 10000))
                                 .executes(x -> {
-                                  return AttributesUtil.add(ResourceArgument.getResource(x, ARG_ATTR, Registries.ATTRIBUTE), EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_VALUE));
+                                  return AttributesUtil.add(ResourceArgument.getResource(x, ARG_ATTR, Registries.ATTRIBUTE), EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_VALUE));
                                 }))))
                     .then(Commands.literal(FORK_RANDOM)
                         .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                            .then(Commands.argument(ARG_MIN, IntegerArgumentType.integer(-10000, 10000))
-                                .then(Commands.argument(ARG_MAX, IntegerArgumentType.integer(-10000, 10000))
+                            .then(Commands.argument(ARG_MIN, IntegerArgument.integer(-10000, 10000))
+                                .then(Commands.argument(ARG_MAX, IntegerArgument.integer(-10000, 10000))
                                     .executes(x -> {
-                                      return AttributesUtil.addRandom(ResourceArgument.getResource(x, ARG_ATTR, Registries.ATTRIBUTE), EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_MIN), IntegerArgumentType.getInteger(x, ARG_MAX));
+                                      return AttributesUtil.addRandom(ResourceArgument.getResource(x, ARG_ATTR, Registries.ATTRIBUTE), EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_MIN), IntegerArgument.getInteger(x, ARG_MAX));
                                     })))))
                     .then(Commands.literal(FORK_FACTOR)
                         .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                            .then(Commands.argument(ARG_VALUE, DoubleArgumentType.doubleArg(0, 100))
+                            .then(Commands.argument(ARG_VALUE, DoubleArgument.doubleArg(0, 100))
                                 .executes(x -> {
-                                  return AttributesUtil.multiply(ResourceArgument.getResource(x, ARG_ATTR, Registries.ATTRIBUTE), EntityArgument.getPlayers(x, ARG_PLAYER), DoubleArgumentType.getDouble(x, ARG_VALUE));
+                                  return AttributesUtil.multiply(ResourceArgument.getResource(x, ARG_ATTR, Registries.ATTRIBUTE), EntityArgument.getPlayers(x, ARG_PLAYER), DoubleArgument.getDouble(x, ARG_VALUE));
                                 }))))
                     .then(Commands.literal(FORK_RESET)
                         .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
@@ -264,25 +264,25 @@ public class CommandRegistry {
             // cyclic gamemode @p 1
             .then(Commands.literal(CyclicCommands.GAMEMODE.toString())
                 .requires((p) -> {
-                  return (Commands.LEVEL_GAMEMASTERS).check(p.permissions());
+                  return (CommandPermissionLevels.LEVEL_GAMEMASTERS).check(p.permissions());
                 })
                 .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                    .then(Commands.argument(ARG_VALUE, IntegerArgumentType.integer(0, 3))
+                    .then(Commands.argument(ARG_VALUE, IntegerArgument.integer(0, 3))
                         .executes(x -> {
-                          return CommandGamemode.executeGamemode(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_VALUE));
+                          return CommandGamemode.executeGamemode(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_VALUE));
                         }))))
             //  cyclic gravity set @p true
             //  cyclic gravity random @p
             //  cyclic gravity toggle @p
             .then(Commands.literal(CyclicCommands.GRAVITY.toString())
                 .requires((p) -> {
-                  return (Commands.LEVEL_GAMEMASTERS).check(p.permissions());
+                  return (CommandPermissionLevels.LEVEL_GAMEMASTERS).check(p.permissions());
                 })
                 .then(Commands.literal(FORK_SET)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument(ARG_VALUE, BoolArgumentType.bool())
+                        .then(Commands.argument(ARG_VALUE, BooleanArgument.bool())
                             .executes(x -> {
-                              return CommandGravity.executeGravity(x, EntityArgument.getPlayers(x, ARG_PLAYER), BoolArgumentType.getBool(x, ARG_VALUE));
+                              return CommandGravity.executeGravity(x, EntityArgument.getPlayers(x, ARG_PLAYER), BooleanArgument.getBool(x, ARG_VALUE));
                             }))))
                 .then(Commands.literal(FORK_RANDOM)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
@@ -299,13 +299,13 @@ public class CommandRegistry {
             //       /cyclic glowing toggle @p
             .then(Commands.literal(CyclicCommands.GLOWING.toString())
                 .requires((p) -> {
-                  return (Commands.LEVEL_GAMEMASTERS).check(p.permissions());
+                  return (CommandPermissionLevels.LEVEL_GAMEMASTERS).check(p.permissions());
                 })
                 .then(Commands.literal(FORK_SET)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument(ARG_VALUE, BoolArgumentType.bool())
+                        .then(Commands.argument(ARG_VALUE, BooleanArgument.bool())
                             .executes(x -> {
-                              return CommandGlowing.executeGlowing(x, EntityArgument.getPlayers(x, ARG_PLAYER), BoolArgumentType.getBool(x, ARG_VALUE));
+                              return CommandGlowing.executeGlowing(x, EntityArgument.getPlayers(x, ARG_PLAYER), BooleanArgument.getBool(x, ARG_VALUE));
                             }))))
                 .then(Commands.literal(FORK_RANDOM)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
@@ -323,36 +323,36 @@ public class CommandRegistry {
             //   /cyclic hunger factor @p 0.5
             .then(Commands.literal(CyclicCommands.HUNGER.toString())
                 .requires((p) -> {
-                  return (COMMANDHUNGER.get() ? Commands.LEVEL_GAMEMASTERS : Commands.LEVEL_ALL).check(p.permissions());
+                  return (COMMANDHUNGER.get() ? CommandPermissionLevels.LEVEL_GAMEMASTERS : CommandPermissionLevels.LEVEL_ALL).check(p.permissions());
                 })
                 .then(Commands.literal(FORK_FACTOR)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument(ARG_VALUE, DoubleArgumentType.doubleArg(0, 10))
+                        .then(Commands.argument(ARG_VALUE, DoubleArgument.doubleArg(0, 10))
                             .executes(x -> {
-                              return CommandHunger.executeFactor(x, EntityArgument.getPlayers(x, ARG_PLAYER), DoubleArgumentType.getDouble(x, ARG_VALUE));
+                              return CommandHunger.executeFactor(x, EntityArgument.getPlayers(x, ARG_PLAYER), DoubleArgument.getDouble(x, ARG_VALUE));
                             }))))
                 .then(Commands.literal(FORK_ADD)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument(ARG_VALUE, IntegerArgumentType.integer(-20, 20))
+                        .then(Commands.argument(ARG_VALUE, IntegerArgument.integer(-20, 20))
                             .executes(x -> {
-                              return CommandHunger.executeAdd(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_VALUE));
+                              return CommandHunger.executeAdd(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_VALUE));
                             }))))
                 .then(Commands.literal(FORK_SET)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument(ARG_VALUE, IntegerArgumentType.integer(0, 20))
+                        .then(Commands.argument(ARG_VALUE, IntegerArgument.integer(0, 20))
                             .executes(x -> {
-                              return CommandHunger.executeSet(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_VALUE));
+                              return CommandHunger.executeSet(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_VALUE));
                             }))))
                 .then(Commands.literal(FORK_RANDOM)
                     .then(Commands.argument(ARG_PLAYER, EntityArgument.players())
-                        .then(Commands.argument(ARG_MIN, IntegerArgumentType.integer(-20, 20))
-                            .then(Commands.argument(ARG_MAX, IntegerArgumentType.integer(-20, 20))
+                        .then(Commands.argument(ARG_MIN, IntegerArgument.integer(-20, 20))
+                            .then(Commands.argument(ARG_MAX, IntegerArgument.integer(-20, 20))
                                 .executes(x -> {
-                                  return CommandHunger.executeRandom(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgumentType.getInteger(x, ARG_MIN), IntegerArgumentType.getInteger(x, ARG_MAX));
+                                  return CommandHunger.executeRandom(x, EntityArgument.getPlayers(x, ARG_PLAYER), IntegerArgument.getInteger(x, ARG_MIN), IntegerArgument.getInteger(x, ARG_MAX));
                                 }))))))
             .then(Commands.literal(CyclicCommands.DEV.toString())
                 .requires((p) -> {
-                  return (COMMANDDEV.get() ? Commands.LEVEL_GAMEMASTERS : Commands.LEVEL_ALL).check(p.permissions());
+                  return (COMMANDDEV.get() ? CommandPermissionLevels.LEVEL_GAMEMASTERS : CommandPermissionLevels.LEVEL_ALL).check(p.permissions());
                 })
                 .then(Commands.literal("nbt")
                     .executes(x -> {
@@ -363,16 +363,16 @@ public class CommandRegistry {
                       return CommandNbt.executePrintTags(x);
                     }))
                 .then(Commands.literal(FORK_RANDOM)
-                    .then(Commands.argument(ARG_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ARG_MAX, IntegerArgumentType.integer())
+                    .then(Commands.argument(ARG_MIN, IntegerArgument.integer())
+                        .then(Commands.argument(ARG_MAX, IntegerArgument.integer())
                             .executes(x -> {
                               return CommandRegistry.returnIntRng(
-                                  IntegerArgumentType.getInteger(x, ARG_MIN),
-                                  IntegerArgumentType.getInteger(x, ARG_MAX));
+                                  IntegerArgument.getInteger(x, ARG_MIN),
+                                  IntegerArgument.getInteger(x, ARG_MAX));
                             })))))
             .then(Commands.literal(CyclicCommands.PING.toString())
                 .requires((p) -> {
-                  return (COMMANDPING.get() ? Commands.LEVEL_GAMEMASTERS : Commands.LEVEL_ALL).check(p.permissions());
+                  return (COMMANDPING.get() ? CommandPermissionLevels.LEVEL_GAMEMASTERS : CommandPermissionLevels.LEVEL_ALL).check(p.permissions());
                 })
                 .then(Commands.literal("nether")
                     .executes(x -> {
@@ -384,17 +384,17 @@ public class CommandRegistry {
                     })))
             .then(Commands.literal(CyclicCommands.TODO.toString())
                 .requires((p) -> {
-                  return (Commands.LEVEL_ALL).check(p.permissions());
+                  return (CommandPermissionLevels.LEVEL_ALL).check(p.permissions());
                 })
                 .then(Commands.literal(FORK_ADD)
-                    .then(Commands.argument("arguments", StringArgumentType.greedyString())
+                    .then(Commands.argument("arguments", StringArgument.greedyString())
                         .executes(x -> {
-                          return CommandTask.add(x, StringArgumentType.getString(x, "arguments"));
+                          return CommandTask.add(x, StringArgument.getString(x, "arguments"));
                         })))
                 .then(Commands.literal("remove")
-                    .then(Commands.argument(ARG_VALUE, IntegerArgumentType.integer(0, 20))
+                    .then(Commands.argument(ARG_VALUE, IntegerArgument.integer(0, 20))
                         .executes(x -> {
-                          return CommandTask.remove(x, IntegerArgumentType.getInteger(x, ARG_VALUE));
+                          return CommandTask.remove(x, IntegerArgument.getInteger(x, ARG_VALUE));
                         })))
                 .then(Commands.literal("list")
                     .executes(x -> {

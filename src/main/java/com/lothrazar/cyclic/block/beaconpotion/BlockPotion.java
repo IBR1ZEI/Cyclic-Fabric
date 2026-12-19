@@ -27,8 +27,8 @@ public class BlockPotion extends BlockCyclic implements BeaconBeamBlock {
   }
 
   @Override
-  public DyeColor getColor() {
-    return DyeColor.WHITE;
+  public int getColor() {
+    return net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(DyeColor.WHITE);
   }
 
   @Override

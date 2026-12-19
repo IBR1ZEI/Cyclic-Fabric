@@ -35,7 +35,7 @@ public class PeatBlock extends BlockCyclic {
       //try to bake if SOURCE water is nearby
       //using FluidState instead of Block
       FluidState fluid = world.getFluidState(p);
-      if (fluid != null && fluid.is(Fluids.WATER)) {
+      if (fluid != null && fluid.isSourceOfType(Fluids.WATER)) {
         sidesWet++;
         waters.add(p);
       }

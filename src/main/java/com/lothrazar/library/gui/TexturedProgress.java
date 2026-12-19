@@ -5,7 +5,7 @@ import java.util.List;
 import com.lothrazar.library.core.Const;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -46,15 +46,15 @@ public class TexturedProgress {
     relX = guiLeft + x;
     relY = guiTop + y;
     if (this.topDown) {
-      gg.blit(RenderPipelines.GUI_TEXTURED, texture, relX, relY, 0, 0, width, height, width, height * 2);
+      gg.blit(GuiPipeline.TEXTURED, texture, relX, relY, 0, 0, width, height, width, height * 2);
       int rHeight = height - (int) (height * Math.min(current / max, 1.0F));
-      gg.blit(RenderPipelines.GUI_TEXTURED, texture, relX, relY, 0, height, width, rHeight, width, height * 2);
+      gg.blit(GuiPipeline.TEXTURED, texture, relX, relY, 0, height, width, rHeight, width, height * 2);
     }
     else { //Left-Right mode
-      gg.blit(RenderPipelines.GUI_TEXTURED, texture, relX, relY, 0, height, width, height, width, height * 2);
+      gg.blit(GuiPipeline.TEXTURED, texture, relX, relY, 0, height, width, height, width, height * 2);
       int rWidth = (int) (width * Math.min(current / max, 1.0F));
       if (current != 0) {
-        gg.blit(RenderPipelines.GUI_TEXTURED, texture, relX, relY, 0, 0, width - rWidth, height, width, height * 2);
+        gg.blit(GuiPipeline.TEXTURED, texture, relX, relY, 0, 0, width - rWidth, height, width, height * 2);
       }
     }
   }

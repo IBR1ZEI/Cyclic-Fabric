@@ -1,10 +1,12 @@
 package com.lothrazar.cyclic.registry;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import com.lothrazar.cyclic.ModCyclic;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.level.block.SoundType;
 import com.lothrazar.cyclic.lib.registries.DeferredHolder;
 import com.lothrazar.cyclic.lib.registries.DeferredRegister;
 
@@ -63,18 +65,6 @@ public class SoundRegistry {
   public static final DeferredHolder<SoundEvent, SoundEvent> FAN_ON = SOUND_EVENTS.register("fan_on", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(ModCyclic.MODID, "fan_on")));
   public static final DeferredHolder<SoundEvent, SoundEvent> METAL_PITCH = SOUND_EVENTS.register("metal_pitch", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(ModCyclic.MODID, "metal_pitch")));
   public static final DeferredHolder<SoundEvent, SoundEvent> EQUIP_EMERALD = SOUND_EVENTS.register("equip_emerald", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(ModCyclic.MODID, "equip_emerald")));
-  private static SoundType scaffold;
-
-  /** lazily built: the sound events must be registered first */
-  public static SoundType scaffold() {
-    if (scaffold == null) {
-      scaffold = new SoundType(1.0F, 1.0F,
-          BLOCK_SCAFFOLDING_0.get(),
-          BLOCK_SCAFFOLDING_1.get(),
-          BLOCK_SCAFFOLDING_0.get(),
-          BLOCK_SCAFFOLDING_1.get(),
-          BLOCK_SCAFFOLDING_1.get());
-    }
-    return scaffold;
-  }
+  /** 26.4: block sounds are data (data/cyclic/block_sound_set/scaffold.json, same sounds as the 26.3 SoundType) */
+  public static final ResourceKey<BlockSoundSet> SCAFFOLD = ResourceKey.create(Registries.BLOCK_SOUND_SET, Identifier.fromNamespaceAndPath(ModCyclic.MODID, "scaffold"));
 }

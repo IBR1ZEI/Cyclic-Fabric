@@ -75,7 +75,7 @@ public interface BeamHolder {
     for (int yLoop = 0; yLoop < 10 && blockpos.getY() <= surfaceHeight; ++yLoop) {
       BlockState blockstate = level.getBlockState(blockpos);
       if (blockstate.getBlock() instanceof BeaconBeamBlock beamBlock) {
-        int beamColor = beamBlock.getColor().getTextureDiffuseColor();
+        int beamColor = beamBlock.getColor();
         if (beamStuff.checkingBeamSections.size() <= 1) {
           currentSection = new Section(beamColor);
           beamStuff.checkingBeamSections.add(currentSection);

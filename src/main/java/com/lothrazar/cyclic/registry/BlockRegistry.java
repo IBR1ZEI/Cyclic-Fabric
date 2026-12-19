@@ -134,7 +134,7 @@ import net.minecraft.world.level.block.ChainBlock;
 import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -198,7 +198,7 @@ public class BlockRegistry {
   public static final DeferredBlock<Block> SPRINKLER = BLOCKS.registerBlock("sprinkler", props -> new BlockSprinkler(props));
   public static final DeferredBlock<Block> SHEARING = BLOCKS.registerBlock("shearing", props -> new BlockShearing(props));
   public static final DeferredBlock<Block> GLASS_DARK_CONNECTED = BLOCKS.registerBlock("dark_glass_connected", props -> new DarkGlassConnectedBlock(props));
-  public static final DeferredBlock<Block> GLASS_CONNECTED = BLOCKS.registerBlock("glass_connected", props -> new GlassConnectedBlock(props.sound(SoundType.GLASS).strength(0.3F)));
+  public static final DeferredBlock<Block> GLASS_CONNECTED = BLOCKS.registerBlock("glass_connected", props -> new GlassConnectedBlock(props.sound(BlockSoundSets.GLASS).strength(0.3F)));
   public static final DeferredBlock<Block> SHELF = BLOCKS.registerBlock("ender_item_shelf", props -> new BlockItemShelf(props));
   public static final DeferredBlock<Block> DOORBELL = BLOCKS.registerBlock("doorbell", props -> new DoorbellButton(props));
   public static final DeferredBlock<Block> WIRELESS_ENERGY = BLOCKS.registerBlock("wireless_energy", props -> new BlockWirelessEnergy(props));
@@ -211,7 +211,7 @@ public class BlockRegistry {
   public static final DeferredBlock<Block> GENERATOR_FLUID = BLOCKS.registerBlock("generator_fluid", props -> new BlockGeneratorFluid(props));
   public static final DeferredBlock<Block> GENERATOR_ITEM = BLOCKS.registerBlock("generator_item", props -> new BlockGeneratorDrops(props));
   public static final DeferredBlock<Block> PACKAGER = BLOCKS.registerBlock("packager", props -> new BlockPackager(props));
-  public static final DeferredBlock<Block> TERRA_PRETA = BLOCKS.registerBlock("terra_preta", props -> new BlockTerraPreta(props.sound(SoundType.GRAVEL)));
+  public static final DeferredBlock<Block> TERRA_PRETA = BLOCKS.registerBlock("terra_preta", props -> new BlockTerraPreta(props.sound(BlockSoundSets.GRAVEL)));
   public static final DeferredBlock<Block> LIGHT_CAMO = BLOCKS.registerBlock("light_camo", props -> new BlockLightFacade(props));
   public static final DeferredBlock<Block> LASER = BLOCKS.registerBlock("laser", props -> new BlockLaser(props));
   public static final DeferredBlock<Block> FLOWER_CYAN = BLOCKS.registerBlock("flower_cyan", props -> new com.lothrazar.cyclic.block.FlowerSimpleBlock(props));
@@ -220,7 +220,7 @@ public class BlockRegistry {
   public static final DeferredBlock<Block> FLOWER_ABSALON_TULIP = BLOCKS.registerBlock("flower_absalon_tulip", props -> new com.lothrazar.cyclic.block.FlowerSimpleBlock(props));
   public static final DeferredBlock<Block> MEMBRANE = BLOCKS.registerBlock("membrane", props -> new MembraneBlock(props));
   public static final DeferredBlock<Block> LAMP = BLOCKS.registerBlock("lamp", props -> new MembraneLamp(props), () -> Block.Properties.ofFullCopy(Blocks.REDSTONE_LAMP));
-  public static final DeferredBlock<Block> SOIL = BLOCKS.registerBlock("soil", props -> new SoilBlock(props.sound(SoundType.ROOTED_DIRT)));
+  public static final DeferredBlock<Block> SOIL = BLOCKS.registerBlock("soil", props -> new SoilBlock(props.sound(BlockSoundSets.ROOTED_DIRT)));
   public static final DeferredBlock<Block> CLOUD = BLOCKS.registerBlock("cloud", props -> new CloudBlock(props));
   public static final DeferredBlock<Block> CLOUD_MEMBRANE = BLOCKS.registerBlock("cloud_membrane", props -> new CloudPlayerBlock(props));
   public static final DeferredBlock<Block> CLOUD_GHOST = BLOCKS.registerBlock("ghost", props -> new GhostBlock(props, false));
@@ -228,13 +228,13 @@ public class BlockRegistry {
   public static final DeferredBlock<Block> WORKBENCH = BLOCKS.registerBlock("workbench", props -> new BlockWorkbench(props));
   public static final DeferredBlock<Block> OBSIDIAN_PRESSURE_PLATE = BLOCKS.registerBlock("obsidian_pressure_plate", props -> new PressurePlateMetal(props.noCollision().strength(0.5F)));
   public static final DeferredBlock<Block> GOLD_BARS = BLOCKS.registerBlock("gold_bars", props -> new MetalBarsBlock(props.strength(3.0F, 6.0F)));
-  public static final DeferredBlock<Block> GOLD_CHAIN = BLOCKS.registerBlock("gold_chain", props -> new ChainBlock(props.strength(1).sound(SoundType.CHAIN).noOcclusion()));
-  public static final DeferredBlock<Block> GOLD_LANTERN = BLOCKS.registerBlock("gold_lantern", props -> new LanternBlock(props.noOcclusion().strength(1.5F).sound(SoundType.LANTERN).lightLevel(p -> 14)));
-  public static final DeferredBlock<Block> GOLD_SOUL_LANTERN = BLOCKS.registerBlock("gold_soul_lantern", props -> new LanternBlock(props.noOcclusion().strength(1.5F).sound(SoundType.LANTERN).lightLevel(p -> 15)));
+  public static final DeferredBlock<Block> GOLD_CHAIN = BLOCKS.registerBlock("gold_chain", props -> new ChainBlock(props.strength(1).sound(BlockSoundSets.CHAIN).noOcclusion()));
+  public static final DeferredBlock<Block> GOLD_LANTERN = BLOCKS.registerBlock("gold_lantern", props -> new LanternBlock(props.noOcclusion().strength(1.5F).sound(BlockSoundSets.LANTERN).lightLevel(p -> 14)));
+  public static final DeferredBlock<Block> GOLD_SOUL_LANTERN = BLOCKS.registerBlock("gold_soul_lantern", props -> new LanternBlock(props.noOcclusion().strength(1.5F).sound(BlockSoundSets.LANTERN).lightLevel(p -> 15)));
   public static final DeferredBlock<Block> COPPER_BARS = BLOCKS.registerBlock("copper_bars", props -> new MetalBarsBlock(props.strength(3.0F, 6.0F)));
-  public static final DeferredBlock<Block> COPPER_CHAIN = BLOCKS.registerBlock("copper_chain", props -> new ChainBlock(props.strength(1.0F).sound(SoundType.CHAIN).noOcclusion()));
-  public static final DeferredBlock<Block> COPPER_LANTERN = BLOCKS.registerBlock("copper_lantern", props -> new LanternBlock(props.noOcclusion().strength(1.5F).sound(SoundType.LANTERN).lightLevel(p -> 12))); //soul_lantern=10
-  public static final DeferredBlock<Block> COPPER_SOUL_LANTERN = BLOCKS.registerBlock("copper_soul_lantern", props -> new LanternBlock(props.noOcclusion().strength(1.5F).sound(SoundType.LANTERN).lightLevel(p -> 13))); //soul_lantern=10
+  public static final DeferredBlock<Block> COPPER_CHAIN = BLOCKS.registerBlock("copper_chain", props -> new ChainBlock(props.strength(1.0F).sound(BlockSoundSets.CHAIN).noOcclusion()));
+  public static final DeferredBlock<Block> COPPER_LANTERN = BLOCKS.registerBlock("copper_lantern", props -> new LanternBlock(props.noOcclusion().strength(1.5F).sound(BlockSoundSets.LANTERN).lightLevel(p -> 12))); //soul_lantern=10
+  public static final DeferredBlock<Block> COPPER_SOUL_LANTERN = BLOCKS.registerBlock("copper_soul_lantern", props -> new LanternBlock(props.noOcclusion().strength(1.5F).sound(BlockSoundSets.LANTERN).lightLevel(p -> 13))); //soul_lantern=10
   public static final DeferredBlock<Block> COPPER_PRESSURE_PLATE = BLOCKS.registerBlock("copper_pressure_plate", props -> new PressurePlateBlock(BlockSetType.COPPER, props.noCollision().strength(0.5F)) {
 
     @Override
@@ -243,10 +243,10 @@ public class BlockRegistry {
     }
   });
   public static final DeferredBlock<Block> NETHERITE_BARS = BLOCKS.registerBlock("netherite_bars", props -> new MetalBarsBlock(props.strength(6.0F, 12.0F)));
-  public static final DeferredBlock<Block> NETHERITE_CHAIN = BLOCKS.registerBlock("netherite_chain", props -> new ChainBlock(props.strength(5.0F, 6.0F).sound(SoundType.CHAIN).noOcclusion()));
-  public static final DeferredBlock<Block> NETHERITE_LANTERN = BLOCKS.registerBlock("netherite_lantern", props -> new LanternBlock(props.noOcclusion().strength(3.5F).sound(SoundType.LANTERN).lightLevel(p -> 15))); // same as lantern=15
+  public static final DeferredBlock<Block> NETHERITE_CHAIN = BLOCKS.registerBlock("netherite_chain", props -> new ChainBlock(props.strength(5.0F, 6.0F).sound(BlockSoundSets.CHAIN).noOcclusion()));
+  public static final DeferredBlock<Block> NETHERITE_LANTERN = BLOCKS.registerBlock("netherite_lantern", props -> new LanternBlock(props.noOcclusion().strength(3.5F).sound(BlockSoundSets.LANTERN).lightLevel(p -> 15))); // same as lantern=15
   public static final DeferredBlock<Block> NETHERITE_PRESSURE_PLATE = BLOCKS.registerBlock("netherite_pressure_plate", props -> new PressurePlateBlock(BlockSetType.STONE, props.noCollision().strength(0.5F)));
-  public static final DeferredBlock<Block> SPONGE_LAVA = BLOCKS.registerBlock("sponge_lava", props -> new LavaSpongeBlock(props.sound(SoundType.SPORE_BLOSSOM).lightLevel(p -> 2)));
+  public static final DeferredBlock<Block> SPONGE_LAVA = BLOCKS.registerBlock("sponge_lava", props -> new LavaSpongeBlock(props.sound(BlockSoundSets.SPORE_BLOSSOM).lightLevel(p -> 2)));
   public static final DeferredBlock<Block> SPONGE_MILK = BLOCKS.registerBlock("sponge_milk", props -> new MilkSpongeBlock(props.lightLevel(p -> 1)));
   public static final DeferredBlock<Block> CRUSHER = BLOCKS.registerBlock("crusher", props -> new BlockCrusher(props));
   public static final DeferredBlock<Block> CANDLE_PEACE = BLOCKS.registerBlock("peace_candle", props -> new CandlePeaceBlock(props
@@ -262,8 +262,8 @@ public class BlockRegistry {
   public static final DeferredBlock<Block> SCAFFOLD_RESPONSIVE = BLOCKS.registerBlock("scaffold_responsive", props -> new BlockScaffoldingResponsive(props, false));
   public static final DeferredBlock<Block> SCAFFOLD_REPLACE = BLOCKS.registerBlock("scaffold_replace", props -> new BlockScaffoldingReplace(props));
   public static final DeferredBlock<Block> GLASS_DARK = BLOCKS.registerBlock("dark_glass", props -> new DarkGlassBlock(props));
-  public static final DeferredBlock<Block> PEAT_UNBAKED = BLOCKS.registerBlock("peat_unbaked", props -> new PeatBlock(props.sound(SoundType.GRAVEL)));
-  public static final DeferredBlock<Block> PEAT_BAKED = BLOCKS.registerBlock("peat_baked", props -> new PeatFuelBlock(props.sound(SoundType.GRAVEL)));
+  public static final DeferredBlock<Block> PEAT_UNBAKED = BLOCKS.registerBlock("peat_unbaked", props -> new PeatBlock(props.sound(BlockSoundSets.GRAVEL)));
+  public static final DeferredBlock<Block> PEAT_BAKED = BLOCKS.registerBlock("peat_baked", props -> new PeatFuelBlock(props.sound(BlockSoundSets.GRAVEL)));
   public static final DeferredBlock<Block> PEAT_FARM = BLOCKS.registerBlock("peat_farm", props -> new BlockPeatFarm(props));
   public static final DeferredBlock<Block> SOLIDIFIER = BLOCKS.registerBlock("solidifier", props -> new BlockSolidifier(props));
   public static final DeferredBlock<Block> MELTER = BLOCKS.registerBlock("melter", props -> new BlockMelter(props));
@@ -288,8 +288,8 @@ public class BlockRegistry {
   public static final DeferredBlock<Block> CRAFTER = BLOCKS.registerBlock("crafter", props -> new BlockCrafter(props));
   public static final DeferredBlock<Block> CONVEYOR = BLOCKS.registerBlock("conveyor", props -> new BlockConveyor(props));
   public static final DeferredBlock<Block> TANK = BLOCKS.registerBlock("tank", props -> new BlockFluidTank(props));
-  public static final DeferredBlock<Block> ANVIL = BLOCKS.registerBlock("anvil", props -> new BlockAnvilAuto(props.sound(SoundType.ANVIL)));
-  public static final DeferredBlock<Block> ANVIL_MAGMA = BLOCKS.registerBlock("anvil_magma", props -> new BlockAnvilMagma(props.sound(SoundType.ANVIL)));
+  public static final DeferredBlock<Block> ANVIL = BLOCKS.registerBlock("anvil", props -> new BlockAnvilAuto(props.sound(BlockSoundSets.ANVIL)));
+  public static final DeferredBlock<Block> ANVIL_MAGMA = BLOCKS.registerBlock("anvil_magma", props -> new BlockAnvilMagma(props.sound(BlockSoundSets.ANVIL)));
   public static final DeferredBlock<Block> ANVILVOID = BLOCKS.registerBlock("anvil_void", props -> new BlockAnvilVoid(props));
   public static final DeferredBlock<Block> BEACON = BLOCKS.registerBlock("beacon", props -> new BlockPotion(props));
   public static final DeferredBlock<Block> BEACON_REDSTONE = BLOCKS.registerBlock("beacon_redstone", props -> new BlockBeaconRedstone(props.lightLevel(p -> 4)));
@@ -308,9 +308,9 @@ public class BlockRegistry {
   public static final DeferredBlock<Block> SCREEN = BLOCKS.registerBlock("screen", props -> new BlockScreentext(props));
   public static final DeferredBlock<Block> DETECTOR_ITEM = BLOCKS.registerBlock("detector_item", props -> new BlockDetectorItem(props));
   public static final DeferredBlock<Block> DETECTOR_ENTITY = BLOCKS.registerBlock("detector_entity", props -> new BlockDetector(props));
-  public static final DeferredBlock<Block> ENERGY_PIPE = BLOCKS.registerBlock("energy_pipe", props -> new BlockCableEnergy(props.sound(SoundType.STONE)));
-  public static final DeferredBlock<Block> ITEM_PIPE = BLOCKS.registerBlock("item_pipe", props -> new BlockCableItem(props.sound(SoundType.STONE)));
-  public static final DeferredBlock<Block> FLUID_PIPE = BLOCKS.registerBlock("fluid_pipe", props -> new BlockCableFluid(props.sound(SoundType.STONE)));
+  public static final DeferredBlock<Block> ENERGY_PIPE = BLOCKS.registerBlock("energy_pipe", props -> new BlockCableEnergy(props.sound(BlockSoundSets.STONE)));
+  public static final DeferredBlock<Block> ITEM_PIPE = BLOCKS.registerBlock("item_pipe", props -> new BlockCableItem(props.sound(BlockSoundSets.STONE)));
+  public static final DeferredBlock<Block> FLUID_PIPE = BLOCKS.registerBlock("fluid_pipe", props -> new BlockCableFluid(props.sound(BlockSoundSets.STONE)));
   public static final DeferredBlock<Block> PLATE_LAUNCH = BLOCKS.registerBlock("plate_launch", props -> new LaunchBlock(props, false));
   public static final DeferredBlock<Block> PLATE_LAUNCH_REDSTONE = BLOCKS.registerBlock("plate_launch_redstone", props -> new LaunchBlock(props, true));
   public static final DeferredBlock<Block> BATTERY_INFINITE = BLOCKS.registerBlock("battery_infinite", props -> new BlockBatteryInfinite(props));

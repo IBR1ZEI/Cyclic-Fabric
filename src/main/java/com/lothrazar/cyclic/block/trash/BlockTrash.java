@@ -7,7 +7,7 @@ import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -22,7 +22,7 @@ public class BlockTrash extends BlockCyclic {
   public static final VoxelShape AABB = Block.box(BOUNDS, BOUNDS, BOUNDS, 16 - BOUNDS, 16 - BOUNDS, 16 - BOUNDS);
 
   public BlockTrash(Properties properties) {
-    super(properties.strength(1.8F).sound(SoundType.METAL).noOcclusion());
+    super(properties.strength(1.8F).sound(BlockSoundSets.METAL).noOcclusion());
   }
 
   @Override

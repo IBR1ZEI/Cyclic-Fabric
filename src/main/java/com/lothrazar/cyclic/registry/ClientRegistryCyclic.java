@@ -136,7 +136,7 @@ public class ClientRegistryCyclic {
   @SuppressWarnings({ "unchecked", "rawtypes" })
   private static final WritableRegistry<MenuScreens.ScreenConstructor<?, ?>> MENU_SCREENS = (WritableRegistry) BuiltInClientRegistries.MENU_SCREEN;
 
-  public static final HudElement ENERGY_HUD_LAYER = (guiGraphics, deltaTracker) -> {
+  public static final HudElement ENERGY_HUD_LAYER = guiGraphics -> {
     if (!ClientConfigCyclic.ENERGY_HUD.get()) {
       return;
     }

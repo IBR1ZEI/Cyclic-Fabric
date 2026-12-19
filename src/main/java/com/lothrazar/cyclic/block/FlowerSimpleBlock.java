@@ -12,7 +12,7 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -30,7 +30,7 @@ public class FlowerSimpleBlock extends BlockFlib implements SimpleWaterloggedBlo
   protected static final VoxelShape SHAPE = Block.box(5.0D, 0.0D, 5.0D, 11.0D, 10.0D, 11.0D);
 
   public FlowerSimpleBlock(Properties properties) {
-    super(properties.noOcclusion().noCollision().sound(SoundType.GRASS).strength(0), new BlockFlib.Settings().tooltip());
+    super(properties.noOcclusion().noCollision().sound(BlockSoundSets.GRASS).strength(0), new BlockFlib.Settings().tooltip());
     registerDefaultState(defaultBlockState().setValue(WATERLOGGED, false));
   }
 
@@ -42,7 +42,7 @@ public class FlowerSimpleBlock extends BlockFlib implements SimpleWaterloggedBlo
   @Override
   public BlockState getStateForPlacement(BlockPlaceContext context) {
     return super.getStateForPlacement(context)
-        .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
+        .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).isSourceOfType(Fluids.WATER));
   }
 
   @Override

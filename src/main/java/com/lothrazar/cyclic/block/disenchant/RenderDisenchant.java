@@ -73,8 +73,8 @@ public class RenderDisenchant implements BlockEntityRenderer<TileDisenchant, Ren
     float flip = time * 0.02F;
     float pageL = Mth.frac(flip + 0.25F) * 1.6F - 0.3F;
     float pageR = Mth.frac(flip + 0.75F) * 1.6F - 0.3F;
-    pageL = Mth.clamp(pageL, 0.0F, 1.0F);
-    pageR = Mth.clamp(pageR, 0.0F, 1.0F);
+    pageL = Math.clamp(pageL, 0.0F, 1.0F);
+    pageR = Math.clamp(pageR, 0.0F, 1.0F);
     // 26.1: BookModel#setupAnim now takes a State record - State.forAnimation(time, pageL, pageR, open)
     // is the exact 4-arg drop-in replacement (confirmed against vanilla's own EnchantTableRenderer usage).
     // 26.2: models are submitted (the collector runs setupAnim with this state), no immediate buffer

@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.event;
 
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import com.lothrazar.cyclic.ModCyclic;
 import com.lothrazar.cyclic.enchant.MultiJumpEnchant;
 import com.lothrazar.cyclic.item.crafting.CraftingBagItem;
@@ -65,8 +66,9 @@ public class ClientInputEventHandler {
     Screen screen = mc.gui.screen();
     boolean rightClickDown = event.getButton() == InputConstants.MOUSE_BUTTON_RIGHT; // 26.3: SDL buttons, right is 3 (was 1)
     if (screen instanceof AbstractContainerScreen<?> gui && !(screen instanceof CreativeModeInventoryScreen)) {
-      if (gui.hoveredSlot != null) {
-        Slot slotHit = gui.hoveredSlot;
+      SlotWidget hovered = gui.getHoveredSlot();
+      if (hovered != null) {
+        Slot slotHit = hovered.slot();
         ItemStack stackTarget = slotHit.getItem();
         if (rightClickDown) {
           if (stackTarget.getItem() instanceof ItemLunchbox
@@ -81,7 +83,7 @@ public class ClientInputEventHandler {
               // inserting food must be done onMouse Released event
               // this is important. opening screens is on the other event
               // send the slot and info to the server to process with the lunchbox
-              int slotId = gui.hoveredSlot.getContainerSlot();
+              int slotId = slotHit.getContainerSlot();
               SoundUtil.playSound(mc.player, SoundEvents.UI_BUTTON_CLICK.value());
               ClientPacketDistributor.sendToServer(new PacketItemGui(slotId, stackTarget.getItem()));
               event.setCanceled(true);
@@ -101,8 +103,9 @@ public class ClientInputEventHandler {
     AbstractContainerScreen<?> gui = (AbstractContainerScreen<?>) event.getScreen();
     boolean rightClickDown = event.getButton() == InputConstants.MOUSE_BUTTON_RIGHT; // 26.3: SDL buttons, right is 3 (was 1)
     try {
-      if (rightClickDown && gui.hoveredSlot != null) {
-        Slot slotHit = gui.hoveredSlot;
+      SlotWidget hovered = gui.getHoveredSlot();
+      if (rightClickDown && hovered != null) {
+        Slot slotHit = hovered.slot();
         ItemStack maybeCharm = slotHit.getItem();
         if (maybeCharm.getItem() instanceof IHasClickToggle) {
           ClientPacketDistributor.sendToServer(new PacketItemToggle(slotHit.index));

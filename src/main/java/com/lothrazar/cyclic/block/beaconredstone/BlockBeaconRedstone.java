@@ -17,8 +17,8 @@ import com.lothrazar.cyclic.lib.config.ModConfigSpec;
 public class BlockBeaconRedstone extends BlockCyclic implements BeaconBeamBlock {
 
   @Override
-  public DyeColor getColor() {
-    return DyeColor.WHITE;
+  public int getColor() {
+    return net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(DyeColor.WHITE);
   }
 
   private static final float[] COLOR = new float[]{1, 1, 1};

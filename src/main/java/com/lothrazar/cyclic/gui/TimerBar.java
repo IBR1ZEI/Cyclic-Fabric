@@ -4,7 +4,7 @@ import com.lothrazar.cyclic.registry.TextureRegistry;
 import com.lothrazar.library.core.Const;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -42,7 +42,7 @@ public class TimerBar {
     }
 
     float pct = Math.min(timer / capacity, 1.0F);
-    gg.blit(RenderPipelines.GUI_TEXTURED, TextureRegistry.PROGRESS, guiLeft + x, guiTop + y, 0, 0, (int) (width * pct), height, width, height);
+    gg.blit(GuiPipeline.TEXTURED, TextureRegistry.PROGRESS, guiLeft + x, guiTop + y, 0, 0, (int) (width * pct), height, width, height);
     if (showText) {
       gg.text(font, "[" + ((int) timer) + "]",
           guiLeft + x + 2,

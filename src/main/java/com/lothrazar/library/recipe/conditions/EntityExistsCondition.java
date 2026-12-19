@@ -1,5 +1,6 @@
 package com.lothrazar.library.recipe.conditions;
 
+import net.minecraft.core.HolderGetter;
 import com.lothrazar.library.FutureLibMod;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -7,7 +8,6 @@ import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryOps;
 
 /**
  * Recipe condition that passes only if the given entity type is registered.
@@ -32,7 +32,7 @@ public class EntityExistsCondition implements ResourceCondition {
   }
 
   @Override
-  public boolean test(RegistryOps.RegistryInfoLookup registryInfo) {
+  public boolean test(HolderGetter.Provider registryInfo) {
     return entityId != null && BuiltInRegistries.ENTITY_TYPE.containsKey(entityId);
   }
 

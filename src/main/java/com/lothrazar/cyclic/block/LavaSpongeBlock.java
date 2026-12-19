@@ -4,7 +4,7 @@ import com.lothrazar.library.util.ShapeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -17,7 +17,7 @@ public class LavaSpongeBlock extends BlockCyclic {
   public static ModConfigSpec.IntValue RADIUS;
 
   public LavaSpongeBlock(Properties properties) {
-    super(properties.randomTicks().strength(0.7F).sound(SoundType.GRASS));
+    super(properties.randomTicks().strength(0.7F).sound(BlockSoundSets.GRASS));
   }
 
   @Override
@@ -42,7 +42,7 @@ public class LavaSpongeBlock extends BlockCyclic {
       }
       BlockState blockHere = world.getBlockState(posSide);
       FluidState fluidHere = blockHere.getFluidState();
-      if (Fluids.LAVA == fluidHere.getType()) { // this check does source only, not flowing
+      if (fluidHere.isSourceOfType(Fluids.LAVA)) { // this check does source only, not flowing
         boolean success = world.setBlock(posSide, Blocks.AIR.defaultBlockState(), 3);
         if (success) {
           current++;

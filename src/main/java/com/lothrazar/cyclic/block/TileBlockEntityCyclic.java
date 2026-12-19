@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.block;
 
+import net.minecraft.core.HolderGetter;
 import com.lothrazar.cyclic.ModCyclic;
 import com.lothrazar.cyclic.block.breaker.BlockBreaker;
 import com.lothrazar.cyclic.block.cable.TileCableBase;
@@ -286,7 +287,7 @@ public abstract class TileBlockEntityCyclic extends BlockEntity implements Conta
   }
 
   @Override
-  public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+  public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
     CompoundTag syncData = super.getUpdateTag(registries);
     syncData.merge(this.saveCustomOnly(registries));
     return syncData;

@@ -8,7 +8,7 @@ import com.lothrazar.library.render.FluidRenderMap;
 import com.lothrazar.library.render.FluidRenderMap.FluidFlow;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -57,7 +57,7 @@ public class FluidBar {
 
   public void draw(GuiGraphicsExtractor gg, FluidStack fluid) {
     final int u = 0, v = 0, x = guiLeft + getX(), y = guiTop + getY();
-    gg.blit(RenderPipelines.GUI_TEXTURED, FLUID_WIDGET,
+    gg.blit(GuiPipeline.TEXTURED, FLUID_WIDGET,
         x, y, u, v,
         width, height,
         width, height);
@@ -78,7 +78,7 @@ public class FluidBar {
     int maximum = height - 2;
     int desiredWidth = width - 2;
     int desiredHeight = fluidAmount - 2;
-    gg.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, xPosition, yPosition + (maximum - desiredHeight), desiredWidth, desiredHeight, tint);
+    gg.blitSprite(GuiPipeline.TEXTURED, sprite, xPosition, yPosition + (maximum - desiredHeight), desiredWidth, desiredHeight, tint);
   }
 
   public boolean isMouseover(int mouseX, int mouseY) {

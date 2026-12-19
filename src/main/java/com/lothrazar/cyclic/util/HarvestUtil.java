@@ -151,7 +151,7 @@ public class HarvestUtil {
         seed = defaultSeedDrop.getItem();
       }
     }
-    List<ItemStack> drops = Block.getDrops(blockState, (ServerLevel) world, posCurrent, null);
+    List<ItemStack> drops = Block.getDrops(blockState, (ServerLevel) world, posCurrent, null, null, ItemStack.EMPTY);
     for (ItemStack dropStack : drops) {
       if (seed != null && dropStack.getItem() == seed) {
         //we found the seed. steal one for replant
@@ -163,7 +163,7 @@ public class HarvestUtil {
     }
     if (world instanceof ServerLevel) {
       boolean isPlayer = true;
-      blockState.spawnAfterBreak((ServerLevel) world, posCurrent, ItemStack.EMPTY, isPlayer);
+      blockState.spawnAfterBreak((ServerLevel) world, posCurrent, ItemStack.EMPTY, isPlayer, null);
     }
     //now update age to zero after harvest
     BlockState newState = blockState.setValue(propInt, minAge);

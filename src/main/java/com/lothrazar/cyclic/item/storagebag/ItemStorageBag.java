@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.item.storagebag;
 
+import com.lothrazar.library.util.DyeColorUtil;
 import com.lothrazar.cyclic.item.ItemBaseCyclic;
 import com.lothrazar.cyclic.registry.SoundRegistry;
 import com.lothrazar.cyclic.util.CapabilityUtil;
@@ -68,13 +69,13 @@ public class ItemStorageBag extends ItemBaseCyclic {
 
   public static void setColour(ItemStack stack, DyeColor col) {
     CompoundTag tags = getCustomData(stack);
-    tags.putInt(NBT_COLOUR, col.getTextColor()); // getColorValue
+    tags.putInt(NBT_COLOUR, DyeColorUtil.textColor(col)); // getColorValue
   }
 
   public static int getColour(ItemStack stack) {
     CompoundTag tags = getCustomData(stack);
     if (tags.contains(NBT_COLOUR) == false) {
-      return DyeColor.BROWN.getTextColor(); //BROWN as default for normal look
+      return DyeColorUtil.textColor(DyeColor.BROWN); //BROWN as default for normal look
     }
     return tags.getIntOr(NBT_COLOUR, 0);
   }

@@ -77,7 +77,7 @@ public class ScreenHarvester extends ScreenBase<ContainerHarvester> {
     size.setTooltip("cyclic.screen.size" + menu.tile.getField(size.getField()));
     this.drawButtonTooltips(ms, mouseX, mouseY);
     this.drawName(ms, title.getString());
-    btnDirection.visible = !menu.tile.getBlockStateVertical();
+    btnDirection.setVisible(!menu.tile.getBlockStateVertical());
   }
 
   @Override

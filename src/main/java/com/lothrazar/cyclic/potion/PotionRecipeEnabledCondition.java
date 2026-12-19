@@ -1,5 +1,6 @@
 package com.lothrazar.cyclic.potion;
 
+import net.minecraft.core.HolderGetter;
 import com.lothrazar.cyclic.ModCyclic;
 import com.lothrazar.cyclic.lib.config.ModConfigSpec;
 import com.lothrazar.cyclic.registry.PotionRegistry.PotionRecipeConfig;
@@ -9,7 +10,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryOps;
 
 /**
  * Passes when the potion recipe config option named by "value" is enabled (the "&lt;value&gt;.enabled" options).
@@ -35,7 +35,7 @@ public class PotionRecipeEnabledCondition implements ResourceCondition {
   }
 
   @Override
-  public boolean test(RegistryOps.RegistryInfoLookup registryInfo) {
+  public boolean test(HolderGetter.Provider registryInfo) {
     ModConfigSpec.BooleanValue config = switch (option) {
       case "antigravity" -> PotionRecipeConfig.ANTIGRAVITY;
       case "attack_range" -> PotionRecipeConfig.ATTACK_RANGE;

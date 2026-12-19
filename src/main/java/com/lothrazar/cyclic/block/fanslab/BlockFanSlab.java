@@ -131,7 +131,7 @@ public class BlockFanSlab extends BlockCyclic implements SimpleWaterloggedBlock 
         blockstate = this.defaultBlockState().setValue(FACE, AttachFace.WALL).setValue(HORIZONTAL_FACING, direction.getOpposite());
       }
       if (blockstate.canSurvive(context.getLevel(), context.getClickedPos())) {
-        return blockstate.setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
+        return blockstate.setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).isSourceOfType(Fluids.WATER));
       }
     }
     return null;

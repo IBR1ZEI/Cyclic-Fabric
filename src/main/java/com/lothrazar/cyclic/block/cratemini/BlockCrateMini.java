@@ -10,7 +10,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -29,7 +29,7 @@ public class BlockCrateMini extends BlockCyclic implements SimpleWaterloggedBloc
       16 - BOUNDS, 16 - 8, 16 - BOUNDS);
 
   public BlockCrateMini(Properties properties) {
-    super(properties.strength(1.1F, 3600000.0F).sound(SoundType.WOOD).noOcclusion());
+    super(properties.strength(1.1F, 3600000.0F).sound(BlockSoundSets.WOOD).noOcclusion());
     this.setHasGui();
     this.registerDefaultState(defaultBlockState().setValue(WATERLOGGED, false));
   }
@@ -56,7 +56,7 @@ public class BlockCrateMini extends BlockCyclic implements SimpleWaterloggedBloc
   @Override
   public BlockState getStateForPlacement(BlockPlaceContext context) {
     return super.getStateForPlacement(context)
-        .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
+        .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).isSourceOfType(Fluids.WATER));
   }
 
   @Override

@@ -5,14 +5,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 
 public class DarkGlassBlock extends BlockCyclic {
 
   public DarkGlassBlock(Properties properties) {
-    super(properties.strength(0.5F, 3600000.0F).sound(SoundType.GLASS).noOcclusion());
+    super(properties.strength(0.5F, 3600000.0F).sound(BlockSoundSets.GLASS).noOcclusion());
   }
 
   @Override
