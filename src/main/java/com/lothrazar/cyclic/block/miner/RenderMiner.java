@@ -42,9 +42,6 @@ public class RenderMiner implements BlockEntityRenderer<TileMiner, RenderMiner.S
     if (previewType == PreviewOutlineType.SHADOW.ordinal()) {
       RenderBlockUtils.submitOutline(submitNodeCollector, matrixStack, te.getBlockPos(), te.getShapeHollow(), 0.9F, ClientConfigCyclic.getColor(te));
     }
-    if (PreviewOutlineType.WIREFRAME.ordinal() == previewType) {
-      RenderBlockUtils.submitBoxes(submitNodeCollector, matrixStack, te.getBlockPos(), te.getShape());
-    }
     else if (PreviewOutlineType.WIREFRAME.ordinal() == previewType) {
       RenderBlockUtils.submitBoxes(submitNodeCollector, matrixStack, te.getBlockPos(), te.getShapeHollow());
     }
