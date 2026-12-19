@@ -1,6 +1,6 @@
 # Cyclic Fabric [![](https://cf.way2muchnoise.eu/1873337.svg)](https://www.curseforge.com/minecraft/mc-mods/cyclic-fabric) [![](https://cf.way2muchnoise.eu/versions/1873337.svg)](https://www.curseforge.com/minecraft/mc-mods/cyclic-fabric)
 
-A Fabric port of [Cyclic](https://github.com/Lothrazar/Cyclic) by Lothrazar for Minecraft 26.3, 26.2 and 26.1.2.
+A Fabric port of [Cyclic](https://github.com/Lothrazar/Cyclic) by Lothrazar for Minecraft 26.4, 26.3, 26.2 and 26.1.2.
 
 Cyclic is a large, mixed-content mod: machines, item/fluid/energy cables, tools and scepters, charms, food, enchantments, potions, fluids, decorative blocks and much more. This port brings the content of **Cyclic 1.13.7 for Minecraft 1.20.1** to Fabric, keeping the same item/block ids, recipes, config keys and behaviour wherever the game allows.
 
@@ -16,8 +16,9 @@ Beta. The full content compiles and runs, and the core systems (collectors, cabl
 
 | Minecraft | Branch | Status | Latest release |
 |---|---|---|---|
-| 26.3 | [`mc/26.3`](https://github.com/IBR1ZEI/Cyclic-Fabric/tree/mc/26.3) | Current | [`v1.13.7+fabric.1.mc26.3`](https://github.com/IBR1ZEI/Cyclic-Fabric/releases/tag/v1.13.7%2Bfabric.1.mc26.3) |
-| 26.2 | [`mc/26.2`](https://github.com/IBR1ZEI/Cyclic-Fabric/tree/mc/26.2) | Maintained | [`v1.13.7+fabric.3.mc26.2`](https://github.com/IBR1ZEI/Cyclic-Fabric/releases/tag/v1.13.7%2Bfabric.3.mc26.2) |
+| 26.4, 26.4.1 | [`mc/26.4`](https://github.com/IBR1ZEI/Cyclic-Fabric/tree/mc/26.4) | Current | [`v1.13.7+fabric.1.mc26.4`](https://github.com/IBR1ZEI/Cyclic-Fabric/releases/tag/v1.13.7%2Bfabric.1.mc26.4) |
+| 26.3 | [`mc/26.3`](https://github.com/IBR1ZEI/Cyclic-Fabric/tree/mc/26.3) | Maintained | [`v1.13.7+fabric.1.mc26.3`](https://github.com/IBR1ZEI/Cyclic-Fabric/releases/tag/v1.13.7%2Bfabric.1.mc26.3) |
+| 26.2 | [`mc/26.2`](https://github.com/IBR1ZEI/Cyclic-Fabric/tree/mc/26.2) | Frozen | [`v1.13.7+fabric.3.mc26.2`](https://github.com/IBR1ZEI/Cyclic-Fabric/releases/tag/v1.13.7%2Bfabric.3.mc26.2) |
 | 26.1.2 | [`mc/26.1`](https://github.com/IBR1ZEI/Cyclic-Fabric/tree/mc/26.1) | Frozen | [`v1.13.7+fabric.3.mc26.1.2`](https://github.com/IBR1ZEI/Cyclic-Fabric/releases/tag/v1.13.7%2Bfabric.3.mc26.1.2) |
 
 Downloads are on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/cyclic-fabric) and on the [GitHub releases](https://github.com/IBR1ZEI/Cyclic-Fabric/releases) page. What each status means is described under [Supported Minecraft versions](#supported-minecraft-versions).
@@ -37,12 +38,12 @@ Team Reborn Energy is bundled in the jar, so you don't need to install it separa
 
 | Mod | What you get |
 |---|---|
-| JEI | Recipe categories for Cyclic machines, catalysts, recipe transfer, item info pages |
-| REI | The same categories and transfer handlers as JEI |
+| JEI | Recipe categories for Cyclic machines, catalysts, recipe transfer, item info pages. On Minecraft 26.4.1 JEI needs [MezzConfig](https://modrinth.com/mod/mezzconfig) 0.7.5 or newer |
+| REI | The same categories and transfer handlers as JEI. Not in the 26.4 build: REI has no Minecraft 26.4 release yet |
 | Trinkets (Updated, `eu.pb4`) | Charms and accessories in trinket slots; replaces Curios from the Forge version |
-| Patchouli | The Cyclic guide book (Patchouli has no Minecraft 26.3 release yet; the book appears once it does) |
+| Patchouli | The Cyclic guide book (Patchouli has no Minecraft 26.4 release yet; the book appears once it does) |
 
-Botania and CraftTweaker integrations from the Forge version are **not** included, because those mods have no Minecraft 26.3 releases.
+Botania and CraftTweaker integrations from the Forge version are **not** included, because those mods have no Minecraft 26.4 releases.
 
 ## Differences from the original Cyclic
 
@@ -64,7 +65,7 @@ Development runs:
 
 ```
 ./gradlew runClient                    # with JEI
-./gradlew runClient -Prei_runtime=true # with REI instead
+./gradlew runClient -Prei_runtime=true # with REI instead (needs rei_version in gradle.properties)
 ./gradlew runServer
 ```
 
@@ -84,7 +85,7 @@ All of it is set in `gradle.properties`, together with `mc_supported` (the Minec
 
 ### Branches and releases
 
-- Every Minecraft version has its own `mc/<version>` branch, for example `mc/26.3` and `mc/26.2`. There is no `main`.
+- Every Minecraft version has its own `mc/<version>` branch, for example `mc/26.4` and `mc/26.3`. There is no `main`.
 - The default branch is the newest supported version. When the port moves to a new Minecraft version, its branch is created from the previous one and becomes the default.
 - Changes go in through pull requests to the branch of the version they are for. Fixes for older versions are cherry-picked into their branches, also through pull requests.
 - To release, bump the version in `gradle.properties` on the branch of that Minecraft version, then publish a GitHub release from that branch with the tag `v<version>`, for example `v1.13.7+fabric.2.mc26.1.2`. The publish workflow checks that the tag matches the mod version, attaches the jar and uploads it to CurseForge.
